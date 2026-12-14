@@ -8,7 +8,22 @@ Same idea as [TapeRecon](https://github.com/Kingdarklord15/taperecon): language 
 
 ## Status
 
-Early work. Currently checking which issuers have offer documents, quarterly results and security cover certificates available.
+| Part | State |
+|---|---|
+| Domain notes and feasibility ([docs/notes/M0_domain.md](docs/notes/M0_domain.md), [docs/feasibility.md](docs/feasibility.md)) | done |
+| Metric library with named definition variants | done |
+| Covenant rule language and evaluator | done |
+| Real filings for the first issuers | downloading by hand |
+| Covenant extraction, certificate parsing, tie-out | next |
+
+Reference for the rules: SEBI Master Circular for Debenture Trustees, 28 September 2026.
+
+## Run it
+
+```
+uv sync --all-groups
+uv run pytest
+```
 
 ## Planned
 
