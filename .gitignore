@@ -1,0 +1,25 @@
+# Secrets
+.env
+
+# Data: raw downloads (offer documents, results, certificates) are never committed.
+# Only data/sample/ (small) is tracked.
+data/raw/
+data/processed/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+*.egg-info/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
