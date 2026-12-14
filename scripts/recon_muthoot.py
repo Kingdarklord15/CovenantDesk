@@ -1,8 +1,22 @@
-"""Tie out Muthoot Finance's security cover certificates (Annex-VA, Annexure A of each results
-filing) against our recomputation. Writes results/recon_muthoot.md and .json.
+"""Tie out Muthoot Finance's security cover, quarter by quarter, against its debenture trustee.
 
-Needs the downloaded PDFs in data/raw/muthoot/results/ (see data/manifest.csv), the tesseract
-binary and the `ocr` extra. OCR output is cached in data/processed/ocr/.
+Two sources of the Annex-VA statement are read for each quarter:
+
+* the issuer's own certificate (Annexure A in the results filing, or the separate NSE filing),
+  usually a sideways scan read by OCR, in Rs million;
+* the copy attached to IDBI Trusteeship's certificate, a digital table, in Rs crore.
+
+Our cover is SEBI's formula (DT Master Circular, Chapter V section 3) recomputed from each
+source. It is tied to the cover the trustee states in its certificate, at the precision the
+trustee printed.
+
+A recomputed cover is reported only with a confirmation level:
+
+* full - every column the figure uses matches its printed column totals in both sections;
+* totals only - the line items couldn't all be read, but the section totals could, and the
+  liabilities' covered + other pari-passu debt add up to their printed total.
+
+Writes results/recon_muthoot.md and .json.
 
     uv run python scripts/recon_muthoot.py
 """
@@ -27,84 +41,125 @@ from covenantdesk.certificate import (
     arithmetic_issues,
     cover,
 )
-from covenantdesk.certificate.cover import assets, debt
-from covenantdesk.ingest import trustee_certificate
-from covenantdesk.ingest.annex_va_ocr import parse_pdf
+from covenantdesk.ingest import trustee_certificate, trustee_statement
+from covenantdesk.ingest.annex_va_ocr import parse_pdf as parse_issuer_pdf
 from covenantdesk.metrics import Unit
 from covenantdesk.recon.tieout import tie
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw" / "muthoot"
-QUARTERS = sorted(date.fromisoformat(p.stem) for p in (RAW / "results").glob("*.pdf"))
 CACHE = ROOT / "data" / "processed" / "ocr"
 RESULTS = ROOT / "results"
+ISIN = "INE414G07000"
 PP, BOOK, MARKET = Charge.PARI_PASSU, ValueBasis.BOOK, ValueBasis.MARKET
+CRORE_ROUNDING = Decimal("0.01")  # the trustee's copy is in crore, rounded to two decimals
 
 
-def confirmed(cert: Certificate, issues: list[ArithmeticIssue], cols: tuple[Col, ...]) -> bool:
-    """True when every column a figure uses matches the certificate's printed column total, in
-    both the assets and the liabilities section. A misread cell elsewhere doesn't matter."""
+def column_confirmed(
+    cert: Certificate, issues: list[ArithmeticIssue], cols: tuple[Col, ...]
+) -> bool:
     for section in Section:
-        totals = [r for r in cert.rows if r.section is section and r.kind is RowKind.TOTAL]
-        if not totals:
+        if not cert.rows_in(section, RowKind.TOTAL):
             return False
     bad = {i.check for i in issues if i.row == "Total"}
     return not any(f"column {c} total" in bad for c in cols)
 
 
-def q(x: Decimal | None, places: str = "0.0001") -> str | None:
-    return None if x is None else str(x.quantize(Decimal(places)))
+def totals_only_cover(cert: Certificate, rounding: Decimal) -> Decimal | None:
+    """Assets' column F total over liabilities' column F total, if the liabilities confirm."""
+    asset_total = cert.rows_in(Section.ASSET, RowKind.TOTAL)
+    debt_total = cert.rows_in(Section.LIABILITY, RowKind.TOTAL)
+    debts = cert.rows_in(Section.LIABILITY, RowKind.COVERED_DEBT, RowKind.PARI_PASSU_OTHER_DEBT)
+    if not asset_total or not debt_total or len(debts) < 2:
+        return None
+    a, d = asset_total[0].get(Col.F), debt_total[0].get(Col.F)
+    parts = sum((r.get(Col.F) for r in debts), Decimal(0))
+    if d <= 0 or abs(parts - d) > rounding * len(debts):
+        return None
+    return a / d
+
+
+def recompute(cert: Certificate, rounding: Decimal) -> dict[str, Any]:
+    issues = arithmetic_issues(cert, rounding)
+    lines = [r for r in cert.rows if r.kind is not RowKind.TOTAL]
+    out: dict[str, Any] = {"rows": len(cert.rows), "level": None, "book": None, "market": None}
+    if lines and column_confirmed(cert, issues, (Col.F,)):
+        out["level"] = "full"
+        out["book"] = cover(cert, PP, BOOK)
+        if column_confirmed(cert, issues, (Col.F, Col.M, Col.N)):
+            out["market"] = cover(cert, PP, MARKET)
+    elif (t := totals_only_cover(cert, rounding)) is not None:
+        out["level"] = "totals only"
+        out["book"] = t
+    return out
+
+
+def q(x: Decimal | None) -> str | None:
+    return None if x is None else str(x.quantize(Decimal("0.0001")))
 
 
 def main() -> int:
-    rows = []
-    for period in QUARTERS:
-        # The standalone certificate filed with NSE where there is one, else the results filing.
+    quarters = sorted(
+        {date.fromisoformat(p.stem) for p in (RAW / "results").glob("*.pdf")}
+        | {date.fromisoformat(p.stem) for p in (RAW / "trustee").glob("*.pdf")}
+    )
+    rows: list[dict[str, Any]] = []
+    for period in quarters:
+        row: dict[str, Any] = {"period_end": str(period)}
+
+        tpdf = RAW / "trustee" / f"{period}.pdf"
+        stated = trustee_certificate.parse_pdf(tpdf) if tpdf.exists() else None
+        row["trustee_stated_book"] = str(stated.book) if stated and stated.book else None
+        row["trustee_stated_market"] = str(stated.market) if stated and stated.market else None
+        if tpdf.exists():
+            try:
+                st = trustee_statement.parse_pdf(
+                    tpdf, issuer="Muthoot Finance", isin=ISIN, period_end=period
+                )
+                t = recompute(st.certificate, CRORE_ROUNDING)
+                row["trustee_copy"] = {
+                    "method": st.method,
+                    "level": t["level"],
+                    "book": q(t["book"]),
+                    "market": q(t["market"]),
+                }
+            except ValueError as e:
+                row["trustee_copy"] = {"error": str(e)}
+
         standalone = RAW / "certificates" / f"{period}.pdf"
-        pdf = standalone if standalone.exists() else RAW / "results" / f"{period}.pdf"
-        trustee_pdf = RAW / "trustee" / f"{period}.pdf"
-        trustee = trustee_certificate.parse_pdf(trustee_pdf) if trustee_pdf.exists() else None
-        parsed = parse_pdf(
-            pdf,
-            issuer="Muthoot Finance",
-            isin="INE414G07000",
-            period_end=period,
-            unit=Unit.MILLION,
-            cache=CACHE,
-        )
-        cert = parsed.certificate
-        issues = arithmetic_issues(cert)
-        lines = [r for r in cert.rows if r.kind.value != "total"]
-        book_ok = bool(lines) and confirmed(cert, issues, (Col.F,))
-        market_ok = bool(lines) and confirmed(cert, issues, (Col.F, Col.M, Col.N))
-        ours_market = cover(cert, PP, MARKET) if market_ok else None
-        ours_book = cover(cert, PP, BOOK) if book_ok else None
-        vs_market = tie("cover_market", period, ours_market, trustee.market) if trustee else None
-        vs_book = tie("cover_book", period, ours_book, trustee.book) if trustee else None
-        rows.append(
-            {
-                "source": f"{pdf.parent.name}/{pdf.name}",
-                "trustee_market": str(trustee.market) if trustee and trustee.market else None,
-                "trustee_book": str(trustee.book) if trustee and trustee.book else None,
-                "tie_market": vs_market.status.value if vs_market else None,
-                "tie_book": vs_book.status.value if vs_book else None,
-                "period_end": str(period),
-                "pages": [p.page for p in parsed.pages],
-                "rows_read": len(cert.rows),
-                "line_rows": len(lines),
-                "repairs": len(parsed.repairs),
-                "unreadable_cells": len(parsed.unparsed),
-                "arithmetic_issues": [
-                    f"{i.row}: {i.check} printed {i.printed} vs {i.expected}" for i in issues
-                ],
-                "pp_assets_book": q(assets(cert, PP, BOOK), "0.01") if book_ok else None,
-                "pp_debt": q(debt(cert, PP), "0.01") if book_ok else None,
-                "pp_cover_book": q(ours_book),
-                "pp_cover_market": q(ours_market),
-                "printed_cover": cert.reported_text.get("pari_passu_ratio")
-                or cert.reported_text.get("cover_on_book"),
+        ipdf = standalone if standalone.exists() else RAW / "results" / f"{period}.pdf"
+        if ipdf.exists():
+            parsed = parse_issuer_pdf(
+                ipdf,
+                issuer="Muthoot Finance",
+                isin=ISIN,
+                period_end=period,
+                unit=Unit.MILLION,
+                cache=CACHE,
+            )
+            i = recompute(parsed.certificate, Decimal(0))
+            row["issuer_cert"] = {
+                "source": f"{ipdf.parent.name}/{ipdf.name}",
+                "level": i["level"],
+                "book": q(i["book"]),
+                "market": q(i["market"]),
             }
-        )
+
+        # Tie every recomputed cover to the trustee's stated figure. Older trustee certificates
+        # state one figure (market value); the book cover is tied to that when it's the only one.
+        if stated is not None:
+            for src in ("trustee_copy", "issuer_cert"):
+                data = row.get(src) or {}
+                for basis in ("book", "market"):
+                    ours = data.get(basis)
+                    theirs = stated.book if basis == "book" else stated.market
+                    if theirs is None:
+                        theirs = stated.market if basis == "book" else stated.book
+                    if ours is not None and theirs is not None:
+                        result = tie(f"{src}_{basis}", period, Decimal(ours), theirs)
+                        data[f"tie_{basis}"] = result.status.value
+        rows.append(row)
+
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / "recon_muthoot.json").write_text(json.dumps(rows, indent=2) + "\n")
     (RESULTS / "recon_muthoot.md").write_text(render(rows))
@@ -112,45 +167,54 @@ def main() -> int:
     return 0
 
 
+def cell(d: dict[str, Any] | None, key: str) -> str:
+    if not d:
+        return "-"
+    v = d.get(key)
+    return "-" if v is None else str(v)
+
+
 def render(rows: list[dict[str, Any]]) -> str:
     out = [
-        "# Muthoot Finance - security cover tie-out",
+        "# Muthoot Finance - security cover tie-out against the debenture trustee",
         "",
-        "Generated by `scripts/recon_muthoot.py` from Annexure A (Annex-VA) of each quarterly",
-        "results filing. Amounts in ₹ million. Do not edit by hand.",
+        "Generated by `scripts/recon_muthoot.py`. Do not edit by hand.",
         "",
-        "A cover is only shown when every column it uses (F for book; F, M and N for market)",
-        "matches the certificate's printed column totals in both sections after OCR; '-' means",
-        "it couldn't be confirmed.",
+        "Our cover is SEBI's formula (pari-passu assets / pari-passu debt, column F; market: M+N)",
+        "recomputed from two copies of the Annex-VA statement: the trustee's digital copy and the",
+        "issuer's own (scanned) certificate. Each is tied to the cover IDBI Trusteeship states in",
+        "its certificate, at the precision the trustee printed. 'full' = every column used",
+        "matches its printed totals; 'totals only' = section totals read and the liabilities",
+        "confirm.",
         "",
-        "Our cover is SEBI's formula (DT Master Circular, Chapter V §3): pari-passu assets",
-        "(column F; market: M + N) ÷ pari-passu debt (column F of the covered debt and the other",
-        "debt sharing the charge).",
-        "",
-        "The trustee's figure is the cover stated in IDBI Trusteeship's own certificate for the",
-        "quarter; we tie to it at the precision it was printed (1.1 -> one decimal).",
-        "",
-        "| Quarter | Source | Rows | OCR repairs | Adds up? | PP assets | PP debt "
-        "| Our cover (book) | Our cover (market) | Issuer printed | Trustee (market) "
-        "| Tie (market) | Trustee (book) | Tie (book) |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "| Quarter | Trustee states | From trustee's copy | Level | Tie "
+        "| From issuer's certificate | Level | Tie |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for r in rows:
-        issues = r["arithmetic_issues"]
-        assert isinstance(issues, list)
-        ok = "-" if not r["line_rows"] else ("yes" if not issues else f"no ({len(issues)})")
+        stated = r.get("trustee_stated_market") or r.get("trustee_stated_book") or "-"
+        t, i = r.get("trustee_copy"), r.get("issuer_cert")
         out.append(
-            f"| {r['period_end']} | {r['source']} p{r['pages'] or '-'} | {r['rows_read']} "
-            f"| {r['repairs']} | {ok} | {r['pp_assets_book'] or '-'} | {r['pp_debt'] or '-'} "
-            f"| {r['pp_cover_book'] or '-'} | {r['pp_cover_market'] or '-'} "
-            f"| {r['printed_cover'] or '-'} | {r['trustee_market'] or '-'} "
-            f"| {r['tie_market'] or '-'} | {r['trustee_book'] or '-'} | {r['tie_book'] or '-'} |"
+            f"| {r['period_end']} | {stated} | {cell(t, 'book')} | {cell(t, 'level')} "
+            f"| {cell(t, 'tie_book')} | {cell(i, 'book')} | {cell(i, 'level')} "
+            f"| {cell(i, 'tie_book')} |"
         )
-    out += ["", "## Arithmetic issues left after OCR", ""]
-    for r in rows:
-        for i in r["arithmetic_issues"]:
-            out.append(f"- {r['period_end']}: {i}")
-    out.append("")
+    n_stated = sum(
+        1 for r in rows if r.get("trustee_stated_market") or r.get("trustee_stated_book")
+    )
+    n_match = sum(
+        1
+        for r in rows
+        if any((r.get(s) or {}).get("tie_book") == "match" for s in ("trustee_copy", "issuer_cert"))
+    )
+    out += [
+        "",
+        f"Quarters with a trustee figure: {n_stated}. Quarters where at least one recomputed "
+        f"cover ties to it: {n_match}.",
+        "",
+        "Book cover is shown; market cover is in `recon_muthoot.json`.",
+        "",
+    ]
     return "\n".join(out)
 
 

@@ -1,201 +1,159 @@
 [
   {
-    "source": "results/2024-12-31.pdf",
-    "trustee_market": "1.12",
-    "trustee_book": null,
-    "tie_market": "ours_missing",
-    "tie_book": "theirs_missing",
+    "period_end": "2024-09-30",
+    "trustee_stated_book": null,
+    "trustee_stated_market": "1.12",
+    "trustee_copy": {
+      "method": "table",
+      "level": "full",
+      "book": "1.1220",
+      "market": "1.1220",
+      "tie_book": "match",
+      "tie_market": "match"
+    }
+  },
+  {
     "period_end": "2024-12-31",
-    "pages": [],
-    "rows_read": 0,
-    "line_rows": 0,
-    "repairs": 0,
-    "unreadable_cells": 0,
-    "arithmetic_issues": [],
-    "pp_assets_book": null,
-    "pp_debt": null,
-    "pp_cover_book": null,
-    "pp_cover_market": null,
-    "printed_cover": null
+    "trustee_stated_book": null,
+    "trustee_stated_market": "1.12",
+    "trustee_copy": {
+      "method": "table",
+      "level": "full",
+      "book": "1.1188",
+      "market": "1.1188",
+      "tie_book": "match",
+      "tie_market": "match"
+    },
+    "issuer_cert": {
+      "source": "results/2024-12-31.pdf",
+      "level": null,
+      "book": null,
+      "market": null
+    }
   },
   {
-    "source": "results/2025-03-31.pdf",
-    "trustee_market": "1.1",
-    "trustee_book": null,
-    "tie_market": "ours_missing",
-    "tie_book": "theirs_missing",
     "period_end": "2025-03-31",
-    "pages": [],
-    "rows_read": 0,
-    "line_rows": 0,
-    "repairs": 0,
-    "unreadable_cells": 0,
-    "arithmetic_issues": [],
-    "pp_assets_book": null,
-    "pp_debt": null,
-    "pp_cover_book": null,
-    "pp_cover_market": null,
-    "printed_cover": null
+    "trustee_stated_book": null,
+    "trustee_stated_market": "1.1",
+    "trustee_copy": {
+      "method": "words",
+      "level": "totals only",
+      "book": "1.1263",
+      "market": null,
+      "tie_book": "match"
+    },
+    "issuer_cert": {
+      "source": "results/2025-03-31.pdf",
+      "level": null,
+      "book": null,
+      "market": null
+    }
   },
   {
-    "source": "results/2025-06-30.pdf",
-    "trustee_market": "1.11",
-    "trustee_book": null,
-    "tie_market": "ours_missing",
-    "tie_book": "theirs_missing",
     "period_end": "2025-06-30",
-    "pages": [],
-    "rows_read": 0,
-    "line_rows": 0,
-    "repairs": 0,
-    "unreadable_cells": 0,
-    "arithmetic_issues": [],
-    "pp_assets_book": null,
-    "pp_debt": null,
-    "pp_cover_book": null,
-    "pp_cover_market": null,
-    "printed_cover": null
+    "trustee_stated_book": null,
+    "trustee_stated_market": "1.11",
+    "trustee_copy": {
+      "method": "table",
+      "level": "full",
+      "book": "1.1057",
+      "market": "1.1057",
+      "tie_book": "match",
+      "tie_market": "match"
+    },
+    "issuer_cert": {
+      "source": "results/2025-06-30.pdf",
+      "level": null,
+      "book": null,
+      "market": null
+    }
   },
   {
-    "source": "results/2025-09-30.pdf",
-    "trustee_market": "1.11",
-    "trustee_book": null,
-    "tie_market": "ours_missing",
-    "tie_book": "theirs_missing",
     "period_end": "2025-09-30",
-    "pages": [
-      22
-    ],
-    "rows_read": 27,
-    "line_rows": 25,
-    "repairs": 7,
-    "unreadable_cells": 14,
-    "arithmetic_issues": [
-      "Property, Plant and Equipment: J = C..H + I printed 4680.03 vs 432",
-      "Right of Use Assets: J = C..H + I printed 2.79 vs 279",
-      "Loans: O = K+L+M+N printed 1102526.17 vs 0",
-      "Cash and Cash Equivalents: O = K+L+M+N printed 69.0967 vs 69096.73",
-      "Others: J = C..H + I printed 7628.40 vs 1800.56",
-      "Others: O = K+L+M+N printed 1800.56 vs 0",
-      "Total: O = K+L+M+N printed 1173410.11 vs 1173554.72",
-      "Debt securities to which this certificate pertains: J = C..H + I printed 338471.98 vs 234.55",
-      "Other debt sharing pari-passu charge with above debt: J = C..H + I printed 737263.76 vs 737765.76",
-      "Others: J = C..H + I printed 64747.57 vs 0",
-      "Provisions: J = C..H + I printed 3979.87 vs 0",
-      "Total: J = C..H + I printed 1156243.54 vs 1156237.16",
-      "Total: column D total printed 5.99 vs 0",
-      "Total: column F total printed 1173480.92 vs 1174516.46",
-      "Total: column H total printed 44322.57 vs 34021.24",
-      "Total: column I total printed -8134.671 vs -18134.67",
-      "Total: column L total printed 50.90 vs 5.99",
-      "Total: column M total printed 27.42 vs 27.32",
-      "Total: column N total printed 1173476.40 vs 69149.73",
-      "Total: column O total printed 1173410.11 vs 1104482.1367",
-      "Total: column F total printed 1076376.62 vs 738139.19",
-      "Total: column H_debt total printed 80501.42 vs 2871.71118",
-      "Total: column I total printed -640.88 vs -138.88",
-      "Total: column J total printed 1156243.54 vs 1147963.98"
-    ],
-    "pp_assets_book": null,
-    "pp_debt": null,
-    "pp_cover_book": null,
-    "pp_cover_market": null,
-    "printed_cover": null
+    "trustee_stated_book": null,
+    "trustee_stated_market": "1.11",
+    "trustee_copy": {
+      "method": "table",
+      "level": "full",
+      "book": "1.1075",
+      "market": "1.1075",
+      "tie_book": "match",
+      "tie_market": "match"
+    },
+    "issuer_cert": {
+      "source": "results/2025-09-30.pdf",
+      "level": null,
+      "book": null,
+      "market": null
+    }
   },
   {
-    "source": "certificates/2025-12-31.pdf",
-    "trustee_market": "1.10",
-    "trustee_book": "1.10",
-    "tie_market": "ours_missing",
-    "tie_book": "ours_missing",
     "period_end": "2025-12-31",
-    "pages": [
-      5
-    ],
-    "rows_read": 0,
-    "line_rows": 0,
-    "repairs": 0,
-    "unreadable_cells": 0,
-    "arithmetic_issues": [],
-    "pp_assets_book": null,
-    "pp_debt": null,
-    "pp_cover_book": null,
-    "pp_cover_market": null,
-    "printed_cover": null
+    "trustee_stated_book": "1.10",
+    "trustee_stated_market": "1.10",
+    "trustee_copy": {
+      "method": "table",
+      "level": "full",
+      "book": "1.1032",
+      "market": "1.1032",
+      "tie_book": "match",
+      "tie_market": "match"
+    },
+    "issuer_cert": {
+      "source": "certificates/2025-12-31.pdf",
+      "level": null,
+      "book": null,
+      "market": null
+    }
   },
   {
-    "source": "certificates/2026-03-31.pdf",
-    "trustee_market": "1.1",
-    "trustee_book": "1.1",
-    "tie_market": "ours_missing",
-    "tie_book": "ours_missing",
     "period_end": "2026-03-31",
-    "pages": [
-      6
-    ],
-    "rows_read": 0,
-    "line_rows": 0,
-    "repairs": 0,
-    "unreadable_cells": 0,
-    "arithmetic_issues": [],
-    "pp_assets_book": null,
-    "pp_debt": null,
-    "pp_cover_book": null,
-    "pp_cover_market": null,
-    "printed_cover": null
+    "trustee_stated_book": "1.1",
+    "trustee_stated_market": "1.1",
+    "trustee_copy": {
+      "method": "words",
+      "level": "totals only",
+      "book": "1.1021",
+      "market": null,
+      "tie_book": "match"
+    },
+    "issuer_cert": {
+      "source": "certificates/2026-03-31.pdf",
+      "level": null,
+      "book": null,
+      "market": null
+    }
   },
   {
-    "source": "certificates/2026-06-30.pdf",
-    "trustee_market": "1.1",
-    "trustee_book": "1.1",
-    "tie_market": "match",
-    "tie_book": "match",
     "period_end": "2026-06-30",
-    "pages": [
-      5,
-      6
-    ],
-    "rows_read": 25,
-    "line_rows": 23,
-    "repairs": 6,
-    "unreadable_cells": 37,
-    "arithmetic_issues": [
-      "Cash and Cash Equivalents: O = K+L+M+N printed 154193.20 vs 134193.26",
-      "Debt securities to which this certificate pertains: J = C..H + I printed 527576.39 vs 527503.29",
-      "Subordinated debt: J = C..H + I printed 4.48431 vs 4484.31",
-      "Provisions: J = C..H + I printed 5462.32 vs 0",
-      "Total: column O total printed 1554901.27 vs 1574901.21",
-      "Total: column D total printed 9.13 vs 0",
-      "Total: column H_debt total printed 92891.74 vs 87429.31",
-      "Total: column I total printed -870.06 vs -943.16",
-      "Total: column J total printed 1533268.25 vs 1528779.18431"
-    ],
-    "pp_assets_book": "1554868.41",
-    "pp_debt": "1441237.44",
-    "pp_cover_book": "1.0788",
-    "pp_cover_market": "1.0789",
-    "printed_cover": "1,00/1.25"
+    "trustee_stated_book": "1.1",
+    "trustee_stated_market": "1.1",
+    "trustee_copy": {
+      "method": "table",
+      "level": "full",
+      "book": "1.0972",
+      "market": "1.0972",
+      "tie_book": "match",
+      "tie_market": "match"
+    },
+    "issuer_cert": {
+      "source": "certificates/2026-06-30.pdf",
+      "level": "full",
+      "book": "1.0788",
+      "market": "1.0789",
+      "tie_book": "match",
+      "tie_market": "match"
+    }
   },
   {
-    "source": "results/2026-09-30.pdf",
-    "trustee_market": null,
-    "trustee_book": null,
-    "tie_market": null,
-    "tie_book": null,
     "period_end": "2026-09-30",
-    "pages": [
-      25,
-      26
-    ],
-    "rows_read": 27,
-    "line_rows": 25,
-    "repairs": 5,
-    "unreadable_cells": 45,
-    "arithmetic_issues": [],
-    "pp_assets_book": "1726245.32",
-    "pp_debt": "1600627.74",
-    "pp_cover_book": "1.0785",
-    "pp_cover_market": "1.0785",
-    "printed_cover": "1.00/1 25"
+    "trustee_stated_book": null,
+    "trustee_stated_market": null,
+    "issuer_cert": {
+      "source": "results/2026-09-30.pdf",
+      "level": "full",
+      "book": "1.0785",
+      "market": "1.0785"
+    }
   }
 ]
