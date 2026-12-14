@@ -52,6 +52,18 @@ of `Frequency.QUARTERLY` produced a model whose field was a plain string, and it
 with `'str' object has no attribute 'due_on'`. Rule now: only pass enum members to
 `model_copy`.
 
+## Real certificates (added after downloading Muthoot Finance)
+
+The real Annexure A pages are scans printed sideways, with seals and signatures over the table.
+`ingest/annex_va_ocr.py` reads them by detecting the ruled grid, choosing the rotation by
+keyword score, OCRing each cell and mapping labels to SEBI's fixed row names. Repairs (decimal
+point read as a comma or dropped; a stamp read as digits) are only made where the row's printed
+total confirms them, and every repair is logged. A certificate whose totals still don't add up
+is reported as unreadable, not guessed.
+
+Result so far: 1 of 8 quarters fully verified; see `results/recon_muthoot.md` and
+`docs/open_questions.md`.
+
 ## Interview questions
 
 **1. Why compare at printed precision instead of using a tolerance?**
@@ -73,6 +85,10 @@ review".
 Because the test cases only contain errors the playbook was built to find. The useful results
 are the trade-off in the detection table and the zero wrong-explanation rate. Real filings will
 have breaks it can't explain, and the right outcome for those is to say so.
+
+**6. How do you stop OCR errors becoming wrong results?**
+The certificate's own totals act as a checksum. Repairs are only accepted when a total confirms
+them, and a certificate that still doesn't add up is marked unreadable instead of reported.
 
 **5. How is the certificate's own arithmetic useful if you recompute everything anyway?**
 It catches a different problem: a certificate that doesn't add up in its own printed figures

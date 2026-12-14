@@ -20,5 +20,17 @@
   and compound (two-change) errors; exact tie-out now shows its real trade-off (it flags benign
   rounding, which the playbook then explains). Eval gate in CI.
 
+- Downloaded Muthoot Finance: 8 quarterly results (Dec 2024 - Sep 2026) from the company site and
+  the Mar 2024 draft shelf prospectus from SEBI. Muthoot's public NCDs have one quantitative
+  covenant: 100% security cover.
+- Annex-VA reader: finds the table by its ruled grid, picks the rotation under which the Annex-VA
+  words are readable (Tesseract's own orientation guess turned one page upside down), OCRs each
+  cell, maps labels to SEBI's row names, and repairs common OCR slips only where the
+  certificate's own totals confirm the repair.
+- The real table showed two mistakes in my model: column E is a Yes/No flag, and column H is two
+  columns. Fixed.
+- First real tie-out: 30 Sep 2026 reads cleanly and adds up; SEBI-formula cover 1.0785x vs printed
+  "1.00/1.25" (open question 1). Other quarters documented in docs/open_questions.md.
+
 Next: download offer documents, results and certificates for 3 issuers; then covenant
 extraction (M3 part 2) and certificate parsing (M4).
