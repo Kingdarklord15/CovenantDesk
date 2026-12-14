@@ -92,23 +92,33 @@ SUM_C_TO_I = (Col.C, Col.D, Col.F, Col.G, Col.H_DEBT, Col.H, Col.I)
 SUM_K_TO_N = (Col.K, Col.L, Col.M, Col.N)
 
 
-def arithmetic_issues(cert: Certificate) -> list[ArithmeticIssue]:
-    """Row totals (J, O) and section totals that don't add up, compared exactly.
+def arithmetic_issues(
+    cert: Certificate, rounding_per_item: Decimal = Decimal(0)
+) -> list[ArithmeticIssue]:
+    """Row totals (J, O) and section totals that don't add up.
 
-    Certificates print amounts in their stated unit, usually to two decimals, so a correct
-    certificate adds up exactly in those printed figures.
+    A certificate printed in its own unit adds up exactly in those printed figures, so the default
+    is an exact comparison. A copy re-expressed in a larger unit (e.g. the trustee's version in
+    crore, rounded to two decimals) can be off by up to one unit in the last place per item
+    summed; ``rounding_per_item`` allows exactly that and nothing more.
     """
     issues: list[ArithmeticIssue] = []
+
+    def off(printed: Decimal, expected: Decimal, items: int) -> bool:
+        return abs(printed - expected) > rounding_per_item * items
+
     for row in cert.rows:
         if Col.J in row.values:
+            items = sum(c in row.values for c in SUM_C_TO_I)
             expected = sum((row.get(c) for c in SUM_C_TO_I), Decimal(0))
-            if row.values[Col.J] != expected:
+            if off(row.values[Col.J], expected, items):
                 issues.append(
                     ArithmeticIssue(row.label, "J = C..H + I", row.values[Col.J], expected)
                 )
         if Col.O in row.values:
+            items = sum(c in row.values for c in SUM_K_TO_N)
             expected = sum((row.get(c) for c in SUM_K_TO_N), Decimal(0))
-            if row.values[Col.O] != expected:
+            if off(row.values[Col.O], expected, items):
                 issues.append(
                     ArithmeticIssue(row.label, "O = K+L+M+N", row.values[Col.O], expected)
                 )
@@ -118,7 +128,7 @@ def arithmetic_issues(cert: Certificate) -> list[ArithmeticIssue]:
             lines = [r for r in cert.rows if r.section is section and r.kind is not RowKind.TOTAL]
             for col, printed in total.values.items():
                 expected = sum((r.get(col) for r in lines), Decimal(0))
-                if printed != expected:
+                if off(printed, expected, sum(col in r.values for r in lines)):
                     issues.append(
                         ArithmeticIssue(total.label, f"column {col} total", printed, expected)
                     )

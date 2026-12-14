@@ -314,6 +314,12 @@ def _section_marker(text: str) -> Section | None:
 def canonical_row(label: str, section: Section) -> tuple[str, RowKind | str] | None:
     """Best-matching Annex-VA row name for an OCR'd label, or None if nothing is close."""
     names = ASSET_ROWS if section is Section.ASSET else LIABILITY_ROWS
+    low = label.lower()
+    if section is Section.LIABILITY and "pertain" in low:
+        return "Debt securities to which this certificate pertains", RowKind.COVERED_DEBT
+    if section is Section.LIABILITY and "sharing" in low and "pari" in low.replace(" ", ""):
+        name = "Other debt sharing pari-passu charge with above debt"
+        return name, RowKind.PARI_PASSU_OTHER_DEBT
     clean = re.sub(r"[^a-z ]", " ", label.lower())
     clean = " ".join(clean.split())
     best, score = None, 0.0
