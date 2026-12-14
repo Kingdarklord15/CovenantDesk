@@ -8,9 +8,18 @@ from pathlib import Path
 
 import pytest
 
-from covenantdesk.certificate import Charge, RowKind, Section, ValueBasis, arithmetic_issues, cover
+from covenantdesk.certificate import (
+    Charge,
+    Col,
+    RowKind,
+    Section,
+    ValueBasis,
+    arithmetic_issues,
+    cover,
+)
 from covenantdesk.certificate.cover import assets, debt
 from covenantdesk.ingest.annex_va_ocr import (
+    PageRead,
     ParsedCertificate,
     canonical_row,
     parse_amount,
@@ -116,3 +125,90 @@ def test_real_certificate_cover() -> None:
 def test_reads_json_round_trip() -> None:
     reads = reads_from_json(FIXTURE.read_text())
     assert reads_from_json(reads_to_json(reads)) == reads
+
+
+# --- Repair rules -------------------------------------------------------------------------
+
+
+def _read(*rows: list[str]) -> PageRead:
+    return PageRead(page=1, rotate=0, cells=[r + [""] * (16 - len(r)) for r in rows])
+
+
+def _row(label: str, **cols: str) -> list[str]:
+    names = ["A", "B", "C", "D", "E", "F", "G", "H_debt", "H", "I", "J", "K", "L", "M", "N", "O"]
+    cells = [""] * 16
+    cells[0] = label
+    for k, v in cols.items():
+        cells[names.index(k)] = v
+    return cells
+
+
+def _cert(read: PageRead) -> ParsedCertificate:
+    return to_certificate(
+        [read],
+        issuer="X",
+        isin="INE414G07000",
+        period_end=date(2026, 6, 30),
+        unit=Unit.MILLION,
+        source_doc="x.pdf",
+    )
+
+
+def test_ocr_slips_in_section_headers_are_recognised() -> None:
+    p = _cert(_read(_row("LIARILITIFS"), _row("Other Debt", H_debt="10.00", J="10.00")))
+    assert [r.section for r in p.certificate.rows] == [Section.LIABILITY]
+
+
+def test_label_under_a_seal_is_inferred_from_row_order() -> None:
+    p = _cert(
+        _read(
+            _row("ASSETS"),
+            _row("Investments", H="5.00", J="5.00"),
+            _row("eS MSG", F="100.00", J="100.00"),
+            _row("Inventories"),
+        )
+    )
+    assert [r.label for r in p.certificate.rows] == ["Investments", "Loans", "Inventories"]
+    assert any("from its position" in r for r in p.repairs)
+
+
+def test_unlabelled_row_after_others_is_the_total() -> None:
+    p = _cert(
+        _read(
+            _row("ASSETS"),
+            _row("Others", F="7.00", J="7.00"),
+            _row("|", F="7.00", J="7.00"),
+        )
+    )
+    total = p.certificate.rows[-1]
+    assert (total.label, total.kind) == ("Total", RowKind.TOTAL)
+
+
+def test_one_misread_digit_in_a_total_is_repaired_from_its_parts() -> None:
+    p = _cert(
+        _read(
+            _row("ASSETS"),
+            _row(
+                "Cash and Cash Equivalents",
+                F="1,34,193.26",
+                J="1,34,193.26",
+                N="1,34,193.20",
+                O="1,54,193.20",
+            ),
+        )
+    )
+    row = p.certificate.rows[0]
+    # N must equal the book value F (one digit apart, F confirmed by J).
+    assert row.values[Col.N] == Decimal("134193.26")
+    # O was misread in two digits relative to that, so it is left for a person.
+    assert [i.check for i in arithmetic_issues(p.certificate)] == ["O = K+L+M+N"]
+
+
+def test_two_digits_apart_is_not_repaired() -> None:
+    p = _cert(
+        _read(
+            _row("ASSETS"),
+            _row("Cash and Cash Equivalents", F="100.00", J="100.00", N="100.00", O="900.99"),
+        )
+    )
+    assert arithmetic_issues(p.certificate)  # left for a person

@@ -154,9 +154,11 @@ def candidate_pages(pdf: pymupdf.Document) -> list[int]:
     found = []
     for i in range(pdf.page_count):
         img = render(pdf, i, dpi=100)
-        xs, ys = grid(img)
-        if (len(xs) == 17 and len(ys) >= 5) or (len(ys) == 17 and len(xs) >= 5):
-            found.append(i)
+        for min_fraction in (0.25, 0.12):
+            xs, ys = grid(img, min_fraction)
+            if (len(xs) == 17 and len(ys) >= 5) or (len(ys) == 17 and len(xs) >= 5):
+                found.append(i)
+                break
     return found
 
 
@@ -178,13 +180,17 @@ def _has_ink(cell: Image) -> bool:
 
 
 def read_page(pdf: pymupdf.Document, index: int, dpi: int = 300) -> PageRead | None:
-    img = render(pdf, index, dpi)
-    rotate = best_orientation(img)
-    img = upright(img, rotate)
-    # Scans differ in line weight; try a few rule-length thresholds until 16 columns appear.
-    for min_fraction in (0.25, 0.15, 0.35, 0.10):
-        xs, ys = grid(img, min_fraction)
-        if len(xs) == 17:
+    # Scans differ in line weight and resolution; try a few resolutions and rule-length
+    # thresholds until exactly 16 columns appear.
+    for d in (dpi, 200):
+        img = upright(raw := render(pdf, index, d), rotate := best_orientation(raw))
+        found = False
+        for min_fraction in (0.25, 0.15, 0.35, 0.12, 0.45, 0.10):
+            xs, ys = grid(img, min_fraction)
+            if len(xs) == 17 and len(ys) >= 5:
+                found = True
+                break
+        if found:
             break
     else:
         return None
@@ -214,6 +220,7 @@ def read_page(pdf: pymupdf.Document, index: int, dpi: int = 300) -> PageRead | N
 
 # --- Cells to certificate ---------------------------------------------------------------------
 
+_RATIO_TEXT = re.compile(r"^[|\s]*\d+[.,]\d+\s*(?:/\s*\d+[.,\s]\d+)?[|\s]*$")
 _NUMBER = re.compile(r"^\(?[\d,.]+\)?$")
 _FIXES = str.maketrans({"O": "0", "o": "0", "l": "1", "I": "1", "S": "5", ";": ",", " ": ""})
 _NOISE = "|'\"\u201c\u201d\u2018\u2019~-_\u2014\u2013=`"  # quotes, dashes and rules
@@ -292,6 +299,18 @@ LIABILITY_ROWS: dict[str, RowKind | str] = {
 }
 
 
+def _section_marker(text: str) -> Section | None:
+    """'ASSETS' or 'LIABILITIES', allowing for OCR slips such as 'LIARILITIFS'."""
+    word = re.sub(r"[^a-z]", "", text.lower())
+    if not word:
+        return None
+    if SequenceMatcher(None, word, "liabilities").ratio() >= 0.7:
+        return Section.LIABILITY
+    if SequenceMatcher(None, word, "assets").ratio() >= 0.8:
+        return Section.ASSET
+    return None
+
+
 def canonical_row(label: str, section: Section) -> tuple[str, RowKind | str] | None:
     """Best-matching Annex-VA row name for an OCR'd label, or None if nothing is close."""
     names = ASSET_ROWS if section is Section.ASSET else LIABILITY_ROWS
@@ -309,6 +328,37 @@ def canonical_row(label: str, section: Section) -> tuple[str, RowKind | str] | N
     if best is None or score < 0.6:
         return None
     return best, names[best]
+
+
+def _by_position(
+    rows: list[Row], page_cells: list[list[str]], cells: list[str], section: Section
+) -> tuple[str, RowKind | str] | None:
+    """Infer an unreadable label (e.g. under a seal) from the fixed Annex-VA row order: if the
+    rows read just before and just after it leave exactly one row name between them, it's that."""
+    names = list(ASSET_ROWS if section is Section.ASSET else LIABILITY_ROWS)
+    before = [r.label for r in rows if r.section is section]
+    if not before or before[-1] not in names:
+        return None
+    start = names.index(before[-1]) + 1
+    position = page_cells.index(cells)
+    following = None
+    for later in page_cells[position + 1 :]:
+        label = " ".join(x for x in later[:2] if x).strip()
+        if label and (m := canonical_row(label, section)) is not None:
+            following = m[0]
+            break
+    if following is None or following not in names[start:]:
+        return None
+    between = names[start : names.index(following, start)]
+    if len(between) != 1:
+        return None
+    table = ASSET_ROWS if section is Section.ASSET else LIABILITY_ROWS
+    return between[0], table[between[0]]
+
+
+def _one_digit_apart(a: Decimal, b: Decimal) -> bool:
+    x, y = f"{a:.2f}", f"{b:.2f}"
+    return len(x) == len(y) and sum(c != d for c, d in zip(x, y, strict=True)) == 1
 
 
 SUMMED = (Col.C, Col.D, Col.F, Col.G, Col.H_DEBT, Col.H, Col.I)
@@ -341,6 +391,31 @@ def _drop_stamp_noise(
         if total_col in out and (drop := _drop_one(out, parts, total_col)) is not None:
             repairs.append(f"p{page} {label!r} col {drop}: dropped {out[drop]} (stamp noise)")
             del out[drop]
+    # Column N is the book value of pari-passu assets whose market value isn't ascertainable,
+    # so on a row with no market value (M) it equals the row's book value in column F. If the two
+    # differ by one misread digit and F is confirmed by the row total J, take F.
+    f_ok = Col.J in out and out[Col.J] == sum((out.get(c, Decimal(0)) for c in SUMMED), Decimal(0))
+    if (
+        f_ok
+        and Col.F in out
+        and Col.N in out
+        and Col.M not in out
+        and out[Col.N] != out[Col.F]
+        and _one_digit_apart(out[Col.N], out[Col.F])
+    ):
+        repairs.append(
+            f"p{page} {label!r} col N: {out[Col.N]} -> {out[Col.F]} (equals book value F)"
+        )
+        out[Col.N] = out[Col.F]
+    for parts, total_col in ((SUMMED, Col.J), (MARKET, Col.O)):
+        if total_col in out:
+            parts_sum = sum((out.get(c, Decimal(0)) for c in parts), Decimal(0))
+            if parts_sum != out[total_col] and _one_digit_apart(parts_sum, out[total_col]):
+                repairs.append(
+                    f"p{page} {label!r} col {total_col}: {out[total_col]} -> {parts_sum} "
+                    "(one digit misread; parts agree)"
+                )
+                out[total_col] = parts_sum
     if Col.O not in out:
         for c in MARKET:
             if c in out:
@@ -368,30 +443,46 @@ def to_certificate(
         section: Section | None = None
         for cells in read.cells:
             label = " ".join(x for x in cells[:2] if x).strip()
+            if not re.search(r"[A-Za-z]{2}", label):
+                label = ""  # rule marks and specks, not a label
             joined = " ".join(cells)
-            if re.fullmatch(r"assets?", cells[0].strip(), re.I):
-                section = Section.ASSET
-                continue
-            if re.fullmatch(r"liabilit(y|ies)", cells[0].strip(), re.I):
-                section = Section.LIABILITY
+            marker = _section_marker(cells[0])
+            if marker is not None and not any(cells[2:]):
+                section = marker
                 continue
             if "security cover ratio" in joined.lower():
                 for i, text in enumerate(cells):
-                    if "ratio" in text.lower() and i + 1 < len(cells) and cells[i + 1]:
+                    nxt = cells[i + 1] if i + 1 < len(cells) else ""
+                    if "ratio" in text.lower() and _RATIO_TEXT.match(nxt):
                         key = (
                             "exclusive_ratio" if "exclusive" in text.lower() else "pari_passu_ratio"
                         )
-                        reported_text[key] = cells[i + 1]
+                        reported_text[key] = nxt.strip(_NOISE + " ")
                 continue
-            if section is None or not label:
+            if section is None:
                 continue
+            if not label:
+                # A section's last row is "Others" then "Total"; an unlabelled row of numbers
+                # straight after "Others" is the Total whose label didn't print or scan.
+                last = next((r for r in reversed(rows) if r.section is section), None)
+                if last is None or last.label != "Others" or not any(cells[2:]):
+                    continue
+                label = "Total"
+                repairs.append(f"p{read.page} unlabelled row after 'Others' read as 'Total'")
             match = canonical_row(label, section)
             if match is None:
-                unparsed.append(f"p{read.page} row label not recognised: {label!r}")
-                continue
+                match = _by_position(rows, read.cells, cells, section)
+                if match is None:
+                    unparsed.append(f"p{read.page} row label not recognised: {label!r}")
+                    continue
+                repairs.append(
+                    f"p{read.page} label {label!r} read as {match[0]!r} from its position"
+                )
             name_, kind = match
             if not isinstance(kind, RowKind):
-                reported_text[kind] = " | ".join(c for c in cells[2:] if c)
+                ratios = [c.strip(_NOISE + " ") for c in cells[2:] if _RATIO_TEXT.match(c)]
+                if ratios:
+                    reported_text[kind] = " | ".join(ratios)
                 continue
             values: dict[Col, Decimal] = {}
             for name, text in zip(COLUMNS, cells, strict=True):
