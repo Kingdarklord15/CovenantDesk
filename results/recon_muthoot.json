@@ -1,0 +1,151 @@
+[
+  {
+    "period_end": "2024-12-31",
+    "pages": [],
+    "rows_read": 0,
+    "line_rows": 0,
+    "repairs": 0,
+    "unreadable_cells": 0,
+    "arithmetic_issues": [],
+    "pp_assets_book": null,
+    "pp_debt": null,
+    "pp_cover_book": null,
+    "pp_cover_market": null,
+    "printed_cover": null
+  },
+  {
+    "period_end": "2025-03-31",
+    "pages": [],
+    "rows_read": 0,
+    "line_rows": 0,
+    "repairs": 0,
+    "unreadable_cells": 0,
+    "arithmetic_issues": [],
+    "pp_assets_book": null,
+    "pp_debt": null,
+    "pp_cover_book": null,
+    "pp_cover_market": null,
+    "printed_cover": null
+  },
+  {
+    "period_end": "2025-06-30",
+    "pages": [],
+    "rows_read": 0,
+    "line_rows": 0,
+    "repairs": 0,
+    "unreadable_cells": 0,
+    "arithmetic_issues": [],
+    "pp_assets_book": null,
+    "pp_debt": null,
+    "pp_cover_book": null,
+    "pp_cover_market": null,
+    "printed_cover": null
+  },
+  {
+    "period_end": "2025-09-30",
+    "pages": [
+      22
+    ],
+    "rows_read": 26,
+    "line_rows": 24,
+    "repairs": 4,
+    "unreadable_cells": 14,
+    "arithmetic_issues": [
+      "Property, Plant and Equipment: J = C..H + I printed 4680.03 vs 432",
+      "Property, Plant and Equipment: O = K+L+M+N printed 33.81 vs 33.31",
+      "Right of Use Assets: J = C..H + I printed 2.79 vs 279",
+      "Investments: J = C..H + I printed 79205.66 vs 79305.66",
+      "Loans: O = K+L+M+N printed 1102526.17 vs 0",
+      "Cash and Cash Equivalents: O = K+L+M+N printed 69.0967 vs 69096.73",
+      "Others: J = C..H + I printed 7628.40 vs 1800.56",
+      "Others: O = K+L+M+N printed 1800.56 vs 0",
+      "Total: O = K+L+M+N printed 1173410.11 vs 1173554.72",
+      "Debt securities to which this certificate pertains: J = C..H + I printed 338471.98 vs 234.55",
+      "Other debt sharing pari-passu charge with above debt: J = C..H + I printed 737263.76 vs 737765.76",
+      "Provisions: J = C..H + I printed 3979.87 vs 0",
+      "Total: J = C..H + I printed 1156243.54 vs 1156237.16",
+      "Total: column D total printed 5.99 vs 0",
+      "Total: column F total printed 1173480.92 vs 1174516.46",
+      "Total: column H total printed 44322.57 vs 34021.24",
+      "Total: column I total printed -8134.671 vs -18134.67",
+      "Total: column L total printed 50.90 vs 5.99",
+      "Total: column M total printed 27.42 vs 27.32",
+      "Total: column N total printed 1173476.40 vs 69149.73",
+      "Total: column O total printed 1173410.11 vs 1104482.6367",
+      "Total: column F total printed 1076376.62 vs 738139.19",
+      "Total: column H_debt total printed 80501.42 vs 2871.71118",
+      "Total: column I total printed -640.88 vs -138.88",
+      "Total: column J total printed 1156243.54 vs 1083216.41"
+    ],
+    "pp_assets_book": "1174516.46",
+    "pp_debt": "738139.19",
+    "pp_cover_book": "1.5912",
+    "pp_cover_market": "0.0937",
+    "printed_cover": ""
+  },
+  {
+    "period_end": "2025-12-31",
+    "pages": [],
+    "rows_read": 0,
+    "line_rows": 0,
+    "repairs": 0,
+    "unreadable_cells": 0,
+    "arithmetic_issues": [],
+    "pp_assets_book": null,
+    "pp_debt": null,
+    "pp_cover_book": null,
+    "pp_cover_market": null,
+    "printed_cover": null
+  },
+  {
+    "period_end": "2026-03-31",
+    "pages": [],
+    "rows_read": 0,
+    "line_rows": 0,
+    "repairs": 0,
+    "unreadable_cells": 0,
+    "arithmetic_issues": [],
+    "pp_assets_book": null,
+    "pp_debt": null,
+    "pp_cover_book": null,
+    "pp_cover_market": null,
+    "printed_cover": null
+  },
+  {
+    "period_end": "2026-06-30",
+    "pages": [
+      22,
+      23
+    ],
+    "rows_read": 11,
+    "line_rows": 11,
+    "repairs": 8,
+    "unreadable_cells": 28,
+    "arithmetic_issues": [
+      "Property, Plant and Equipment: J = C..H + I printed 3321.58 vs 5321.58",
+      "Property, Plant and Equipment: O = K+L+M+N printed 36.57 vs 36.87"
+    ],
+    "pp_assets_book": "134214.00",
+    "pp_debt": "0.00",
+    "pp_cover_book": "-",
+    "pp_cover_market": "-",
+    "printed_cover": null
+  },
+  {
+    "period_end": "2026-09-30",
+    "pages": [
+      25,
+      26
+    ],
+    "rows_read": 27,
+    "line_rows": 25,
+    "repairs": 5,
+    "unreadable_cells": 45,
+    "arithmetic_issues": [],
+    "pp_assets_book": "1726245.32",
+    "pp_debt": "1600627.74",
+    "pp_cover_book": "1.0785",
+    "pp_cover_market": "1.0785",
+    "printed_cover": "1.00/1 25"
+  }
+]
