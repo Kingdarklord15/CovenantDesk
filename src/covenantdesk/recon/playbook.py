@@ -48,6 +48,8 @@ RATIO_VARIANTS = {
     "nnpa_ratio.stage3",
     "capital_adequacy_ratio.reported",
     "tier1_ratio.reported",
+    "gross_stage3_ratio.reported",
+    "net_stage3_ratio.reported",
 }
 CRORE = Decimal(10_000_000)
 UNIT_FACTORS = (Decimal(100), Decimal("0.01"))  # crore entered as lakh, and the reverse
@@ -216,3 +218,24 @@ def explain_break(
                 )
             )
     return causes
+
+
+def explain_restatement(
+    earlier: Decimal, later: Decimal, period: Period, decimals: int = 2
+) -> list[str]:
+    """Line items whose value equals the gap between two printings of the same figure.
+
+    Issuers sometimes change a definition and restate the comparative (e.g. stop deducting
+    deferred tax assets from net worth). If the gap equals one balance-sheet line exactly,
+    that line is the likely change. Amounts are in the period's own units.
+    """
+    gap = later - earlier
+    step = Decimal(1).scaleb(-decimals)
+    found = []
+    for name in Period.line_items():
+        value = getattr(period, name)
+        if value is None or value == 0 or name in Period.RATIO_FIELDS:
+            continue
+        if abs(abs(gap) - value) <= step:
+            found.append(f"{'added back' if gap > 0 else 'newly deducted'} {name}")
+    return found

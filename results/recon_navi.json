@@ -1,0 +1,674 @@
+{
+ "coverage": [
+  {
+   "date": "2025-09-30",
+   "balance_sheet": [
+    "2025-09-30.pdf#p5"
+   ],
+   "ratios_agreed": 6,
+   "conflicts": []
+  },
+  {
+   "date": "2025-12-31",
+   "balance_sheet": [],
+   "ratios_agreed": 2,
+   "conflicts": [
+    "debt_equity",
+    "net_worth",
+    "crar"
+   ]
+  },
+  {
+   "date": "2026-03-31",
+   "balance_sheet": [
+    "2026-09-30.pdf#p5"
+   ],
+   "ratios_agreed": 6,
+   "conflicts": []
+  },
+  {
+   "date": "2026-06-30",
+   "balance_sheet": [],
+   "ratios_agreed": 6,
+   "conflicts": []
+  },
+  {
+   "date": "2026-09-30",
+   "balance_sheet": [
+    "2026-09-30.pdf#p5"
+   ],
+   "ratios_agreed": 6,
+   "conflicts": []
+  }
+ ],
+ "tieout": [
+  {
+   "figure": "Debt-equity (note 1, as worded)",
+   "date": "2025-09-30",
+   "ours": "3.105900237608436342678925145",
+   "theirs": "3.11",
+   "status": "match",
+   "explanation": ""
+  },
+  {
+   "figure": "Debt-equity (note 1, as worded)",
+   "date": "2026-03-31",
+   "ours": "3.033860922069932198874843816",
+   "theirs": "2.99",
+   "status": "break",
+   "explanation": "issuer used equity = net_worth.total_equity (we used net_worth.capital_plus_other_equity)"
+  },
+  {
+   "figure": "Debt-equity (note 1, as worded)",
+   "date": "2026-09-30",
+   "ours": "3.226104807545032512002609335",
+   "theirs": "3.19",
+   "status": "break",
+   "explanation": "issuer used equity = net_worth.total_equity (we used net_worth.capital_plus_other_equity)"
+  },
+  {
+   "figure": "Total debt to assets (note 3)",
+   "date": "2025-09-30",
+   "ours": null,
+   "theirs": "0.72",
+   "status": "ours_missing",
+   "explanation": ""
+  },
+  {
+   "figure": "Total debt to assets (note 3)",
+   "date": "2026-03-31",
+   "ours": "0.7201434596858686036844002333",
+   "theirs": "0.72",
+   "status": "match",
+   "explanation": ""
+  },
+  {
+   "figure": "Total debt to assets (note 3)",
+   "date": "2026-09-30",
+   "ours": "0.7179720841593156731614243743",
+   "theirs": "0.72",
+   "status": "match",
+   "explanation": ""
+  }
+ ],
+ "restatements": [
+  {
+   "date": "2025-09-30",
+   "values": [
+    "30427.32",
+    "30427.32",
+    "30427.32",
+    "31298.76",
+    "31298.76"
+   ],
+   "sources": [
+    "2025-09-30.pdf#p9",
+    "2025-12-31.pdf#p6",
+    "2026-09-30.pdf#p10"
+   ],
+   "explained_by": [
+    "added back deferred_tax_assets"
+   ]
+  },
+  {
+   "date": "2025-12-31",
+   "values": [
+    "33648.07",
+    "33048.07"
+   ],
+   "sources": [
+    "2025-12-31.pdf#p6"
+   ],
+   "explained_by": [
+    "one digit apart - an OCR misread, left unresolved (cannot test)"
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "covenant": "navi-crar",
+   "date": "2025-09-30",
+   "status": "pass",
+   "value": "0.262",
+   "headroom": "0.31",
+   "assumptions": [],
+   "note": ""
+  },
+  {
+   "covenant": "navi-crar",
+   "date": "2025-12-31",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "missing capital_adequacy_ratio"
+  },
+  {
+   "covenant": "navi-crar",
+   "date": "2026-03-31",
+   "status": "pass",
+   "value": "0.2376",
+   "headroom": "0.188",
+   "assumptions": [],
+   "note": ""
+  },
+  {
+   "covenant": "navi-crar",
+   "date": "2026-06-30",
+   "status": "pass",
+   "value": "0.2426",
+   "headroom": "0.213",
+   "assumptions": [],
+   "note": ""
+  },
+  {
+   "covenant": "navi-crar",
+   "date": "2026-09-30",
+   "status": "pass",
+   "value": "0.2501",
+   "headroom": "0.2505",
+   "assumptions": [],
+   "note": ""
+  },
+  {
+   "covenant": "navi-tier1",
+   "date": "2025-09-30",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "missing tier1_ratio"
+  },
+  {
+   "covenant": "navi-tier1",
+   "date": "2025-12-31",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "missing tier1_ratio"
+  },
+  {
+   "covenant": "navi-tier1",
+   "date": "2026-03-31",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "missing tier1_ratio"
+  },
+  {
+   "covenant": "navi-tier1",
+   "date": "2026-06-30",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "missing tier1_ratio"
+  },
+  {
+   "covenant": "navi-tier1",
+   "date": "2026-09-30",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "missing tier1_ratio"
+  },
+  {
+   "covenant": "navi-gnpa",
+   "date": "2025-09-30",
+   "status": "pass",
+   "value": "0.0175",
+   "headroom": "0.65",
+   "assumptions": [
+    "gnpa = gross_stage3_ratio.reported"
+   ],
+   "note": ""
+  },
+  {
+   "covenant": "navi-gnpa",
+   "date": "2025-12-31",
+   "status": "pass",
+   "value": "0.0151",
+   "headroom": "0.698",
+   "assumptions": [
+    "gnpa = gross_stage3_ratio.reported"
+   ],
+   "note": ""
+  },
+  {
+   "covenant": "navi-gnpa",
+   "date": "2026-03-31",
+   "status": "pass",
+   "value": "0.0125",
+   "headroom": "0.75",
+   "assumptions": [
+    "gnpa = gross_stage3_ratio.reported"
+   ],
+   "note": ""
+  },
+  {
+   "covenant": "navi-gnpa",
+   "date": "2026-06-30",
+   "status": "pass",
+   "value": "0.0138",
+   "headroom": "0.724",
+   "assumptions": [
+    "gnpa = gross_stage3_ratio.reported"
+   ],
+   "note": ""
+  },
+  {
+   "covenant": "navi-gnpa",
+   "date": "2026-09-30",
+   "status": "pass",
+   "value": "0.0131",
+   "headroom": "0.738",
+   "assumptions": [
+    "gnpa = gross_stage3_ratio.reported"
+   ],
+   "note": ""
+  },
+  {
+   "covenant": "navi-nnpa",
+   "date": "2025-09-30",
+   "status": "pass",
+   "value": "0.0023",
+   "headroom": "0.9233333333333333333333333333",
+   "assumptions": [
+    "nnpa = net_stage3_ratio.reported"
+   ],
+   "note": ""
+  },
+  {
+   "covenant": "navi-nnpa",
+   "date": "2025-12-31",
+   "status": "pass",
+   "value": "0.0021",
+   "headroom": "0.93",
+   "assumptions": [
+    "nnpa = net_stage3_ratio.reported"
+   ],
+   "note": ""
+  },
+  {
+   "covenant": "navi-nnpa",
+   "date": "2026-03-31",
+   "status": "pass",
+   "value": "0.0016",
+   "headroom": "0.9466666666666666666666666667",
+   "assumptions": [
+    "nnpa = net_stage3_ratio.reported"
+   ],
+   "note": ""
+  },
+  {
+   "covenant": "navi-nnpa",
+   "date": "2026-06-30",
+   "status": "pass",
+   "value": "0.0017",
+   "headroom": "0.9433333333333333333333333333",
+   "assumptions": [
+    "nnpa = net_stage3_ratio.reported"
+   ],
+   "note": ""
+  },
+  {
+   "covenant": "navi-nnpa",
+   "date": "2026-09-30",
+   "status": "pass",
+   "value": "0.0017",
+   "headroom": "0.9433333333333333333333333333",
+   "assumptions": [
+    "nnpa = net_stage3_ratio.reported"
+   ],
+   "note": ""
+  },
+  {
+   "covenant": "navi-debt-tnw",
+   "date": "2025-09-30",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [
+    "debt = debt.gross"
+   ],
+   "note": "missing equity_investments"
+  },
+  {
+   "covenant": "navi-debt-tnw",
+   "date": "2025-12-31",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [
+    "debt = debt.gross"
+   ],
+   "note": "missing borrowings_other, equity_share_capital"
+  },
+  {
+   "covenant": "navi-debt-tnw",
+   "date": "2026-03-31",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [
+    "debt = debt.gross"
+   ],
+   "note": "missing equity_investments"
+  },
+  {
+   "covenant": "navi-debt-tnw",
+   "date": "2026-06-30",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [
+    "debt = debt.gross"
+   ],
+   "note": "missing borrowings_other, equity_share_capital"
+  },
+  {
+   "covenant": "navi-debt-tnw",
+   "date": "2026-09-30",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [
+    "debt = debt.gross"
+   ],
+   "note": "missing equity_investments"
+  },
+  {
+   "covenant": "navi-min-net-worth",
+   "date": "2025-09-30",
+   "status": "pass",
+   "value": "31370940000.00",
+   "headroom": "0.1203907142857142857142857143",
+   "assumptions": [
+    "net_worth = net_worth.total_equity"
+   ],
+   "note": ""
+  },
+  {
+   "covenant": "navi-min-net-worth",
+   "date": "2025-12-31",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [
+    "net_worth = net_worth.total_equity"
+   ],
+   "note": "missing total_equity"
+  },
+  {
+   "covenant": "navi-min-net-worth",
+   "date": "2026-03-31",
+   "status": "pass",
+   "value": "38340080000.00",
+   "headroom": "0.3692885714285714285714285714",
+   "assumptions": [
+    "net_worth = net_worth.total_equity"
+   ],
+   "note": ""
+  },
+  {
+   "covenant": "navi-min-net-worth",
+   "date": "2026-06-30",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [
+    "net_worth = net_worth.total_equity"
+   ],
+   "note": "missing total_equity"
+  },
+  {
+   "covenant": "navi-min-net-worth",
+   "date": "2026-09-30",
+   "status": "pass",
+   "value": "45875550000.00",
+   "headroom": "0.6384125",
+   "assumptions": [
+    "net_worth = net_worth.total_equity"
+   ],
+   "note": ""
+  },
+  {
+   "covenant": "navi-gnpa-to-nw",
+   "date": "2025-09-30",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [
+    "net_worth = net_worth.total_equity"
+   ],
+   "note": "missing gross_stage3_assets"
+  },
+  {
+   "covenant": "navi-gnpa-to-nw",
+   "date": "2025-12-31",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [
+    "net_worth = net_worth.total_equity"
+   ],
+   "note": "missing gross_stage3_assets, total_equity"
+  },
+  {
+   "covenant": "navi-gnpa-to-nw",
+   "date": "2026-03-31",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [
+    "net_worth = net_worth.total_equity"
+   ],
+   "note": "missing gross_stage3_assets"
+  },
+  {
+   "covenant": "navi-gnpa-to-nw",
+   "date": "2026-06-30",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [
+    "net_worth = net_worth.total_equity"
+   ],
+   "note": "missing gross_stage3_assets, total_equity"
+  },
+  {
+   "covenant": "navi-gnpa-to-nw",
+   "date": "2026-09-30",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [
+    "net_worth = net_worth.total_equity"
+   ],
+   "note": "missing gross_stage3_assets"
+  },
+  {
+   "covenant": "navi-alm",
+   "date": "2025-09-30",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "other covenant"
+  },
+  {
+   "covenant": "navi-alm",
+   "date": "2025-12-31",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "other covenant"
+  },
+  {
+   "covenant": "navi-alm",
+   "date": "2026-03-31",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "other covenant"
+  },
+  {
+   "covenant": "navi-alm",
+   "date": "2026-06-30",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "other covenant"
+  },
+  {
+   "covenant": "navi-alm",
+   "date": "2026-09-30",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "other covenant"
+  },
+  {
+   "covenant": "navi-top20",
+   "date": "2025-09-30",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "other covenant"
+  },
+  {
+   "covenant": "navi-top20",
+   "date": "2025-12-31",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "other covenant"
+  },
+  {
+   "covenant": "navi-top20",
+   "date": "2026-03-31",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "other covenant"
+  },
+  {
+   "covenant": "navi-top20",
+   "date": "2026-06-30",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "other covenant"
+  },
+  {
+   "covenant": "navi-top20",
+   "date": "2026-09-30",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "other covenant"
+  },
+  {
+   "covenant": "navi-top30-unsecured",
+   "date": "2025-09-30",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "other covenant"
+  },
+  {
+   "covenant": "navi-top30-unsecured",
+   "date": "2025-12-31",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "other covenant"
+  },
+  {
+   "covenant": "navi-top30-unsecured",
+   "date": "2026-03-31",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "other covenant"
+  },
+  {
+   "covenant": "navi-top30-unsecured",
+   "date": "2026-06-30",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "other covenant"
+  },
+  {
+   "covenant": "navi-top30-unsecured",
+   "date": "2026-09-30",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "other covenant"
+  },
+  {
+   "covenant": "navi-security-cover",
+   "date": "2025-09-30",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "security_cover covenant"
+  },
+  {
+   "covenant": "navi-security-cover",
+   "date": "2025-12-31",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "security_cover covenant"
+  },
+  {
+   "covenant": "navi-security-cover",
+   "date": "2026-03-31",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "security_cover covenant"
+  },
+  {
+   "covenant": "navi-security-cover",
+   "date": "2026-06-30",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "security_cover covenant"
+  },
+  {
+   "covenant": "navi-security-cover",
+   "date": "2026-09-30",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "security_cover covenant"
+  }
+ ]
+}

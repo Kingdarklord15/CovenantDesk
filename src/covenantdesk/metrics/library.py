@@ -122,6 +122,23 @@ def net_worth_total_equity(p: Period) -> Decimal:
     return need(p, "total_equity")
 
 
+def net_worth_capital_plus_other_equity(p: Period) -> Decimal:
+    """Equity share capital + other equity, the literal wording of many Reg 52(4) notes.
+
+    Leaves out instruments entirely equity in nature (e.g. CCPS) even though they sit in equity.
+    """
+    return need(p, "equity_share_capital") + need(p, "other_equity")
+
+
+def net_worth_less_prepaid_and_dta(p: Period) -> Decimal:
+    return net_worth_less_prepaid(p) - need(p, "deferred_tax_assets")
+
+
+def net_worth_less_prepaid(p: Period) -> Decimal:
+    """Total equity - prepaid expenses (some NBFCs strip prepaids from net worth)."""
+    return need(p, "total_equity") - need(p, "prepaid_expenses")
+
+
 def tnw_standard(p: Period) -> Decimal:
     """Total equity - goodwill - other intangible assets."""
     return need(p, "total_equity") - optional(p, "goodwill") - need(p, "intangible_assets")
@@ -129,6 +146,31 @@ def tnw_standard(p: Period) -> Decimal:
 
 def tnw_excl_deferred_tax_assets(p: Period) -> Decimal:
     return tnw_standard(p) - need(p, "deferred_tax_assets")
+
+
+def tnw_incl_ccps_less_dta(p: Period) -> Decimal:
+    """Share capital + compulsorily convertible instruments + other equity
+    - goodwill - intangibles - deferred tax assets (the parts a results filing shows)."""
+    return (
+        need(p, "equity_share_capital")
+        + optional(p, "instruments_entirely_equity")
+        + need(p, "other_equity")
+        - optional(p, "goodwill")
+        - optional(p, "intangible_assets")
+        - need(p, "deferred_tax_assets")
+    )
+
+
+def tnw_full_deductions(p: Period) -> Decimal:
+    """As above, also less equity-like investments and first-loss guarantees (FLDG).
+
+    Neither appears on the face of the balance sheet, so this usually raises MissingInput.
+    """
+    return (
+        tnw_incl_ccps_less_dta(p)
+        - need(p, "equity_investments")
+        - need(p, "fldg_managed_portfolio")
+    )
 
 
 # --- Asset quality (lenders) ------------------------------------------------------------------
@@ -157,8 +199,13 @@ VARIANTS: dict[str, MetricFn] = {
     "ebit.standard": ebit_standard,
     "debt_service.standard": debt_service_standard,
     "net_worth.total_equity": net_worth_total_equity,
+    "net_worth.capital_plus_other_equity": net_worth_capital_plus_other_equity,
+    "net_worth.less_prepaid": net_worth_less_prepaid,
+    "net_worth.less_prepaid_and_dta": net_worth_less_prepaid_and_dta,
     "tnw.standard": tnw_standard,
     "tnw.excl_deferred_tax_assets": tnw_excl_deferred_tax_assets,
+    "tnw.incl_ccps_less_dta": tnw_incl_ccps_less_dta,
+    "tnw.full_deductions": tnw_full_deductions,
     "gnpa_ratio.stage3": gnpa_ratio_stage3,
     "nnpa_ratio.stage3": nnpa_ratio_stage3,
 }

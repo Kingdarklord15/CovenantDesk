@@ -32,6 +32,13 @@ class Period(BaseModel):
 
     # Balance sheet (stock) items
     total_equity: Decimal | None = None
+    equity_share_capital: Decimal | None = None
+    instruments_entirely_equity: Decimal | None = None  # e.g. CCPS shown inside equity
+    other_equity: Decimal | None = None
+    prepaid_expenses: Decimal | None = None
+    total_assets: Decimal | None = None
+    equity_investments: Decimal | None = None  # investments in subsidiaries/equity-like
+    fldg_managed_portfolio: Decimal | None = None  # first-loss guarantees given
     goodwill: Decimal | None = None
     intangible_assets: Decimal | None = None
     deferred_tax_assets: Decimal | None = None
@@ -52,6 +59,8 @@ class Period(BaseModel):
     net_advances: Decimal | None = None
     capital_adequacy_ratio: Decimal | None = None
     tier1_ratio: Decimal | None = None
+    gross_stage3_ratio: Decimal | None = None  # as reported by the issuer, a fraction
+    net_stage3_ratio: Decimal | None = None
 
     # Flow items over the period
     revenue: Decimal | None = None
@@ -76,7 +85,12 @@ class Period(BaseModel):
         "principal_repayments",
     )
     # Reported ratios: neither stock amounts nor flows; never scaled.
-    RATIO_FIELDS: ClassVar[tuple[str, ...]] = ("capital_adequacy_ratio", "tier1_ratio")
+    RATIO_FIELDS: ClassVar[tuple[str, ...]] = (
+        "capital_adequacy_ratio",
+        "tier1_ratio",
+        "gross_stage3_ratio",
+        "net_stage3_ratio",
+    )
 
     @classmethod
     def line_items(cls) -> tuple[str, ...]:

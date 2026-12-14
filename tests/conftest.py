@@ -15,6 +15,13 @@ def make_quarter(period_end: date = date(2026, 9, 30), **overrides: Decimal | No
     """A made-up NBFC quarter. Figures in ₹ crore; easy to check by hand."""
     values: dict[str, Decimal | None] = {
         "total_equity": cr(5000),
+        "equity_share_capital": cr(400),
+        "instruments_entirely_equity": cr(100),
+        "other_equity": cr(4500),
+        "prepaid_expenses": cr(10),
+        "total_assets": cr(27000),
+        "equity_investments": cr(40),
+        "fldg_managed_portfolio": cr(20),
         "goodwill": cr(100),
         "intangible_assets": cr(50),
         "deferred_tax_assets": cr(30),
@@ -34,6 +41,8 @@ def make_quarter(period_end: date = date(2026, 9, 30), **overrides: Decimal | No
         "net_advances": cr(19500),
         "capital_adequacy_ratio": Decimal("0.21"),
         "tier1_ratio": Decimal("0.17"),
+        "gross_stage3_ratio": Decimal("0.03"),
+        "net_stage3_ratio": Decimal("0.0154"),
         "revenue": cr(2500),
         "other_income": cr(50),
         "finance_costs": cr(900),

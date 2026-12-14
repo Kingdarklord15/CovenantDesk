@@ -55,3 +55,22 @@ The issuer's own scanned certificates are confirmed for Jun 2026 and Sep 2026 on
 | 30 Sep 2025 | Poor scan; column F totals don't confirm. |
 | 31 Dec 2025 | Table found (NSE filing p.5) but no rows read. |
 | 31 Mar 2026 | Some cells hold two figures ("13,18,047.36 / 3,19,845.58"); no rows read. |
+
+## Navi Finserv (issuer #2)
+
+- **Debt-equity note vs the number.** Navi's note 1 defines debt-equity as Total Debt /
+  (Equity + Other equity). From Mar 2026 the balance sheet also carries ₹500m of
+  "instruments entirely equity in nature" (CCPS). The printed ratio (2.99, 3.19) only
+  reproduces if they are included, so the figure follows total equity, not the note's
+  wording. Harmless here, but a trustee would ask for the note to be corrected.
+- **Net worth restated.** The Sep 2025 filing printed net worth 30,427.32 (₹m); the Sep 2026
+  filing prints the same date as 31,298.76. The gap, 871.44, is exactly Sep 2025's deferred
+  tax assets: the note stopped deducting DTA (old note: "- Deferred Tax Asset"; new note
+  doesn't). Covenant testing must use one definition consistently.
+- **Debt / TNW can't be tested from public filings.** The IM's TNW deducts equity-like
+  investments and FLDG on the managed portfolio, which the results don't show. We report
+  *cannot test* and a proxy (3.28x at Sep 2026, 18% headroom) that overstates TNW.
+- **Q1/Q3 have no balance sheet.** Only ratios are published for June and December, so
+  amounts can't be recomputed for those quarters.
+- **Dec 2025 scan.** Two OCR readings of the same figure disagree by one digit (net worth
+  33,048.07 vs 33,648.07) and we leave it unresolved rather than pick one.

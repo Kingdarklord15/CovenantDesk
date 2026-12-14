@@ -33,6 +33,11 @@ EXPECTED: dict[str, Decimal] = {
     "net_worth.total_equity": cr(5000),
     "tnw.standard": cr(4850),  # 5000 - 100 - 50
     "tnw.excl_deferred_tax_assets": cr(4820),
+    "net_worth.capital_plus_other_equity": cr(4900),  # 400 + 4500, CCPS left out
+    "net_worth.less_prepaid": cr(4990),
+    "net_worth.less_prepaid_and_dta": cr(4960),
+    "tnw.incl_ccps_less_dta": cr(4820),  # 400 + 100 + 4500 - 100 - 50 - 30
+    "tnw.full_deductions": cr(4760),  # less 40 equity investments, 20 FLDG
     "gnpa_ratio.stage3": Decimal("0.03"),
     "nnpa_ratio.stage3": Decimal(300) / Decimal(19500),
 }

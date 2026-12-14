@@ -1,0 +1,89 @@
+{
+  "issuer": "Navi Finserv Limited",
+  "isin": "INE342T07627",
+  "doc": "data/raw/navi/offer/im_INE342T07627.pdf",
+  "reviewed_by": "author",
+  "note": "Hand-encoded from the information memorandum (financial covenants on p.80-81). Gold set for covenant extraction. Every quote is checked verbatim against the PDF text by tests.",
+  "covenants": [
+    {
+      "id": "navi-crar", "isin": "INE342T07627", "type": "financial_ratio",
+      "description": "Capital adequacy ratio at least 20%",
+      "expression": "crar", "comparator": ">=", "threshold": "20", "threshold_kind": "percent",
+      "definitions": {"crar": {"variant": "capital_adequacy_ratio.reported"}},
+      "first_test_date": "2025-09-30",
+      "source": {"doc": "im_INE342T07627.pdf", "page": 80, "quote": "The capital adequacy ratio (as defined in NBFC Regulations) shall be 20%"}
+    },
+    {
+      "id": "navi-tier1", "isin": "INE342T07627", "type": "financial_ratio",
+      "description": "Tier I capital ratio at least 18%",
+      "expression": "tier1", "comparator": ">=", "threshold": "18", "threshold_kind": "percent",
+      "definitions": {"tier1": {"variant": "tier1_ratio.reported"}},
+      "first_test_date": "2025-09-30",
+      "source": {"doc": "im_INE342T07627.pdf", "page": 80, "quote": "Tier I CAR shall be ≥18%, as per RBI regulations"}
+    },
+    {
+      "id": "navi-gnpa", "isin": "INE342T07627", "type": "financial_ratio",
+      "description": "Gross NPA at most 5%",
+      "expression": "gnpa", "comparator": "<=", "threshold": "5", "threshold_kind": "percent",
+      "definitions": {"gnpa": {"variant": "gross_stage3_ratio.reported", "assumed": true}},
+      "first_test_date": "2025-09-30",
+      "source": {"doc": "im_INE342T07627.pdf", "page": 80, "quote": "Gross NPA shall not exceed 5% (Five Percent)."}
+    },
+    {
+      "id": "navi-nnpa", "isin": "INE342T07627", "type": "financial_ratio",
+      "description": "Net NPA at most 3%",
+      "expression": "nnpa", "comparator": "<=", "threshold": "3", "threshold_kind": "percent",
+      "definitions": {"nnpa": {"variant": "net_stage3_ratio.reported", "assumed": true}},
+      "first_test_date": "2025-09-30",
+      "source": {"doc": "im_INE342T07627.pdf", "page": 80, "quote": "Net NPA net shall not exceed 3% (Three Percent)."}
+    },
+    {
+      "id": "navi-debt-tnw", "isin": "INE342T07627", "type": "financial_ratio",
+      "description": "Total debt to tangible net worth at most 4x",
+      "expression": "debt / tnw", "comparator": "<=", "threshold": "4", "threshold_kind": "ratio",
+      "definitions": {"debt": {"variant": "debt.gross", "assumed": true}, "tnw": {"variant": "tnw.full_deductions"}},
+      "first_test_date": "2025-09-30",
+      "source": {"doc": "im_INE342T07627.pdf", "page": 81, "quote": "Total Debt to Tangible Net worth shall not exceed 4 times."}
+    },
+    {
+      "id": "navi-min-net-worth", "isin": "INE342T07627", "type": "financial_amount",
+      "description": "Standalone net worth at least ₹2,800 crore",
+      "expression": "net_worth", "comparator": ">=", "threshold": "2800", "threshold_kind": "amount", "threshold_unit": "crore",
+      "definitions": {"net_worth": {"variant": "net_worth.total_equity", "assumed": true}},
+      "first_test_date": "2025-09-30",
+      "source": {"doc": "im_INE342T07627.pdf", "page": 81, "quote": "Minimum standalone net worth of INR 2800 Crs"}
+    },
+    {
+      "id": "navi-gnpa-to-nw", "isin": "INE342T07627", "type": "financial_ratio",
+      "description": "Gross NPA amount to net worth at most 12%",
+      "expression": "gross_stage3_assets / net_worth", "comparator": "<=", "threshold": "12", "threshold_kind": "percent",
+      "definitions": {"gross_stage3_assets": {"variant": "gross_stage3_assets.reported"}, "net_worth": {"variant": "net_worth.total_equity", "assumed": true}},
+      "first_test_date": "2025-09-30",
+      "source": {"doc": "im_INE342T07627.pdf", "page": 81, "quote": "GNPA (as per Ind AS)/ Net worth should not exceed 12%"}
+    },
+    {
+      "id": "navi-alm", "isin": "INE342T07627", "type": "other",
+      "description": "Cumulative ALM mismatches positive for all buckets up to 1 year (not in results filings)",
+      "first_test_date": "2025-09-30",
+      "source": {"doc": "im_INE342T07627.pdf", "page": 81, "quote": "Cumulative mismatches in ALM should be positive for all buckets upto 1 year"}
+    },
+    {
+      "id": "navi-top20", "isin": "INE342T07627", "type": "other",
+      "description": "Exposure to top 20 borrowers at most 5% of net worth (not in results filings)",
+      "first_test_date": "2025-09-30",
+      "source": {"doc": "im_INE342T07627.pdf", "page": 81, "quote": "The exposure of the Issuer to its top 20 borrowers shall not exceed 5% of its Net worth."}
+    },
+    {
+      "id": "navi-top30-unsecured", "isin": "INE342T07627", "type": "other",
+      "description": "Exposure to top 30 unsecured borrowers at most 1% of net worth (not in results filings)",
+      "first_test_date": "2025-09-30",
+      "source": {"doc": "im_INE342T07627.pdf", "page": 81, "quote": "The exposure of the Issuer to its top 30 unsecured borrowers shall not exceed 1% of its Net worth"}
+    },
+    {
+      "id": "navi-security-cover", "isin": "INE342T07627", "type": "security_cover",
+      "description": "Minimum security cover 1.10x on hypothecated receivables",
+      "first_test_date": "2025-09-30",
+      "source": {"doc": "im_INE342T07627.pdf", "page": 81, "quote": "Minimum Security Cover 1.10x (One point one zero times)"}
+    }
+  ]
+}
