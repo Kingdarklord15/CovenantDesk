@@ -13,8 +13,18 @@ Same idea as [TapeRecon](https://github.com/Kingdarklord15/taperecon): language 
 | Domain notes and feasibility ([docs/notes/M0_domain.md](docs/notes/M0_domain.md), [docs/feasibility.md](docs/feasibility.md)) | done |
 | Metric library with named definition variants | done |
 | Covenant rule language and evaluator | done |
+| Security cover certificate model and cover formulas (Annex-VA) | done |
+| Tie-out at printed precision | done |
+| Error injection and playbook investigator, with evaluation | done |
 | Real filings for the first issuers | downloading by hand |
-| Covenant extraction, certificate parsing, tie-out | next |
+| Covenant extraction and certificate PDF parsing | next |
+
+## Results so far
+
+On seeded synthetic cases only: see [results/leaderboard.md](results/leaderboard.md), generated
+by `scripts/eval_playbook.py`. CI runs `scripts/eval_gate.py` and fails if a score drops below
+[results/eval_baseline.json](results/eval_baseline.json). Results on real filings will be added
+once they are downloaded.
 
 Reference for the rules: SEBI Master Circular for Debenture Trustees, 28 September 2026.
 
@@ -23,6 +33,7 @@ Reference for the rules: SEBI Master Circular for Debenture Trustees, 28 Septemb
 ```
 uv sync --all-groups
 uv run pytest
+uv run python scripts/eval_playbook.py
 ```
 
 ## Planned

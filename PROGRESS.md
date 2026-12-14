@@ -13,5 +13,12 @@
 - M3 part 1: covenant rule language, safe expression parser, evaluator with statuses and
   headroom. 83 tests in total.
 
+- M4 core: Annex-VA certificate model, cover formulas (read from the circular's p.59 images),
+  certificate arithmetic checks, tie-out at printed precision.
+- M5: seeded error-injection environment and playbook investigator. First evaluation came out
+  at 100% on everything, which only meant the cases were too easy. Added benign rounding cases
+  and compound (two-change) errors; exact tie-out now shows its real trade-off (it flags benign
+  rounding, which the playbook then explains). Eval gate in CI.
+
 Next: download offer documents, results and certificates for 3 issuers; then covenant
 extraction (M3 part 2) and certificate parsing (M4).
