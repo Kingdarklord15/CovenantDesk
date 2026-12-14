@@ -27,18 +27,31 @@ Things the data doesn't explain yet. Each one says what was tested.
 - **Still open:** why the earmarked assets don't equal 1.00x + 1.25x of the two debt classes
   (they imply about 1.12x on the other debt). Possibly some other debt needs less than 1.25x.
 
-### 2. Quarters that couldn't be read automatically
+### 2. The trustee's copy and the issuer's certificate use different debt figures
 
-| Quarter | Source used | What happened |
-|---|---|---|
-| 31 Dec 2024 | results filing | Annexure A is on p.21, upright, but its rules are too faint for line detection. |
-| 31 Mar 2025 | results filing | Older 13-column layout (p.27). Needs a separate reader. |
-| 30 Jun 2025 | results filing | No Annex-VA table in the website PDF; no standalone filing downloaded yet. |
-| 30 Sep 2025 | results filing | Found (p.22) but the scan is poor; column F totals don't confirm. |
-| 31 Dec 2025 | NSE filing | Table found (p.5) but no rows read: needs debugging. |
-| 31 Mar 2026 | NSE filing | Prints two figures in some cells (e.g. Loans "13,18,047.36 / 3,19,845.58"); no rows read yet. |
-| 30 Jun 2026 | NSE filing | **Read and confirmed**; ties to the trustee. |
-| 30 Sep 2026 | results filing | **Read and confirmed**; the trustee's certificate isn't published yet. |
+For 30 Jun 2026, the statement attached to the trustee's certificate lists pari-passu debt of
+Rs 1,41,710.66 crore (NCDs 51,075.18 + other 90,635.49) and marks the other debt "Yes" in
+column E. Muthoot's own certificate for the same date lists Rs 14,41,237.44 million (Rs 1,44,123.74
+crore; NCDs 52,750.33 + other 91,373.42) and marks the other debt "No". Covers: 1.0972x from the
+trustee's copy, 1.0788x from the issuer's. Both round to the trustee's stated 1.1.
 
-A cover figure is only reported when every column it uses (F for book; F, M and N for market)
-matches the certificate's printed column totals in both sections after OCR.
+Likely explanation (not yet checked): the trustee's copy covers only the NCDs for which IDBI
+Trusteeship is trustee, while the issuer's certificate covers all its secured listed NCDs.
+
+### 3. Coverage of the tie-out
+
+See `results/recon_muthoot.md`. All 8 quarters with a trustee figure (Sep 2024 - Jun 2026) tie to
+it: 6 fully confirmed from the trustee's digital copy, 2 (Mar 2025, Mar 2026) on section totals
+only, because their plain-text layout couldn't be read line by line. Sep 2026 has no trustee
+certificate yet.
+
+The issuer's own scanned certificates are confirmed for Jun 2026 and Sep 2026 only:
+
+| Quarter | Issuer certificate: what happened |
+|---|---|
+| 31 Dec 2024 | Annexure A's rules are too faint for line detection. |
+| 31 Mar 2025 | Older 13-column layout. |
+| 30 Jun 2025 | No Annex-VA table in the website PDF. |
+| 30 Sep 2025 | Poor scan; column F totals don't confirm. |
+| 31 Dec 2025 | Table found (NSE filing p.5) but no rows read. |
+| 31 Mar 2026 | Some cells hold two figures ("13,18,047.36 / 3,19,845.58"); no rows read. |

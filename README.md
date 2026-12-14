@@ -19,7 +19,8 @@ Same idea as [TapeRecon](https://github.com/Kingdarklord15/taperecon): language 
 | Real filings: Muthoot Finance (8 quarters + offer document) | downloaded |
 | Certificate reader: scanned, sideways Annex-VA tables via grid detection + OCR | done |
 | Trustee's own certificates (IDBI Trusteeship) as the benchmark | 8 quarters read |
-| First real tie-out (Muthoot Finance) | 2 quarters confirmed; Jun 2026 ties to the trustee |
+| Trustee's copy of the statement (digital table or positioned text) | 8 quarters read |
+| Tie-out against the trustee (Muthoot Finance) | 8 of 8 quarters with a trustee figure tie |
 | Covenant extraction from offer documents; issuer with ratio covenants | next |
 
 ## Results so far

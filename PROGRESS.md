@@ -42,5 +42,13 @@
   totals, even if an unrelated cell was misread.
 - Result: 30 Jun 2026 cover 1.0788x (book) / 1.0789x (market) ties to the trustee's 1.1 / 1.1.
 
+- The trustee's certificates carry the issuer's Annex-VA statement as a digital table (in crore).
+  Reader for it: PyMuPDF table extraction, or for plain-text layouts, number lines as rows with
+  labels taken from the midpoint bands and fragments ("1 31 804 74") joined. Columns found by
+  header text; for the plain-text layout, by the two known letter layouts (A-O, A-P).
+- Arithmetic check now allows one unit in the last place per summed item for copies re-expressed
+  in a larger unit (crore), and nothing more.
+- Result: all 8 quarters with a trustee figure tie (6 fully confirmed, 2 on totals only).
+
 Next: download offer documents, results and certificates for 3 issuers; then covenant
 extraction (M3 part 2) and certificate parsing (M4).
