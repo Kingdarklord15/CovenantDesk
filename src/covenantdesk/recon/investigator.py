@@ -89,6 +89,7 @@ class Workbench:
         return {
             "formula": cov.expression,
             "terms": terms,
+            "alternative_definitions": {t: alternative_variants(v) for t, v in terms.items()},
             "measurement": str(cov.measurement),
             "basis": str(cov.basis),
             "first_break": str(self.at),
@@ -209,8 +210,9 @@ Possible causes:
 - stale_quarter: the previous quarter's figure was reprinted (try_stale_quarter).
 - unexplained: none of the above reproduces it (e.g. a typo, or two changes at once).
 
-Test one hypothesis per call. Conclude only with a cause a tool result reproduced; if nothing
-did after the plausible checks, conclude "unexplained". Reply with JSON only:
+Test one hypothesis per call. Work through the alternative definitions listed for each term,
+then the other causes. Conclude only with a cause a tool result reproduced; if nothing did
+after the plausible checks, conclude "unexplained". Reply with JSON only:
 {"tool": <tool>, "term": "", "variant": "", "measurement": "", "basis": "", "kind": ""}
 Tools: list_variants(term), try_definition(term, variant), try_measurement(measurement),
 try_basis(basis), try_rounding(), try_unit_slip(), try_stale_quarter(), conclude(kind)."""
