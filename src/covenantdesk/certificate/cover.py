@@ -88,7 +88,7 @@ class ArithmeticIssue:
         return self.printed - self.expected
 
 
-SUM_C_TO_I = (Col.C, Col.D, Col.E, Col.F, Col.G, Col.H, Col.I)
+SUM_C_TO_I = (Col.C, Col.D, Col.F, Col.G, Col.H_DEBT, Col.H, Col.I)
 SUM_K_TO_N = (Col.K, Col.L, Col.M, Col.N)
 
 

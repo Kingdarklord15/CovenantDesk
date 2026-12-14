@@ -19,10 +19,12 @@ from covenantdesk.metrics import Unit
 class Col(StrEnum):
     C = "C"  # exclusive charge: debt for which this certificate is issued
     D = "D"  # exclusive charge: other secured debt
-    E = "E"  # pari-passu: debt for which this certificate is issued
+    # Column E ("pari-passu: debt for which this certificate is issued") is a Yes/No flag in the
+    # SEBI format, not an amount, so it lives on Row.this_certificate rather than here.
     F = "F"  # pari-passu: assets shared by pari-passu debt holders (incl. this debt)
     G = "G"  # other assets with a pari-passu charge (excluding F)
-    H = "H"  # assets not offered as security
+    H_DEBT = "H_debt"  # column H, first part: debt not backed by any assets offered as security
+    H = "H"  # column H, second part: assets not offered as security
     I = "I"  # noqa: E741 - elimination of amounts counted more than once (negative)
     J = "J"  # total, C to H (plus I)
     K = "K"  # market value, exclusive-charge assets
@@ -52,6 +54,7 @@ class Row(BaseModel):
     section: Section
     kind: RowKind = RowKind.LINE
     values: dict[Col, Decimal] = Field(default_factory=dict)
+    this_certificate: bool | None = None  # column E, Yes/No
     page: int | None = None  # where the row is printed, for citations
 
     def get(self, col: Col) -> Decimal:
@@ -78,6 +81,7 @@ class Certificate(BaseModel):
     unit: Unit
     rows: tuple[Row, ...]
     reported: ReportedCover = ReportedCover()
+    reported_text: dict[str, str] = Field(default_factory=dict)  # cover cells exactly as printed
     decimals: int = Field(default=2, ge=0, le=6)  # precision the ratios are printed to
     source_doc: str | None = None
 
