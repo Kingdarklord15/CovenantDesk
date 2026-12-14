@@ -42,7 +42,7 @@ Things it couldn't explain are listed in [docs/open_questions.md](docs/open_ques
 | Explaining breaks, playbook | 100% correct, 0% wrong explanation (with honest caveats) | [leaderboard](results/leaderboard.md) |
 | Covenant extraction, Navi IM | LLM + verified quotes: precision **1.00**, recall 0.64, all thresholds exact; regex: precision 0.57-0.70 | [extraction](results/extraction.md) |
 | Hard negative: Muthoot 1,071-page prospectus | LLM: **0** false covenants; regex: 30 | [extraction](results/extraction.md) |
-| Explaining breaks: playbook vs LLM unscoped vs LLM with tools + verifier | see file | [investigator](results/investigator.md) |
+| Explaining breaks (8 cases): playbook vs 3B LLM one-shot vs 3B LLM with tools + verifier | playbook 100%; one-shot LLM **wrong on all 8**; tools + verifier: 0 wrong, but gives up on 6 | [investigator](results/investigator.md) |
 | Next-quarter breach probability | isotonic calibration: ECE 0.020 → 0.008 | [calibration](results/calibration.md) |
 
 LLM results use **Qwen2.5-3B-Instruct on 2 CPU cores** through a local llama.cpp server - no API

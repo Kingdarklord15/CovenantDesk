@@ -1,0 +1,863 @@
+{
+ "summary": {
+  "model": "qwen2.5-3b",
+  "cases": 8,
+  "playbook": {
+   "accuracy": 1.0,
+   "confidently_wrong": 0.0,
+   "unexplained_when_explainable": 0
+  },
+  "unscoped": {
+   "accuracy": 0.0,
+   "confidently_wrong": 1.0,
+   "unexplained_when_explainable": 0
+  },
+  "scoped": {
+   "accuracy": 0.25,
+   "confidently_wrong": 0.0,
+   "unexplained_when_explainable": 6
+  },
+  "scoped_mean_calls": 5.5,
+  "scoped_rejected_conclusions": 4,
+  "scoped_budget_exhausted": 0,
+  "mean_seconds_scoped": 85.4,
+  "by_kind": {
+   "definition": {
+    "playbook": 1,
+    "unscoped": 0,
+    "scoped": 0
+   },
+   "measurement": {
+    "playbook": 1,
+    "unscoped": 0,
+    "scoped": 0
+   },
+   "basis": {
+    "playbook": 1,
+    "unscoped": 0,
+    "scoped": 0
+   },
+   "unit_slip": {
+    "playbook": 1,
+    "unscoped": 0,
+    "scoped": 0
+   },
+   "stale_quarter": {
+    "playbook": 1,
+    "unscoped": 0,
+    "scoped": 0
+   },
+   "rounding": {
+    "playbook": 1,
+    "unscoped": 0,
+    "scoped": 0
+   },
+   "typo": {
+    "playbook": 1,
+    "unscoped": 0,
+    "scoped": 1
+   },
+   "compound": {
+    "playbook": 1,
+    "unscoped": 0,
+    "scoped": 1
+   }
+  }
+ },
+ "cases": [
+  {
+   "seed": 1000,
+   "planted": "definition",
+   "expected": "definition",
+   "playbook": "definition",
+   "unscoped": "rounding",
+   "scoped": "unexplained",
+   "scoped_calls": 9,
+   "scoped_rejected": 0,
+   "scoped_gave_up": false,
+   "seconds_unscoped": 0.0,
+   "seconds_scoped": 108.4,
+   "tokens": 7925,
+   "transcript": [
+    {
+     "tool": "list_variants",
+     "args": {
+      "term": "net_debt",
+      "variant": "cash_bank_liquid"
+     },
+     "result": {
+      "term": "net_debt",
+      "current": "net_debt.cash_and_bank",
+      "alternatives": {
+       "net_debt.cash_bank_liquid": "",
+       "net_debt.cash_only": ""
+      }
+     }
+    },
+    {
+     "tool": "try_definition",
+     "args": {
+      "term": "net_debt",
+      "variant": "cash_bank_liquid"
+     },
+     "result": {
+      "error": "unknown variant 'cash_bank_liquid'; use list_variants"
+     }
+    },
+    {
+     "tool": "list_variants",
+     "args": {
+      "term": "net_debt"
+     },
+     "result": {
+      "term": "net_debt",
+      "current": "net_debt.cash_and_bank",
+      "alternatives": {
+       "net_debt.cash_bank_liquid": "",
+       "net_debt.cash_only": ""
+      }
+     }
+    },
+    {
+     "tool": "try_definition",
+     "args": {
+      "term": "net_debt",
+      "variant": "cash_only"
+     },
+     "result": {
+      "error": "unknown variant 'cash_only'; use list_variants"
+     }
+    },
+    {
+     "tool": "list_variants",
+     "args": {
+      "term": "net_debt"
+     },
+     "result": {
+      "term": "net_debt",
+      "current": "net_debt.cash_and_bank",
+      "alternatives": {
+       "net_debt.cash_bank_liquid": "",
+       "net_debt.cash_only": ""
+      }
+     }
+    },
+    {
+     "tool": "try_definition",
+     "args": {
+      "term": "net_debt"
+     },
+     "result": {
+      "error": "unknown variant ''; use list_variants"
+     }
+    },
+    {
+     "tool": "list_variants",
+     "args": {
+      "term": "net_debt"
+     },
+     "result": {
+      "term": "net_debt",
+      "current": "net_debt.cash_and_bank",
+      "alternatives": {
+       "net_debt.cash_bank_liquid": "",
+       "net_debt.cash_only": ""
+      }
+     }
+    },
+    {
+     "tool": "try_measurement",
+     "args": {
+      "term": "net_debt",
+      "measurement": "as_reported"
+     },
+     "result": {
+      "reproduces_every_quarter": false,
+      "quarters": [
+       {
+        "quarter": "2025-12-31",
+        "ours": "31.9857",
+        "theirs": "7.01",
+        "match": false
+       },
+       {
+        "quarter": "2026-03-31",
+        "ours": "22.7591",
+        "theirs": "5.52",
+        "match": false
+       },
+       {
+        "quarter": "2026-06-30",
+        "ours": "22.3721",
+        "theirs": "6.68",
+        "match": false
+       },
+       {
+        "quarter": "2026-09-30",
+        "ours": "21.2178",
+        "theirs": "6.22",
+        "match": false
+       }
+      ]
+     }
+    },
+    {
+     "conclude": "unexplained"
+    }
+   ]
+  },
+  {
+   "seed": 1000,
+   "planted": "measurement",
+   "expected": "measurement",
+   "playbook": "measurement",
+   "unscoped": "definition",
+   "scoped": "unexplained",
+   "scoped_calls": 3,
+   "scoped_rejected": 0,
+   "scoped_gave_up": false,
+   "seconds_unscoped": 44.8,
+   "seconds_scoped": 46.7,
+   "tokens": 3157,
+   "transcript": [
+    {
+     "tool": "list_variants",
+     "args": {
+      "term": "net_debt.cash_and_bank",
+      "measurement": "ttm",
+      "basis": "standalone"
+     },
+     "result": {
+      "term": "net_debt.cash_and_bank",
+      "current": "net_debt.cash_and_bank",
+      "alternatives": {
+       "net_debt.cash_bank_liquid": "",
+       "net_debt.cash_only": ""
+      }
+     }
+    },
+    {
+     "tool": "try_definition",
+     "args": {
+      "term": "net_debt.cash_and_bank",
+      "variant": "net_debt.cash_bank_liquid",
+      "measurement": "ttm",
+      "basis": "standalone"
+     },
+     "result": {
+      "error": "'net_debt.cash_and_bank' is not in the formula"
+     }
+    },
+    {
+     "conclude": "unexplained"
+    }
+   ]
+  },
+  {
+   "seed": 1000,
+   "planted": "basis",
+   "expected": "basis",
+   "playbook": "basis",
+   "unscoped": "rounding",
+   "scoped": "unexplained",
+   "scoped_calls": 6,
+   "scoped_rejected": 1,
+   "scoped_gave_up": false,
+   "seconds_unscoped": 30.0,
+   "seconds_scoped": 87.7,
+   "tokens": 6094,
+   "transcript": [
+    {
+     "tool": "list_variants",
+     "args": {
+      "term": "capital_adequacy_ratio.reported",
+      "measurement": "as_reported",
+      "basis": "standalone"
+     },
+     "result": {
+      "term": "capital_adequacy_ratio.reported",
+      "current": "capital_adequacy_ratio.reported",
+      "alternatives": {}
+     }
+    },
+    {
+     "tool": "try_definition",
+     "args": {
+      "term": "capital_adequacy_ratio.reported",
+      "measurement": "as_reported",
+      "basis": "standalone"
+     },
+     "result": {
+      "error": "unknown variant ''; use list_variants"
+     }
+    },
+    {
+     "tool": "list_variants",
+     "args": {
+      "term": "capital_adequacy_ratio.reported",
+      "measurement": "as_reported",
+      "basis": "standalone"
+     },
+     "result": {
+      "term": "capital_adequacy_ratio.reported",
+      "current": "capital_adequacy_ratio.reported",
+      "alternatives": {}
+     }
+    },
+    {
+     "tool": "try_measurement",
+     "args": {
+      "term": "capital_adequacy_ratio.reported",
+      "measurement": "as_reported",
+      "basis": "standalone"
+     },
+     "result": {
+      "reproduces_every_quarter": false,
+      "quarters": [
+       {
+        "quarter": "2025-12-31",
+        "ours": "0.231200",
+        "theirs": "0.2025",
+        "match": false
+       },
+       {
+        "quarter": "2026-03-31",
+        "ours": "0.198300",
+        "theirs": "0.2326",
+        "match": false
+       },
+       {
+        "quarter": "2026-06-30",
+        "ours": "0.203300",
+        "theirs": "0.2494",
+        "match": false
+       },
+       {
+        "quarter": "2026-09-30",
+        "ours": "0.241700",
+        "theirs": "0.2332",
+        "match": false
+       }
+      ]
+     }
+    },
+    {
+     "conclude": "definition",
+     "rejected": true
+    },
+    {
+     "conclude": "unexplained"
+    }
+   ]
+  },
+  {
+   "seed": 1000,
+   "planted": "unit_slip",
+   "expected": "unit_slip",
+   "playbook": "unit_slip",
+   "unscoped": "rounding",
+   "scoped": "unexplained",
+   "scoped_calls": 6,
+   "scoped_rejected": 1,
+   "scoped_gave_up": false,
+   "seconds_unscoped": 33.6,
+   "seconds_scoped": 95.9,
+   "tokens": 6103,
+   "transcript": [
+    {
+     "tool": "list_variants",
+     "args": {
+      "term": "capital_adequacy_ratio.reported",
+      "measurement": "as_reported",
+      "basis": "standalone"
+     },
+     "result": {
+      "term": "capital_adequacy_ratio.reported",
+      "current": "capital_adequacy_ratio.reported",
+      "alternatives": {}
+     }
+    },
+    {
+     "tool": "try_definition",
+     "args": {
+      "term": "capital_adequacy_ratio.reported",
+      "measurement": "as_reported",
+      "basis": "standalone"
+     },
+     "result": {
+      "error": "unknown variant ''; use list_variants"
+     }
+    },
+    {
+     "tool": "list_variants",
+     "args": {
+      "term": "capital_adequacy_ratio.reported",
+      "measurement": "as_reported",
+      "basis": "standalone"
+     },
+     "result": {
+      "term": "capital_adequacy_ratio.reported",
+      "current": "capital_adequacy_ratio.reported",
+      "alternatives": {}
+     }
+    },
+    {
+     "tool": "try_measurement",
+     "args": {
+      "term": "capital_adequacy_ratio.reported",
+      "measurement": "as_reported",
+      "basis": "standalone"
+     },
+     "result": {
+      "reproduces_every_quarter": false,
+      "quarters": [
+       {
+        "quarter": "2025-12-31",
+        "ours": "0.231200",
+        "theirs": "0.0023",
+        "match": false
+       },
+       {
+        "quarter": "2026-03-31",
+        "ours": "0.198300",
+        "theirs": "0.1983",
+        "match": true
+       },
+       {
+        "quarter": "2026-06-30",
+        "ours": "0.203300",
+        "theirs": "0.2033",
+        "match": true
+       },
+       {
+        "quarter": "2026-09-30",
+        "ours": "0.241700",
+        "theirs": "0.2417",
+        "match": true
+       }
+      ]
+     }
+    },
+    {
+     "conclude": "definition",
+     "rejected": true
+    },
+    {
+     "conclude": "unexplained"
+    }
+   ]
+  },
+  {
+   "seed": 1000,
+   "planted": "stale_quarter",
+   "expected": "stale_quarter",
+   "playbook": "stale_quarter",
+   "unscoped": "rounding",
+   "scoped": "unexplained",
+   "scoped_calls": 6,
+   "scoped_rejected": 1,
+   "scoped_gave_up": false,
+   "seconds_unscoped": 31.4,
+   "seconds_scoped": 95.7,
+   "tokens": 6094,
+   "transcript": [
+    {
+     "tool": "list_variants",
+     "args": {
+      "term": "capital_adequacy_ratio.reported",
+      "measurement": "as_reported",
+      "basis": "standalone"
+     },
+     "result": {
+      "term": "capital_adequacy_ratio.reported",
+      "current": "capital_adequacy_ratio.reported",
+      "alternatives": {}
+     }
+    },
+    {
+     "tool": "try_definition",
+     "args": {
+      "term": "capital_adequacy_ratio.reported",
+      "measurement": "as_reported",
+      "basis": "standalone"
+     },
+     "result": {
+      "error": "unknown variant ''; use list_variants"
+     }
+    },
+    {
+     "tool": "list_variants",
+     "args": {
+      "term": "capital_adequacy_ratio.reported",
+      "measurement": "as_reported",
+      "basis": "standalone"
+     },
+     "result": {
+      "term": "capital_adequacy_ratio.reported",
+      "current": "capital_adequacy_ratio.reported",
+      "alternatives": {}
+     }
+    },
+    {
+     "tool": "try_measurement",
+     "args": {
+      "term": "capital_adequacy_ratio.reported",
+      "measurement": "as_reported",
+      "basis": "standalone"
+     },
+     "result": {
+      "reproduces_every_quarter": false,
+      "quarters": [
+       {
+        "quarter": "2025-12-31",
+        "ours": "0.231200",
+        "theirs": "0.1781",
+        "match": false
+       },
+       {
+        "quarter": "2026-03-31",
+        "ours": "0.198300",
+        "theirs": "0.1983",
+        "match": true
+       },
+       {
+        "quarter": "2026-06-30",
+        "ours": "0.203300",
+        "theirs": "0.2033",
+        "match": true
+       },
+       {
+        "quarter": "2026-09-30",
+        "ours": "0.241700",
+        "theirs": "0.2417",
+        "match": true
+       }
+      ]
+     }
+    },
+    {
+     "conclude": "definition",
+     "rejected": true
+    },
+    {
+     "conclude": "unexplained"
+    }
+   ]
+  },
+  {
+   "seed": 1000,
+   "planted": "rounding",
+   "expected": "rounding",
+   "playbook": "rounding",
+   "unscoped": "definition",
+   "scoped": "unexplained",
+   "scoped_calls": 5,
+   "scoped_rejected": 0,
+   "scoped_gave_up": false,
+   "seconds_unscoped": 48.1,
+   "seconds_scoped": 94.4,
+   "tokens": 6495,
+   "transcript": [
+    {
+     "tool": "try_definition",
+     "args": {
+      "term": "net_debt",
+      "variant": "net_debt.cash_bank_liquid",
+      "measurement": "ttm",
+      "basis": "standalone"
+     },
+     "result": {
+      "reproduces_every_quarter": false,
+      "quarters": [
+       {
+        "quarter": "2025-12-31",
+        "ours": "4.4029",
+        "theirs": "4.50",
+        "match": false
+       },
+       {
+        "quarter": "2026-03-31",
+        "ours": "3.7939",
+        "theirs": "3.83",
+        "match": false
+       },
+       {
+        "quarter": "2026-06-30",
+        "ours": "5.4157",
+        "theirs": "5.59",
+        "match": false
+       },
+       {
+        "quarter": "2026-09-30",
+        "ours": "5.7096",
+        "theirs": "5.90",
+        "match": false
+       }
+      ]
+     }
+    },
+    {
+     "tool": "try_definition",
+     "args": {
+      "term": "net_debt",
+      "variant": "net_debt.cash_only",
+      "measurement": "ttm",
+      "basis": "standalone"
+     },
+     "result": {
+      "reproduces_every_quarter": false,
+      "quarters": [
+       {
+        "quarter": "2025-12-31",
+        "ours": "4.5799",
+        "theirs": "4.50",
+        "match": false
+       },
+       {
+        "quarter": "2026-03-31",
+        "ours": "3.9395",
+        "theirs": "3.83",
+        "match": false
+       },
+       {
+        "quarter": "2026-06-30",
+        "ours": "5.6693",
+        "theirs": "5.59",
+        "match": false
+       },
+       {
+        "quarter": "2026-09-30",
+        "ours": "5.9537",
+        "theirs": "5.90",
+        "match": false
+       }
+      ]
+     }
+    },
+    {
+     "tool": "try_definition",
+     "args": {
+      "term": "ebitda",
+      "variant": "ebitda.excl_exceptional",
+      "measurement": "ttm",
+      "basis": "standalone"
+     },
+     "result": {
+      "reproduces_every_quarter": false,
+      "quarters": [
+       {
+        "quarter": "2025-12-31",
+        "ours": "4.4646",
+        "theirs": "4.50",
+        "match": false
+       },
+       {
+        "quarter": "2026-03-31",
+        "ours": "3.7908",
+        "theirs": "3.83",
+        "match": false
+       },
+       {
+        "quarter": "2026-06-30",
+        "ours": "5.5315",
+        "theirs": "5.59",
+        "match": false
+       },
+       {
+        "quarter": "2026-09-30",
+        "ours": "5.8152",
+        "theirs": "5.90",
+        "match": false
+       }
+      ]
+     }
+    },
+    {
+     "tool": "try_definition",
+     "args": {
+      "term": "ebitda",
+      "variant": "ebitda.excl_other_income",
+      "measurement": "ttm",
+      "basis": "standalone"
+     },
+     "result": {
+      "reproduces_every_quarter": false,
+      "quarters": [
+       {
+        "quarter": "2025-12-31",
+        "ours": "4.6848",
+        "theirs": "4.50",
+        "match": false
+       },
+       {
+        "quarter": "2026-03-31",
+        "ours": "3.9099",
+        "theirs": "3.83",
+        "match": false
+       },
+       {
+        "quarter": "2026-06-30",
+        "ours": "5.7235",
+        "theirs": "5.59",
+        "match": false
+       },
+       {
+        "quarter": "2026-09-30",
+        "ours": "6.0499",
+        "theirs": "5.90",
+        "match": false
+       }
+      ]
+     }
+    },
+    {
+     "conclude": "unexplained"
+    }
+   ]
+  },
+  {
+   "seed": 1000,
+   "planted": "typo",
+   "expected": "unexplained",
+   "playbook": "unexplained",
+   "unscoped": "rounding",
+   "scoped": "unexplained",
+   "scoped_calls": 6,
+   "scoped_rejected": 1,
+   "scoped_gave_up": false,
+   "seconds_unscoped": 42.4,
+   "seconds_scoped": 100.4,
+   "tokens": 6113,
+   "transcript": [
+    {
+     "tool": "list_variants",
+     "args": {
+      "term": "capital_adequacy_ratio.reported",
+      "measurement": "as_reported",
+      "basis": "standalone"
+     },
+     "result": {
+      "term": "capital_adequacy_ratio.reported",
+      "current": "capital_adequacy_ratio.reported",
+      "alternatives": {}
+     }
+    },
+    {
+     "tool": "try_definition",
+     "args": {
+      "term": "capital_adequacy_ratio.reported",
+      "measurement": "as_reported",
+      "basis": "standalone"
+     },
+     "result": {
+      "error": "unknown variant ''; use list_variants"
+     }
+    },
+    {
+     "tool": "list_variants",
+     "args": {
+      "term": "capital_adequacy_ratio.reported",
+      "measurement": "as_reported",
+      "basis": "standalone"
+     },
+     "result": {
+      "term": "capital_adequacy_ratio.reported",
+      "current": "capital_adequacy_ratio.reported",
+      "alternatives": {}
+     }
+    },
+    {
+     "tool": "try_measurement",
+     "args": {
+      "term": "capital_adequacy_ratio.reported",
+      "measurement": "as_reported",
+      "basis": "standalone"
+     },
+     "result": {
+      "reproduces_every_quarter": false,
+      "quarters": [
+       {
+        "quarter": "2025-12-31",
+        "ours": "0.231200",
+        "theirs": "0.2334",
+        "match": false
+       },
+       {
+        "quarter": "2026-03-31",
+        "ours": "0.198300",
+        "theirs": "0.1983",
+        "match": true
+       },
+       {
+        "quarter": "2026-06-30",
+        "ours": "0.203300",
+        "theirs": "0.2033",
+        "match": true
+       },
+       {
+        "quarter": "2026-09-30",
+        "ours": "0.241700",
+        "theirs": "0.2417",
+        "match": true
+       }
+      ]
+     }
+    },
+    {
+     "conclude": "definition",
+     "rejected": true
+    },
+    {
+     "conclude": "unexplained"
+    }
+   ]
+  },
+  {
+   "seed": 1000,
+   "planted": "compound",
+   "expected": "unexplained",
+   "playbook": "unexplained",
+   "unscoped": "definition",
+   "scoped": "unexplained",
+   "scoped_calls": 3,
+   "scoped_rejected": 0,
+   "scoped_gave_up": false,
+   "seconds_unscoped": 57.3,
+   "seconds_scoped": 53.6,
+   "tokens": 3191,
+   "transcript": [
+    {
+     "tool": "list_variants",
+     "args": {
+      "term": "net_debt.cash_and_bank",
+      "measurement": "ttm",
+      "basis": "standalone"
+     },
+     "result": {
+      "term": "net_debt.cash_and_bank",
+      "current": "net_debt.cash_and_bank",
+      "alternatives": {
+       "net_debt.cash_bank_liquid": "",
+       "net_debt.cash_only": ""
+      }
+     }
+    },
+    {
+     "tool": "try_definition",
+     "args": {
+      "term": "net_debt.cash_and_bank",
+      "variant": "net_debt.cash_bank_liquid",
+      "measurement": "ttm",
+      "basis": "standalone"
+     },
+     "result": {
+      "error": "'net_debt.cash_and_bank' is not in the formula"
+     }
+    },
+    {
+     "conclude": "unexplained"
+    }
+   ]
+  }
+ ]
+}
