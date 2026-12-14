@@ -32,5 +32,15 @@
 - First real tie-out: 30 Sep 2026 reads cleanly and adds up; SEBI-formula cover 1.0785x vs printed
   "1.00/1.25" (open question 1). Other quarters documented in docs/open_questions.md.
 
+- Found Muthoot's standalone security cover filings on NSE (Dec 2025, Mar 2026, Jun 2026) and the
+  debenture trustee's own certificates (IDBI Trusteeship, 8 quarters, text layer). The trustee's
+  stated cover becomes the benchmark.
+- Reader fixes found on real scans: a label under a seal inferred from row order, OCR slips in
+  "LIABILITIES", an unlabelled Total row, one-digit misreads repaired only where the parts or the
+  book value confirm them, and Tesseract's orientation guess replaced by keyword scoring.
+- Trust is now per figure: a cover is reported when the columns it uses match the printed column
+  totals, even if an unrelated cell was misread.
+- Result: 30 Jun 2026 cover 1.0788x (book) / 1.0789x (market) ties to the trustee's 1.1 / 1.1.
+
 Next: download offer documents, results and certificates for 3 issuers; then covenant
 extraction (M3 part 2) and certificate parsing (M4).

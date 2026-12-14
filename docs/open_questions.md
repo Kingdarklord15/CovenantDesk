@@ -18,20 +18,27 @@ Things the data doesn't explain yet. Each one says what was tested.
   values that needs ₹18,56,046.68 million of assets, on column J (after eliminations)
   ₹18,54,943.41 million; the certificate earmarks ₹17,26,245.32 million. Solving for the other
   debt's multiple gives about 1.12x (F) or 1.12x (J), not 1.25x.
-- **Next:** read the loan agreements' cover terms if any are public; check whether some
-  "other debt" needs 1.10x and some 1.25x; compare with the 30 Jun 2026 certificate once it reads
-  cleanly.
+- **The trustee's view:** IDBI Trusteeship (Muthoot's debenture trustee) publishes its own
+  certificate each quarter. For 30 Jun 2026 it states the cover as "1.1 times (market value) and
+  1.1 times (Book value)". Our SEBI-formula cover for that quarter is 1.0788x (book) and
+  1.0789x (market), which **ties to the trustee's figures at the precision printed**. So the
+  trustee's ratio is the SEBI ratio, and "1.00/1.25" on the issuer's certificate is a statement
+  of requirements, not of the cover.
+- **Still open:** why the earmarked assets don't equal 1.00x + 1.25x of the two debt classes
+  (they imply about 1.12x on the other debt). Possibly some other debt needs less than 1.25x.
 
 ### 2. Quarters that couldn't be read automatically
 
-| Quarter | What happened |
-|---|---|
-| 31 Dec 2024 | Annexure A is on p.21, upright, but its rules are too faint for line detection. |
-| 31 Mar 2025 | The certificate pages have a text layer; the table on p.27 has a 13-column layout (older format). Needs a text-based reader. |
-| 30 Jun 2025 | No Annex-VA table found in the website PDF. |
-| 30 Sep 2025 | Found (p.22) but OCR quality is poor: 25 arithmetic issues remain, so no figures are reported. |
-| 31 Dec 2025, 31 Mar 2026 | The website PDFs contain only the results, not the security cover certificate. The certificate is filed with the exchange separately. |
-| 30 Jun 2026 | Found (pp.22-23); 11 rows read, 2 arithmetic issues remain, so no figures are reported. |
+| Quarter | Source used | What happened |
+|---|---|---|
+| 31 Dec 2024 | results filing | Annexure A is on p.21, upright, but its rules are too faint for line detection. |
+| 31 Mar 2025 | results filing | Older 13-column layout (p.27). Needs a separate reader. |
+| 30 Jun 2025 | results filing | No Annex-VA table in the website PDF; no standalone filing downloaded yet. |
+| 30 Sep 2025 | results filing | Found (p.22) but the scan is poor; column F totals don't confirm. |
+| 31 Dec 2025 | NSE filing | Table found (p.5) but no rows read: needs debugging. |
+| 31 Mar 2026 | NSE filing | Prints two figures in some cells (e.g. Loans "13,18,047.36 / 3,19,845.58"); no rows read yet. |
+| 30 Jun 2026 | NSE filing | **Read and confirmed**; ties to the trustee. |
+| 30 Sep 2026 | results filing | **Read and confirmed**; the trustee's certificate isn't published yet. |
 
-A certificate's figures are only reported when every row and column total in it adds up after
-OCR. That rule is what keeps OCR errors out of the results.
+A cover figure is only reported when every column it uses (F for book; F, M and N for market)
+matches the certificate's printed column totals in both sections after OCR.
