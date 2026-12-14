@@ -8,6 +8,13 @@ dependencies = [
     "pydantic>=2.7",
 ]
 
+[project.optional-dependencies]
+ocr = [
+    "opencv-python-headless>=4.9",
+    "numpy>=1.26",
+    "pymupdf>=1.24",
+]
+
 [dependency-groups]
 dev = [
     "pytest>=8.2",
@@ -39,3 +46,7 @@ strict = true
 python_version = "3.12"
 plugins = ["pydantic.mypy"]
 files = ["src", "tests", "scripts"]
+
+[[tool.mypy.overrides]]
+module = ["cv2", "pymupdf"]
+ignore_missing_imports = true
