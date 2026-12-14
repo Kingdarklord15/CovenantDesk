@@ -1,0 +1,288 @@
+[
+ {
+  "document": "Navi Finserv IM",
+  "pages": 164,
+  "retrieved": [
+   81,
+   82,
+   80,
+   78,
+   79,
+   26
+  ],
+  "retrieval_recall_at_k": 1.0,
+  "method": "regex (all pages)",
+  "predicted": 14,
+  "gold": 11,
+  "matched": 8,
+  "exact": 6,
+  "precision": 0.571,
+  "recall": 0.727,
+  "false_positives": [
+   "p80 net_worth_min >= 10",
+   "p81 net_worth_min <= 5",
+   "p81 net_worth_min <= 1",
+   "p81 security_cover >= 1.10",
+   "p89 net_worth_min >= 10",
+   "p93 security_cover >= 1.10"
+  ],
+  "missed": [
+   "crar 20",
+   "concentration 5",
+   "concentration 1"
+  ]
+ },
+ {
+  "document": "Navi Finserv IM",
+  "pages": 164,
+  "retrieved": [
+   81,
+   82,
+   80,
+   78,
+   79,
+   26
+  ],
+  "retrieval_recall_at_k": 1.0,
+  "method": "regex (retrieved pages)",
+  "predicted": 10,
+  "gold": 11,
+  "matched": 7,
+  "exact": 6,
+  "precision": 0.7,
+  "recall": 0.636,
+  "false_positives": [
+   "p81 net_worth_min <= 5",
+   "p81 net_worth_min <= 1",
+   "p80 net_worth_min >= 10"
+  ],
+  "missed": [
+   "crar 20",
+   "alm None",
+   "concentration 5",
+   "concentration 1"
+  ]
+ },
+ {
+  "document": "Navi Finserv IM",
+  "pages": 164,
+  "retrieved": [
+   81,
+   82,
+   80,
+   78,
+   79,
+   26
+  ],
+  "retrieval_recall_at_k": 1.0,
+  "method": "llm qwen2.5-3b (retrieved pages)",
+  "predicted": 7,
+  "gold": 11,
+  "matched": 7,
+  "exact": 7,
+  "precision": 1.0,
+  "recall": 0.636,
+  "false_positives": [],
+  "missed": [
+   "tier1 18",
+   "alm None",
+   "concentration 5",
+   "concentration 1"
+  ],
+  "calls": 12,
+  "seconds": 244.5,
+  "prompt_tokens": 7534,
+  "completion_tokens": 547,
+  "rejected": [],
+  "repaired_quotes": 0,
+  "fields_from_quote": 7,
+  "errors": [],
+  "extracted": [
+   {
+    "metric": "debt_tnw",
+    "comparator": "<=",
+    "threshold": "4",
+    "threshold_kind": "ratio",
+    "threshold_unit": null,
+    "page": 81,
+    "quote": "Total Debt to Tangible Net worth shall not exceed 4 times.",
+    "method": "llm:qwen2.5-3b"
+   },
+   {
+    "metric": "net_worth_min",
+    "comparator": ">=",
+    "threshold": "2800",
+    "threshold_kind": "amount",
+    "threshold_unit": "crore",
+    "page": 81,
+    "quote": "Minimum standalone net worth of INR 2800 Crs",
+    "method": "llm:qwen2.5-3b"
+   },
+   {
+    "metric": "gnpa_to_nw",
+    "comparator": "<=",
+    "threshold": "12",
+    "threshold_kind": "percent",
+    "threshold_unit": null,
+    "page": 81,
+    "quote": "GNPA (as per Ind AS)/ Net worth should not exceed 12%",
+    "method": "llm:qwen2.5-3b"
+   },
+   {
+    "metric": "security_cover",
+    "comparator": ">=",
+    "threshold": "1.10",
+    "threshold_kind": "ratio",
+    "threshold_unit": null,
+    "page": 81,
+    "quote": "The outstanding principal amount, together with accrued interest, if any including for the ensuing month end, default interest, remuneration of the Trustee, charges, fees, expenses and all other monies due from the Company, shall be secured by (to the satisfaction of the Debenture Holders) by a first ranking and exclusive charge of 1.10x over (including but not limited to) receivables, including present and future receivables (",
+    "method": "llm:qwen2.5-3b"
+   },
+   {
+    "metric": "crar",
+    "comparator": ">=",
+    "threshold": "20",
+    "threshold_kind": "percent",
+    "threshold_unit": null,
+    "page": 80,
+    "quote": "The capital adequacy ratio (as defined in NBFC Regulations) shall be 20% and Tier I CAR shall be \u226518%, as per RBI regulations",
+    "method": "llm:qwen2.5-3b"
+   },
+   {
+    "metric": "gnpa",
+    "comparator": "<=",
+    "threshold": "5",
+    "threshold_kind": "percent",
+    "threshold_unit": null,
+    "page": 80,
+    "quote": "Gross NPA shall not exceed 5%",
+    "method": "llm:qwen2.5-3b"
+   },
+   {
+    "metric": "nnpa",
+    "comparator": "<=",
+    "threshold": "3",
+    "threshold_kind": "percent",
+    "threshold_unit": null,
+    "page": 80,
+    "quote": "Net NPA net shall not exceed 3%",
+    "method": "llm:qwen2.5-3b"
+   }
+  ]
+ },
+ {
+  "document": "Muthoot shelf prospectus",
+  "pages": 1071,
+  "retrieved": [
+   258,
+   259,
+   63,
+   64,
+   148,
+   149
+  ],
+  "retrieval_recall_at_k": null,
+  "method": "regex (all pages)",
+  "predicted": 30,
+  "gold": 0,
+  "matched": 0,
+  "exact": 0,
+  "precision": 0.0,
+  "recall": null,
+  "false_positives": [
+   "p16 concentration <= 10",
+   "p16 concentration >= 5",
+   "p17 concentration <= 12.5",
+   "p23 crar >= 15",
+   "p23 tier1 >= 12",
+   "p32 security_cover >= 100.00",
+   "p61 crar >= 75",
+   "p63 tier1 <= 15",
+   "p64 nnpa <= 30",
+   "p66 concentration <= 100",
+   "p70 concentration >= 81",
+   "p71 concentration >= 5.2",
+   "p74 concentration <= 100",
+   "p99 nnpa <= 624440.06",
+   "p99 tier1 >= 15",
+   "p99 crar >= 27.39",
+   "p193 concentration <= 20",
+   "p194 concentration <= 10",
+   "p194 concentration <= 20",
+   "p258 tier1 >= 12",
+   "p258 tier1 <= 15",
+   "p258 tier1 <= 100",
+   "p258 tier1 <= 15",
+   "p259 tier1 <= 15",
+   "p259 concentration <= 15",
+   "p260 concentration <= 12.5",
+   "p263 tier1 >= 12",
+   "p268 net_worth_min <= 100",
+   "p452 concentration >= 327",
+   "p544 alm <= 1"
+  ],
+  "missed": []
+ },
+ {
+  "document": "Muthoot shelf prospectus",
+  "pages": 1071,
+  "retrieved": [
+   258,
+   259,
+   63,
+   64,
+   148,
+   149
+  ],
+  "retrieval_recall_at_k": null,
+  "method": "regex (retrieved pages)",
+  "predicted": 8,
+  "gold": 0,
+  "matched": 0,
+  "exact": 0,
+  "precision": 0.0,
+  "recall": null,
+  "false_positives": [
+   "p258 tier1 >= 12",
+   "p258 tier1 <= 15",
+   "p258 tier1 <= 100",
+   "p258 tier1 <= 15",
+   "p259 tier1 <= 15",
+   "p259 concentration <= 15",
+   "p63 tier1 <= 15",
+   "p64 nnpa <= 30"
+  ],
+  "missed": []
+ },
+ {
+  "document": "Muthoot shelf prospectus",
+  "pages": 1071,
+  "retrieved": [
+   258,
+   259,
+   63,
+   64,
+   148,
+   149
+  ],
+  "retrieval_recall_at_k": null,
+  "method": "llm qwen2.5-3b (retrieved pages)",
+  "predicted": 0,
+  "gold": 0,
+  "matched": 0,
+  "exact": 0,
+  "precision": null,
+  "recall": null,
+  "false_positives": [],
+  "missed": [],
+  "calls": 16,
+  "seconds": 234.9,
+  "prompt_tokens": 12196,
+  "completion_tokens": 112,
+  "rejected": [],
+  "repaired_quotes": 0,
+  "fields_from_quote": 0,
+  "errors": [],
+  "extracted": []
+ }
+]

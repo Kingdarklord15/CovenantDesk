@@ -272,10 +272,15 @@ def main() -> None:
     )
     md += ["", "## 4. Debt / TNW proxy (before equity investments and FLDG)", "",
            "| Date | Debt / TNW | Headroom to 4x |", "|---|---|---|"]  # fmt: skip
+    proxy_rows: list[dict[str, Any]] = []
     for day in TEST_DATES:
         r = check_covenant(proxy, periods, day)
-        if r.value is not None:
+        if r.value is not None and r.headroom is not None:
             md.append(f"| {day:%b %Y} | {r.value:.2f}x | {r.headroom:.0%} |")
+            proxy_rows.append({"covenant": "navi-debt-tnw (proxy)", "date": day.isoformat(),
+                               "status": str(r.status), "value": str(r.value),
+                               "headroom": str(r.headroom), "assumptions": r.assumptions,
+                               "note": "TNW before equity investments and FLDG"})  # fmt: skip
     md += ["", "The proxy overstates TNW, so it understates the ratio: true headroom is "
            "smaller by however much equity investments and FLDG are."]  # fmt: skip
     if warnings:
@@ -285,7 +290,7 @@ def main() -> None:
     (OUT / "recon_navi.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     (OUT / "recon_navi.json").write_text(json.dumps({
         "coverage": coverage, "tieout": tie_rows, "restatements": restatements,
-        "tests": tests}, indent=1) + "\n", encoding="utf-8")  # fmt: skip
+        "tests": tests, "proxy": proxy_rows}, indent=1) + "\n", encoding="utf-8")  # fmt: skip
     print("\n".join(md))
 
 

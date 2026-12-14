@@ -670,5 +670,43 @@
    "assumptions": [],
    "note": "security_cover covenant"
   }
+ ],
+ "proxy": [
+  {
+   "covenant": "navi-debt-tnw (proxy)",
+   "date": "2025-09-30",
+   "status": "pass",
+   "value": "3.194642862997754061541992492",
+   "headroom": "0.201339284250561484614501877",
+   "assumptions": [
+    "debt = debt.gross",
+    "tnw = tnw.incl_ccps_less_dta"
+   ],
+   "note": "TNW before equity investments and FLDG"
+  },
+  {
+   "covenant": "navi-debt-tnw (proxy)",
+   "date": "2026-03-31",
+   "status": "pass",
+   "value": "3.070832564298037956907274405",
+   "headroom": "0.2322918589254905107731813988",
+   "assumptions": [
+    "debt = debt.gross",
+    "tnw = tnw.incl_ccps_less_dta"
+   ],
+   "note": "TNW before equity investments and FLDG"
+  },
+  {
+   "covenant": "navi-debt-tnw (proxy)",
+   "date": "2026-09-30",
+   "status": "pass",
+   "value": "3.276783669701482547812732169",
+   "headroom": "0.1808040825746293630468169578",
+   "assumptions": [
+    "debt = debt.gross",
+    "tnw = tnw.incl_ccps_less_dta"
+   ],
+   "note": "TNW before equity investments and FLDG"
+  }
  ]
 }
