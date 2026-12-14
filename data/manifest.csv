@@ -1,0 +1,11 @@
+issuer,file,source_url,sha256,downloaded,note
+muthoot_finance,results/2026-09-30.pdf,https://cdn.muthootfinance.com/sites/default/files/files/2026-10/MFIN_BM%20Outcome%20Cover_Final-sd%20%281%29.pdf,a8936a09ee8f0457e02a87b3f7c97732d2bea321f12328970cf95513f2b9ef47,2026-12-14,
+muthoot_finance,results/2026-06-30.pdf,https://cdn.muthootfinance.com/sites/default/files/files/2026-08/MFIN_Financial%20results_01.08.2026_Final_SD_compressed.pdf,98dfc8c1be5cf8ee6a28843419c85a2a883ad580c181f626809ce403df368f05,2026-12-14,
+muthoot_finance,results/2026-03-31.pdf,https://cdn.muthootfinance.com/sites/default/files/files/2026-05/MFIN_Financials-31-03-2026.pdf,1d3e65cbb9ecb32433acce47cda474f0f1c054386142fca1870eeed28da4ca5b,2026-12-14,scanned
+muthoot_finance,results/2025-12-31.pdf,https://cdn.muthootfinance.com/sites/default/files/files/2026-02/MFLFinancialResults31122025sdfinalw.pdf,c8c8a0f4db2089a6254e1e2cb14be04ee13464b0a9585c20c8daac7fb37ae3e0,2026-12-14,scanned
+muthoot_finance,results/2025-09-30.pdf,https://cdn.muthootfinance.com/sites/default/files/files/2025-11/MFIN_SFS%20%26%20CFS_sd%20v2_compressed.pdf,f65626d4e7ab7953ef020f0fed3c95f13b71960e0769100d38675251f8f9d802,2026-12-14,
+muthoot_finance,results/2025-06-30.pdf,https://cdn.muthootfinance.com/sites/default/files/files/2025-08/Quarter%20I%20%28June%2030%2C%202025%29.pdf,6c979370c95e4186bf214fcdd9defb849a072026c872ac5523d33f56b8455d08,2026-12-14,partly scanned
+muthoot_finance,results/2025-03-31.pdf,https://cdn.muthootfinance.com/sites/default/files/files/2025-05/result.pdf,2311b72822648173faea0c60d4c8a9c9355de67d8b3f0e0aa7e4a2cea15f2946,2026-12-14,
+muthoot_finance,results/2024-12-31.pdf,https://cdn.muthootfinance.com/sites/default/files/files/2025-02/MFL_Q3_Financial%20Results_SD_compressed.pdf,50b1563e8acc6a281835f066eb33d0a25abe7e3310af6ab531a249a0bdb21cbb,2026-12-14,scanned
+muthoot_finance,offer/draft_shelf_prospectus_2024-03-19.pdf,https://www.sebi.gov.in/sebi_data/attachdocs/mar-2024/1710826388607.pdf,fb08bed1a231cf2d6e16496a49260a5652971f67ca13497232fff9ba665d7eb1,2026-12-14,
+muthoot_finance,offer/shelf_prospectus_2023-03-28.pdf,https://www.sebi.gov.in/sebi_data/attachdocs/apr-2023/1680519290167.pdf,0b99deb02620d2d92bc44d0641205c26f2981640c50d6be6ca94d303b53413d2,2026-12-14,PDF damaged; PyMuPDF opens 0 pages

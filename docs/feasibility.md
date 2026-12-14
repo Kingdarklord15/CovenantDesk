@@ -27,7 +27,7 @@ actually in `data/raw/`.
 | # | Issuer | Type | Offer doc | ≥8 quarters results | Security cover certs | Notes |
 |---|---|---|---|---|---|---|
 | 1 | Shriram Finance | NBFC | ☐ | ☐ | ☐ | large NCD programme |
-| 2 | Muthoot Finance | NBFC (gold loans) | ☐ | ☐ | ☐ | public NCD issues |
+| 2 | Muthoot Finance | NBFC (gold loans) | ☑ | ☑ | ☑ | downloaded 14 Dec 2026; see below |
 | 3 | Tata Capital | NBFC | ☐ | ☐ | ☐ | |
 | 4 | L&T Finance | NBFC | ☐ | ☐ | ☐ | |
 | 5 | Cholamandalam Investment | NBFC | ☐ | ☐ | ☐ | |
@@ -50,6 +50,24 @@ Start with **3 issuers** from the table, not 10. For each:
 
 Plus the most recent quarterly "covenants breached" status report from Axis Trustee, Beacon
 and Vistra ITCL → `data/raw/trustee_reports/`.
+
+## Muthoot Finance (first issuer, downloaded)
+
+- **Results:** 8 quarters, Dec 2024 to Sep 2026, from the company's own site. Each filing includes
+  the auditors' certificate on security cover and covenant compliance (Reg 56(1)(d)) and
+  Annexure A, the Annex-VA table, in ₹ million.
+- **Scans:** Mar 2025, Sep 2025, Jun 2026 and Sep 2026 have a text layer; Dec 2024, Dec 2025 and
+  Mar 2026 are scans and Jun 2025 is partly scanned. Annexure A itself is a sideways scan even
+  in the text filings, so certificate parsing needs rotation + OCR.
+- **Offer document:** SEBI-filed draft shelf prospectus of 19 Mar 2024 (shelf limit ₹53,000
+  million). The final shelf prospectus of 28 Mar 2023 downloads but is damaged.
+- **Covenants:** the public NCDs carry one quantitative covenant: security cover of 100% of
+  principal and interest, by a pari-passu floating charge on current assets, book debts, loans
+  and receivables (including gold loan receivables). No Debt/TNW, GNPA or CAR covenants.
+  So Muthoot exercises the security-cover path end to end; ratio covenants need a second issuer
+  whose (usually privately placed) NCDs carry financial covenants.
+
+Every downloaded file is listed with its source URL and SHA-256 in `data/manifest.csv`.
 
 ## Risks
 
