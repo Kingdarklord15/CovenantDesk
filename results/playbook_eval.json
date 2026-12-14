@@ -1,0 +1,5631 @@
+{
+  "summary": {
+    "cases": 450,
+    "detection": {
+      "precision": 0.875,
+      "recall": 1.0,
+      "f1": 0.9333333333333333
+    },
+    "detection_baseline_1pct": {
+      "precision": 1.0,
+      "recall": 0.9571428571428572,
+      "f1": 0.9781021897810218
+    },
+    "needs_review_after_explanation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "explanation_accuracy": 1.0,
+    "wrong_explanation_rate": 0.0,
+    "per_kind": {
+      "basis": {
+        "n": 50,
+        "correct": 50,
+        "ambiguous": 0,
+        "wrong_explanation": 0
+      },
+      "clean": {
+        "n": 50,
+        "correct": 50,
+        "ambiguous": 0,
+        "wrong_explanation": 0
+      },
+      "compound": {
+        "n": 50,
+        "correct": 50,
+        "ambiguous": 0,
+        "wrong_explanation": 0
+      },
+      "definition": {
+        "n": 50,
+        "correct": 50,
+        "ambiguous": 0,
+        "wrong_explanation": 0
+      },
+      "measurement": {
+        "n": 50,
+        "correct": 50,
+        "ambiguous": 0,
+        "wrong_explanation": 0
+      },
+      "rounding": {
+        "n": 50,
+        "correct": 50,
+        "ambiguous": 0,
+        "wrong_explanation": 0
+      },
+      "stale_quarter": {
+        "n": 50,
+        "correct": 50,
+        "ambiguous": 0,
+        "wrong_explanation": 0
+      },
+      "typo": {
+        "n": 50,
+        "correct": 50,
+        "ambiguous": 0,
+        "wrong_explanation": 0
+      },
+      "unit_slip": {
+        "n": 50,
+        "correct": 50,
+        "ambiguous": 0,
+        "wrong_explanation": 0
+      }
+    },
+    "seconds": 1.11
+  },
+  "cases": [
+    {
+      "needs_review": false,
+      "seed": 0,
+      "planted": "clean",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 1,
+      "planted": "definition",
+      "covenant": "net_debt / ebitda",
+      "detail": "ebitda=ebitda.excl_exceptional",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 2,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 3,
+      "planted": "basis",
+      "covenant": "gnpa_ratio",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 4,
+      "planted": "unit_slip",
+      "covenant": "gnpa_ratio",
+      "detail": "gnpa_ratio x0.01 at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 5,
+      "planted": "stale_quarter",
+      "covenant": "gnpa_ratio",
+      "detail": "2026-03-31 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 6,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 7,
+      "planted": "typo",
+      "covenant": "net_debt / ebitda",
+      "detail": "typo at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 8,
+      "planted": "compound",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt.cash_bank_liquid+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 9,
+      "planted": "clean",
+      "covenant": "net_debt / ebitda",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 10,
+      "planted": "definition",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt=net_debt.cash_bank_liquid",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 11,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 12,
+      "planted": "basis",
+      "covenant": "gnpa_ratio",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 13,
+      "planted": "unit_slip",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "capital_adequacy_ratio.reported x0.01 at 2026-03-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 14,
+      "planted": "stale_quarter",
+      "covenant": "gnpa_ratio",
+      "detail": "2026-03-31 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 15,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 16,
+      "planted": "typo",
+      "covenant": "net_debt / ebitda",
+      "detail": "typo at 2025-12-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 17,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.gross+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 18,
+      "planted": "clean",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 19,
+      "planted": "definition",
+      "covenant": "debt / tnw",
+      "detail": "tnw=tnw.excl_deferred_tax_assets",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 20,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "annualised",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 21,
+      "planted": "basis",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 22,
+      "planted": "unit_slip",
+      "covenant": "debt / tnw",
+      "detail": "tnw x0.01 at 2026-03-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 23,
+      "planted": "stale_quarter",
+      "covenant": "net_debt / ebitda",
+      "detail": "2025-12-31 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 24,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 25,
+      "planted": "typo",
+      "covenant": "debt / tnw",
+      "detail": "typo at 2025-12-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 26,
+      "planted": "compound",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt.cash_only+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 27,
+      "planted": "clean",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 28,
+      "planted": "definition",
+      "covenant": "net_debt / ebitda",
+      "detail": "ebitda=ebitda.excl_other_income",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 29,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "annualised",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 30,
+      "planted": "basis",
+      "covenant": "debt / tnw",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 31,
+      "planted": "unit_slip",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "capital_adequacy_ratio.reported x0.01 at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 32,
+      "planted": "stale_quarter",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "2026-06-30 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 33,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 34,
+      "planted": "typo",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "typo at 2026-06-30",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 35,
+      "planted": "compound",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt.cash_only+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 36,
+      "planted": "clean",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 37,
+      "planted": "definition",
+      "covenant": "debt / tnw",
+      "detail": "debt=debt.gross",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 38,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 39,
+      "planted": "basis",
+      "covenant": "gnpa_ratio",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 40,
+      "planted": "unit_slip",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "capital_adequacy_ratio.reported x100 at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 41,
+      "planted": "stale_quarter",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "2026-03-31 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 42,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 43,
+      "planted": "typo",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "typo at 2025-12-31",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 44,
+      "planted": "compound",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt.cash_only+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 45,
+      "planted": "clean",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 46,
+      "planted": "definition",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt=net_debt.cash_only",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 47,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 48,
+      "planted": "basis",
+      "covenant": "gnpa_ratio",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 49,
+      "planted": "unit_slip",
+      "covenant": "net_debt / ebitda",
+      "detail": "ebitda x0.01 at 2026-03-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 50,
+      "planted": "stale_quarter",
+      "covenant": "debt / tnw",
+      "detail": "2026-09-30 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 51,
+      "planted": "rounding",
+      "covenant": "debt / tnw",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 52,
+      "planted": "typo",
+      "covenant": "net_debt / ebitda",
+      "detail": "typo at 2025-12-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 53,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.excl_subordinated+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 54,
+      "planted": "clean",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 55,
+      "planted": "definition",
+      "covenant": "debt / tnw",
+      "detail": "tnw=tnw.standard",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 56,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 57,
+      "planted": "basis",
+      "covenant": "net_debt / ebitda",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 58,
+      "planted": "unit_slip",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "capital_adequacy_ratio.reported x0.01 at 2025-12-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 59,
+      "planted": "stale_quarter",
+      "covenant": "net_debt / ebitda",
+      "detail": "2026-06-30 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 60,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 61,
+      "planted": "typo",
+      "covenant": "debt / tnw",
+      "detail": "typo at 2025-12-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 62,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.excl_subordinated+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 63,
+      "planted": "clean",
+      "covenant": "net_debt / ebitda",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 64,
+      "planted": "definition",
+      "covenant": "net_debt / ebitda",
+      "detail": "ebitda=ebitda.excl_other_income",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 65,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 66,
+      "planted": "basis",
+      "covenant": "net_debt / ebitda",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 67,
+      "planted": "unit_slip",
+      "covenant": "debt / tnw",
+      "detail": "tnw x0.01 at 2026-06-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 68,
+      "planted": "stale_quarter",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "2026-09-30 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 69,
+      "planted": "rounding",
+      "covenant": "debt / tnw",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 70,
+      "planted": "typo",
+      "covenant": "debt / tnw",
+      "detail": "typo at 2025-12-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 71,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.gross+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 72,
+      "planted": "clean",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 73,
+      "planted": "definition",
+      "covenant": "debt / tnw",
+      "detail": "debt=debt.incl_interest_accrued",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 74,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "annualised",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 75,
+      "planted": "basis",
+      "covenant": "debt / tnw",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 76,
+      "planted": "unit_slip",
+      "covenant": "gnpa_ratio",
+      "detail": "gnpa_ratio x0.01 at 2026-03-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 77,
+      "planted": "stale_quarter",
+      "covenant": "debt / tnw",
+      "detail": "2025-12-31 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 78,
+      "planted": "rounding",
+      "covenant": "debt / tnw",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 79,
+      "planted": "typo",
+      "covenant": "gnpa_ratio",
+      "detail": "typo at 2026-06-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 80,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.incl_interest_accrued+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 81,
+      "planted": "clean",
+      "covenant": "net_debt / ebitda",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 82,
+      "planted": "definition",
+      "covenant": "debt / tnw",
+      "detail": "debt=debt.excl_subordinated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 83,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 84,
+      "planted": "basis",
+      "covenant": "net_debt / ebitda",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 85,
+      "planted": "unit_slip",
+      "covenant": "gnpa_ratio",
+      "detail": "gnpa_ratio x100 at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 86,
+      "planted": "stale_quarter",
+      "covenant": "gnpa_ratio",
+      "detail": "2026-06-30 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 87,
+      "planted": "rounding",
+      "covenant": "debt / tnw",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 88,
+      "planted": "typo",
+      "covenant": "debt / tnw",
+      "detail": "typo at 2026-03-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 89,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.incl_interest_accrued+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 90,
+      "planted": "clean",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 91,
+      "planted": "definition",
+      "covenant": "net_debt / ebitda",
+      "detail": "ebitda=ebitda.excl_other_income",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 92,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 93,
+      "planted": "basis",
+      "covenant": "gnpa_ratio",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 94,
+      "planted": "unit_slip",
+      "covenant": "gnpa_ratio",
+      "detail": "gnpa_ratio x0.01 at 2026-06-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 95,
+      "planted": "stale_quarter",
+      "covenant": "net_debt / ebitda",
+      "detail": "2025-12-31 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 96,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 97,
+      "planted": "typo",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "typo at 2026-03-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 98,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.gross+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 99,
+      "planted": "clean",
+      "covenant": "gnpa_ratio",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 100,
+      "planted": "definition",
+      "covenant": "debt / tnw",
+      "detail": "debt=debt.excl_subordinated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 101,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 102,
+      "planted": "basis",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 103,
+      "planted": "unit_slip",
+      "covenant": "gnpa_ratio",
+      "detail": "gnpa_ratio x100 at 2026-06-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 104,
+      "planted": "stale_quarter",
+      "covenant": "gnpa_ratio",
+      "detail": "2026-03-31 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 105,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 106,
+      "planted": "typo",
+      "covenant": "net_debt / ebitda",
+      "detail": "typo at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 107,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.gross+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 108,
+      "planted": "clean",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 109,
+      "planted": "definition",
+      "covenant": "debt / tnw",
+      "detail": "debt=debt.excl_subordinated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 110,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 111,
+      "planted": "basis",
+      "covenant": "net_debt / ebitda",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 112,
+      "planted": "unit_slip",
+      "covenant": "debt / tnw",
+      "detail": "tnw x0.01 at 2026-06-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 113,
+      "planted": "stale_quarter",
+      "covenant": "gnpa_ratio",
+      "detail": "2026-09-30 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 114,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 115,
+      "planted": "typo",
+      "covenant": "gnpa_ratio",
+      "detail": "typo at 2026-03-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 116,
+      "planted": "compound",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt.cash_bank_liquid+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 117,
+      "planted": "clean",
+      "covenant": "gnpa_ratio",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 118,
+      "planted": "definition",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt=net_debt.cash_bank_liquid",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 119,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "annualised",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 120,
+      "planted": "basis",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 121,
+      "planted": "unit_slip",
+      "covenant": "debt / tnw",
+      "detail": "tnw x100 at 2026-03-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 122,
+      "planted": "stale_quarter",
+      "covenant": "debt / tnw",
+      "detail": "2025-12-31 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 123,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 124,
+      "planted": "typo",
+      "covenant": "debt / tnw",
+      "detail": "typo at 2026-03-31",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 125,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.excl_subordinated+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 126,
+      "planted": "clean",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 127,
+      "planted": "definition",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt=net_debt.cash_only",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 128,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "annualised",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 129,
+      "planted": "basis",
+      "covenant": "debt / tnw",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 130,
+      "planted": "unit_slip",
+      "covenant": "gnpa_ratio",
+      "detail": "gnpa_ratio x100 at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 131,
+      "planted": "stale_quarter",
+      "covenant": "debt / tnw",
+      "detail": "2026-03-31 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 132,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 133,
+      "planted": "typo",
+      "covenant": "debt / tnw",
+      "detail": "typo at 2026-06-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 134,
+      "planted": "compound",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt.cash_bank_liquid+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 135,
+      "planted": "clean",
+      "covenant": "gnpa_ratio",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 136,
+      "planted": "definition",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt=net_debt.cash_bank_liquid",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 137,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 138,
+      "planted": "basis",
+      "covenant": "gnpa_ratio",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 139,
+      "planted": "unit_slip",
+      "covenant": "debt / tnw",
+      "detail": "tnw x100 at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 140,
+      "planted": "stale_quarter",
+      "covenant": "debt / tnw",
+      "detail": "2026-09-30 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 141,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 142,
+      "planted": "typo",
+      "covenant": "net_debt / ebitda",
+      "detail": "typo at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 143,
+      "planted": "compound",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt.cash_bank_liquid+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 144,
+      "planted": "clean",
+      "covenant": "gnpa_ratio",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 145,
+      "planted": "definition",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt=net_debt.cash_bank_liquid",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 146,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "annualised",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 147,
+      "planted": "basis",
+      "covenant": "debt / tnw",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 148,
+      "planted": "unit_slip",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "capital_adequacy_ratio.reported x0.01 at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 149,
+      "planted": "stale_quarter",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "2026-03-31 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 150,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 151,
+      "planted": "typo",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "typo at 2026-03-31",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 152,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.gross+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 153,
+      "planted": "clean",
+      "covenant": "gnpa_ratio",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 154,
+      "planted": "definition",
+      "covenant": "debt / tnw",
+      "detail": "debt=debt.incl_interest_accrued",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 155,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "annualised",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 156,
+      "planted": "basis",
+      "covenant": "gnpa_ratio",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 157,
+      "planted": "unit_slip",
+      "covenant": "gnpa_ratio",
+      "detail": "gnpa_ratio x100 at 2025-12-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 158,
+      "planted": "stale_quarter",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "2026-09-30 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 159,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 160,
+      "planted": "typo",
+      "covenant": "gnpa_ratio",
+      "detail": "typo at 2026-06-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 161,
+      "planted": "compound",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt.cash_bank_liquid+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 162,
+      "planted": "clean",
+      "covenant": "debt / tnw",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 163,
+      "planted": "definition",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt=net_debt.cash_only",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 164,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 165,
+      "planted": "basis",
+      "covenant": "net_debt / ebitda",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 166,
+      "planted": "unit_slip",
+      "covenant": "gnpa_ratio",
+      "detail": "gnpa_ratio x0.01 at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 167,
+      "planted": "stale_quarter",
+      "covenant": "net_debt / ebitda",
+      "detail": "2025-12-31 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 168,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 169,
+      "planted": "typo",
+      "covenant": "gnpa_ratio",
+      "detail": "typo at 2025-12-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 170,
+      "planted": "compound",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt.cash_only+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 171,
+      "planted": "clean",
+      "covenant": "net_debt / ebitda",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 172,
+      "planted": "definition",
+      "covenant": "debt / tnw",
+      "detail": "debt=debt.incl_lease_liabilities",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 173,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "annualised",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 174,
+      "planted": "basis",
+      "covenant": "debt / tnw",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 175,
+      "planted": "unit_slip",
+      "covenant": "debt / tnw",
+      "detail": "tnw x100 at 2026-03-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 176,
+      "planted": "stale_quarter",
+      "covenant": "gnpa_ratio",
+      "detail": "2026-06-30 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 177,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 178,
+      "planted": "typo",
+      "covenant": "gnpa_ratio",
+      "detail": "typo at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 179,
+      "planted": "compound",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt.cash_only+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 180,
+      "planted": "clean",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 181,
+      "planted": "definition",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt=net_debt.cash_bank_liquid",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 182,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 183,
+      "planted": "basis",
+      "covenant": "net_debt / ebitda",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 184,
+      "planted": "unit_slip",
+      "covenant": "gnpa_ratio",
+      "detail": "gnpa_ratio x100 at 2026-06-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 185,
+      "planted": "stale_quarter",
+      "covenant": "debt / tnw",
+      "detail": "2025-12-31 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 186,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 187,
+      "planted": "typo",
+      "covenant": "debt / tnw",
+      "detail": "typo at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 188,
+      "planted": "compound",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt.cash_bank_liquid+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 189,
+      "planted": "clean",
+      "covenant": "debt / tnw",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 190,
+      "planted": "definition",
+      "covenant": "net_debt / ebitda",
+      "detail": "ebitda=ebitda.excl_exceptional",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 191,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 192,
+      "planted": "basis",
+      "covenant": "gnpa_ratio",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 193,
+      "planted": "unit_slip",
+      "covenant": "gnpa_ratio",
+      "detail": "gnpa_ratio x0.01 at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 194,
+      "planted": "stale_quarter",
+      "covenant": "debt / tnw",
+      "detail": "2026-06-30 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 195,
+      "planted": "rounding",
+      "covenant": "debt / tnw",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 196,
+      "planted": "typo",
+      "covenant": "gnpa_ratio",
+      "detail": "typo at 2026-03-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 197,
+      "planted": "compound",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt.cash_only+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 198,
+      "planted": "clean",
+      "covenant": "gnpa_ratio",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 199,
+      "planted": "definition",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt=net_debt.cash_only",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 200,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "annualised",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 201,
+      "planted": "basis",
+      "covenant": "debt / tnw",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 202,
+      "planted": "unit_slip",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "capital_adequacy_ratio.reported x100 at 2025-12-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 203,
+      "planted": "stale_quarter",
+      "covenant": "gnpa_ratio",
+      "detail": "2026-09-30 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 204,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 205,
+      "planted": "typo",
+      "covenant": "net_debt / ebitda",
+      "detail": "typo at 2026-06-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 206,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.incl_interest_accrued+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 207,
+      "planted": "clean",
+      "covenant": "gnpa_ratio",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 208,
+      "planted": "definition",
+      "covenant": "net_debt / ebitda",
+      "detail": "ebitda=ebitda.excl_other_income",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 209,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "annualised",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 210,
+      "planted": "basis",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 211,
+      "planted": "unit_slip",
+      "covenant": "net_debt / ebitda",
+      "detail": "ebitda x100 at 2026-06-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 212,
+      "planted": "stale_quarter",
+      "covenant": "gnpa_ratio",
+      "detail": "2026-06-30 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 213,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 214,
+      "planted": "typo",
+      "covenant": "gnpa_ratio",
+      "detail": "typo at 2025-12-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 215,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.excl_subordinated+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 216,
+      "planted": "clean",
+      "covenant": "net_debt / ebitda",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 217,
+      "planted": "definition",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt=net_debt.cash_bank_liquid",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 218,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "annualised",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 219,
+      "planted": "basis",
+      "covenant": "debt / tnw",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 220,
+      "planted": "unit_slip",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt x100 at 2026-03-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 221,
+      "planted": "stale_quarter",
+      "covenant": "gnpa_ratio",
+      "detail": "2026-03-31 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 222,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 223,
+      "planted": "typo",
+      "covenant": "debt / tnw",
+      "detail": "typo at 2025-12-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 224,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.incl_lease_liabilities+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 225,
+      "planted": "clean",
+      "covenant": "net_debt / ebitda",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 226,
+      "planted": "definition",
+      "covenant": "net_debt / ebitda",
+      "detail": "ebitda=ebitda.excl_exceptional",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 227,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 228,
+      "planted": "basis",
+      "covenant": "gnpa_ratio",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 229,
+      "planted": "unit_slip",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt x100 at 2025-12-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 230,
+      "planted": "stale_quarter",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "2026-03-31 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 231,
+      "planted": "rounding",
+      "covenant": "debt / tnw",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 232,
+      "planted": "typo",
+      "covenant": "gnpa_ratio",
+      "detail": "typo at 2026-06-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 233,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.excl_subordinated+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 234,
+      "planted": "clean",
+      "covenant": "net_debt / ebitda",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 235,
+      "planted": "definition",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt=net_debt.cash_bank_liquid",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 236,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 237,
+      "planted": "basis",
+      "covenant": "debt / tnw",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 238,
+      "planted": "unit_slip",
+      "covenant": "debt / tnw",
+      "detail": "tnw x0.01 at 2025-12-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 239,
+      "planted": "stale_quarter",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "2025-12-31 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 240,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 241,
+      "planted": "typo",
+      "covenant": "debt / tnw",
+      "detail": "typo at 2026-06-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 242,
+      "planted": "compound",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt.cash_bank_liquid+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 243,
+      "planted": "clean",
+      "covenant": "debt / tnw",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 244,
+      "planted": "definition",
+      "covenant": "debt / tnw",
+      "detail": "tnw=tnw.excl_deferred_tax_assets",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 245,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 246,
+      "planted": "basis",
+      "covenant": "debt / tnw",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 247,
+      "planted": "unit_slip",
+      "covenant": "net_debt / ebitda",
+      "detail": "ebitda x0.01 at 2026-03-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 248,
+      "planted": "stale_quarter",
+      "covenant": "debt / tnw",
+      "detail": "2026-06-30 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 249,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 250,
+      "planted": "typo",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "typo at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 251,
+      "planted": "compound",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt.cash_bank_liquid+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 252,
+      "planted": "clean",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 253,
+      "planted": "definition",
+      "covenant": "debt / tnw",
+      "detail": "debt=debt.incl_interest_accrued",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 254,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "annualised",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 255,
+      "planted": "basis",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 256,
+      "planted": "unit_slip",
+      "covenant": "net_debt / ebitda",
+      "detail": "ebitda x0.01 at 2026-06-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 257,
+      "planted": "stale_quarter",
+      "covenant": "net_debt / ebitda",
+      "detail": "2026-06-30 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 258,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 259,
+      "planted": "typo",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "typo at 2025-12-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 260,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.incl_lease_liabilities+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 261,
+      "planted": "clean",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 262,
+      "planted": "definition",
+      "covenant": "net_debt / ebitda",
+      "detail": "ebitda=ebitda.excl_other_income",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 263,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 264,
+      "planted": "basis",
+      "covenant": "debt / tnw",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 265,
+      "planted": "unit_slip",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "capital_adequacy_ratio.reported x0.01 at 2026-06-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 266,
+      "planted": "stale_quarter",
+      "covenant": "gnpa_ratio",
+      "detail": "2026-06-30 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 267,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 268,
+      "planted": "typo",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "typo at 2026-03-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 269,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.gross+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 270,
+      "planted": "clean",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 271,
+      "planted": "definition",
+      "covenant": "debt / tnw",
+      "detail": "debt=debt.gross",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 272,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 273,
+      "planted": "basis",
+      "covenant": "gnpa_ratio",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 274,
+      "planted": "unit_slip",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "capital_adequacy_ratio.reported x100 at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 275,
+      "planted": "stale_quarter",
+      "covenant": "gnpa_ratio",
+      "detail": "2025-12-31 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 276,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 277,
+      "planted": "typo",
+      "covenant": "net_debt / ebitda",
+      "detail": "typo at 2025-12-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 278,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.incl_interest_accrued+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 279,
+      "planted": "clean",
+      "covenant": "debt / tnw",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 280,
+      "planted": "definition",
+      "covenant": "debt / tnw",
+      "detail": "debt=debt.excl_subordinated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 281,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "annualised",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 282,
+      "planted": "basis",
+      "covenant": "debt / tnw",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 283,
+      "planted": "unit_slip",
+      "covenant": "gnpa_ratio",
+      "detail": "gnpa_ratio x100 at 2026-03-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 284,
+      "planted": "stale_quarter",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "2026-06-30 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 285,
+      "planted": "rounding",
+      "covenant": "debt / tnw",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 286,
+      "planted": "typo",
+      "covenant": "debt / tnw",
+      "detail": "typo at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 287,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.excl_subordinated+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 288,
+      "planted": "clean",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 289,
+      "planted": "definition",
+      "covenant": "net_debt / ebitda",
+      "detail": "ebitda=ebitda.excl_exceptional",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 290,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "annualised",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 291,
+      "planted": "basis",
+      "covenant": "debt / tnw",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 292,
+      "planted": "unit_slip",
+      "covenant": "debt / tnw",
+      "detail": "debt x100 at 2025-12-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 293,
+      "planted": "stale_quarter",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "2026-06-30 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 294,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 295,
+      "planted": "typo",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "typo at 2025-12-31",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 296,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.incl_interest_accrued+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 297,
+      "planted": "clean",
+      "covenant": "debt / tnw",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 298,
+      "planted": "definition",
+      "covenant": "debt / tnw",
+      "detail": "debt=debt.excl_subordinated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 299,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 300,
+      "planted": "basis",
+      "covenant": "debt / tnw",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 301,
+      "planted": "unit_slip",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "capital_adequacy_ratio.reported x100 at 2025-12-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 302,
+      "planted": "stale_quarter",
+      "covenant": "gnpa_ratio",
+      "detail": "2026-03-31 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 303,
+      "planted": "rounding",
+      "covenant": "debt / tnw",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 304,
+      "planted": "typo",
+      "covenant": "net_debt / ebitda",
+      "detail": "typo at 2026-03-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 305,
+      "planted": "compound",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt.cash_bank_liquid+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 306,
+      "planted": "clean",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 307,
+      "planted": "definition",
+      "covenant": "debt / tnw",
+      "detail": "tnw=tnw.excl_deferred_tax_assets",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 308,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 309,
+      "planted": "basis",
+      "covenant": "gnpa_ratio",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 310,
+      "planted": "unit_slip",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "capital_adequacy_ratio.reported x100 at 2026-03-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 311,
+      "planted": "stale_quarter",
+      "covenant": "net_debt / ebitda",
+      "detail": "2026-03-31 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 312,
+      "planted": "rounding",
+      "covenant": "debt / tnw",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 313,
+      "planted": "typo",
+      "covenant": "debt / tnw",
+      "detail": "typo at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 314,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.incl_interest_accrued+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 315,
+      "planted": "clean",
+      "covenant": "gnpa_ratio",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 316,
+      "planted": "definition",
+      "covenant": "net_debt / ebitda",
+      "detail": "ebitda=ebitda.excl_exceptional",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 317,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 318,
+      "planted": "basis",
+      "covenant": "debt / tnw",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 319,
+      "planted": "unit_slip",
+      "covenant": "debt / tnw",
+      "detail": "tnw x100 at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 320,
+      "planted": "stale_quarter",
+      "covenant": "net_debt / ebitda",
+      "detail": "2026-06-30 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 321,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 322,
+      "planted": "typo",
+      "covenant": "debt / tnw",
+      "detail": "typo at 2025-12-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 323,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.gross+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 324,
+      "planted": "clean",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 325,
+      "planted": "definition",
+      "covenant": "debt / tnw",
+      "detail": "debt=debt.excl_subordinated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 326,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "annualised",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 327,
+      "planted": "basis",
+      "covenant": "net_debt / ebitda",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 328,
+      "planted": "unit_slip",
+      "covenant": "net_debt / ebitda",
+      "detail": "ebitda x0.01 at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 329,
+      "planted": "stale_quarter",
+      "covenant": "net_debt / ebitda",
+      "detail": "2026-03-31 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 330,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 331,
+      "planted": "typo",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "typo at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 332,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.excl_subordinated+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 333,
+      "planted": "clean",
+      "covenant": "gnpa_ratio",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 334,
+      "planted": "definition",
+      "covenant": "net_debt / ebitda",
+      "detail": "ebitda=ebitda.excl_exceptional",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 335,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "annualised",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 336,
+      "planted": "basis",
+      "covenant": "net_debt / ebitda",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 337,
+      "planted": "unit_slip",
+      "covenant": "debt / tnw",
+      "detail": "debt x0.01 at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 338,
+      "planted": "stale_quarter",
+      "covenant": "debt / tnw",
+      "detail": "2025-12-31 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 339,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 340,
+      "planted": "typo",
+      "covenant": "net_debt / ebitda",
+      "detail": "typo at 2026-06-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 341,
+      "planted": "compound",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt.cash_bank_liquid+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 342,
+      "planted": "clean",
+      "covenant": "net_debt / ebitda",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 343,
+      "planted": "definition",
+      "covenant": "debt / tnw",
+      "detail": "debt=debt.excl_subordinated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 344,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 345,
+      "planted": "basis",
+      "covenant": "debt / tnw",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 346,
+      "planted": "unit_slip",
+      "covenant": "debt / tnw",
+      "detail": "debt x100 at 2026-03-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 347,
+      "planted": "stale_quarter",
+      "covenant": "net_debt / ebitda",
+      "detail": "2025-12-31 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 348,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 349,
+      "planted": "typo",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "typo at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 350,
+      "planted": "compound",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt.cash_only+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 351,
+      "planted": "clean",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 352,
+      "planted": "definition",
+      "covenant": "debt / tnw",
+      "detail": "debt=debt.gross",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 353,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 354,
+      "planted": "basis",
+      "covenant": "net_debt / ebitda",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 355,
+      "planted": "unit_slip",
+      "covenant": "net_debt / ebitda",
+      "detail": "ebitda x100 at 2025-12-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 356,
+      "planted": "stale_quarter",
+      "covenant": "debt / tnw",
+      "detail": "2026-09-30 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 357,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 358,
+      "planted": "typo",
+      "covenant": "debt / tnw",
+      "detail": "typo at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 359,
+      "planted": "compound",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt.cash_bank_liquid+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 360,
+      "planted": "clean",
+      "covenant": "debt / tnw",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 361,
+      "planted": "definition",
+      "covenant": "debt / tnw",
+      "detail": "debt=debt.gross",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 362,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 363,
+      "planted": "basis",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 364,
+      "planted": "unit_slip",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "capital_adequacy_ratio.reported x100 at 2026-06-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 365,
+      "planted": "stale_quarter",
+      "covenant": "gnpa_ratio",
+      "detail": "2026-06-30 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 366,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 367,
+      "planted": "typo",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "typo at 2026-06-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 368,
+      "planted": "compound",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt.cash_bank_liquid+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 369,
+      "planted": "clean",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 370,
+      "planted": "definition",
+      "covenant": "debt / tnw",
+      "detail": "debt=debt.incl_interest_accrued",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 371,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 372,
+      "planted": "basis",
+      "covenant": "debt / tnw",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 373,
+      "planted": "unit_slip",
+      "covenant": "gnpa_ratio",
+      "detail": "gnpa_ratio x0.01 at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 374,
+      "planted": "stale_quarter",
+      "covenant": "debt / tnw",
+      "detail": "2026-06-30 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 375,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 376,
+      "planted": "typo",
+      "covenant": "net_debt / ebitda",
+      "detail": "typo at 2026-03-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 377,
+      "planted": "compound",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt.cash_bank_liquid+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 378,
+      "planted": "clean",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 379,
+      "planted": "definition",
+      "covenant": "debt / tnw",
+      "detail": "tnw=tnw.standard",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 380,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "annualised",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 381,
+      "planted": "basis",
+      "covenant": "gnpa_ratio",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 382,
+      "planted": "unit_slip",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "capital_adequacy_ratio.reported x0.01 at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 383,
+      "planted": "stale_quarter",
+      "covenant": "net_debt / ebitda",
+      "detail": "2026-03-31 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 384,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 385,
+      "planted": "typo",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "typo at 2026-03-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 386,
+      "planted": "compound",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt.cash_only+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 387,
+      "planted": "clean",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 388,
+      "planted": "definition",
+      "covenant": "net_debt / ebitda",
+      "detail": "ebitda=ebitda.excl_exceptional",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 389,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 390,
+      "planted": "basis",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 391,
+      "planted": "unit_slip",
+      "covenant": "debt / tnw",
+      "detail": "debt x0.01 at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 392,
+      "planted": "stale_quarter",
+      "covenant": "net_debt / ebitda",
+      "detail": "2026-09-30 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 393,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 394,
+      "planted": "typo",
+      "covenant": "debt / tnw",
+      "detail": "typo at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 395,
+      "planted": "compound",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt.cash_only+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 396,
+      "planted": "clean",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 397,
+      "planted": "definition",
+      "covenant": "debt / tnw",
+      "detail": "tnw=tnw.excl_deferred_tax_assets",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 398,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 399,
+      "planted": "basis",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 400,
+      "planted": "unit_slip",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "capital_adequacy_ratio.reported x0.01 at 2025-12-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 401,
+      "planted": "stale_quarter",
+      "covenant": "debt / tnw",
+      "detail": "2026-09-30 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 402,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 403,
+      "planted": "typo",
+      "covenant": "debt / tnw",
+      "detail": "typo at 2026-06-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 404,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.incl_lease_liabilities+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 405,
+      "planted": "clean",
+      "covenant": "gnpa_ratio",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 406,
+      "planted": "definition",
+      "covenant": "debt / tnw",
+      "detail": "debt=debt.gross",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 407,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 408,
+      "planted": "basis",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 409,
+      "planted": "unit_slip",
+      "covenant": "net_debt / ebitda",
+      "detail": "ebitda x0.01 at 2026-06-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 410,
+      "planted": "stale_quarter",
+      "covenant": "net_debt / ebitda",
+      "detail": "2026-03-31 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 411,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 412,
+      "planted": "typo",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "typo at 2026-06-30",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 413,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.excl_subordinated+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 414,
+      "planted": "clean",
+      "covenant": "debt / tnw",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 415,
+      "planted": "definition",
+      "covenant": "net_debt / ebitda",
+      "detail": "ebitda=ebitda.excl_other_income",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 416,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "annualised",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 417,
+      "planted": "basis",
+      "covenant": "net_debt / ebitda",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 418,
+      "planted": "unit_slip",
+      "covenant": "debt / tnw",
+      "detail": "tnw x100 at 2025-12-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 419,
+      "planted": "stale_quarter",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "2026-03-31 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 420,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 421,
+      "planted": "typo",
+      "covenant": "gnpa_ratio",
+      "detail": "typo at 2025-12-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 422,
+      "planted": "compound",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt.cash_only+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 423,
+      "planted": "clean",
+      "covenant": "net_debt / ebitda",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 424,
+      "planted": "definition",
+      "covenant": "debt / tnw",
+      "detail": "debt=debt.incl_interest_accrued",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 425,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "annualised",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 426,
+      "planted": "basis",
+      "covenant": "debt / tnw",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 427,
+      "planted": "unit_slip",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt x0.01 at 2026-06-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 428,
+      "planted": "stale_quarter",
+      "covenant": "net_debt / ebitda",
+      "detail": "2026-03-31 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 429,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 430,
+      "planted": "typo",
+      "covenant": "net_debt / ebitda",
+      "detail": "typo at 2026-06-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 431,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.incl_interest_accrued+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 432,
+      "planted": "clean",
+      "covenant": "net_debt / ebitda",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 433,
+      "planted": "definition",
+      "covenant": "debt / tnw",
+      "detail": "tnw=tnw.excl_deferred_tax_assets",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 434,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 435,
+      "planted": "basis",
+      "covenant": "debt / tnw",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 436,
+      "planted": "unit_slip",
+      "covenant": "gnpa_ratio",
+      "detail": "gnpa_ratio x100 at 2025-12-31",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 437,
+      "planted": "stale_quarter",
+      "covenant": "capital_adequacy_ratio.reported",
+      "detail": "2026-09-30 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 438,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 439,
+      "planted": "typo",
+      "covenant": "net_debt / ebitda",
+      "detail": "typo at 2026-06-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 440,
+      "planted": "compound",
+      "covenant": "net_debt / ebitda",
+      "detail": "net_debt.cash_only+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": false,
+      "seed": 441,
+      "planted": "clean",
+      "covenant": "net_debt / ebitda",
+      "detail": "",
+      "flagged": false,
+      "baseline_flagged": false,
+      "predicted": "clean",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 442,
+      "planted": "definition",
+      "covenant": "net_debt / ebitda",
+      "detail": "ebitda=ebitda.excl_exceptional",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "definition",
+      "candidate_kinds": [
+        "definition"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 443,
+      "planted": "measurement",
+      "covenant": "net_debt / ebitda",
+      "detail": "as_reported",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "measurement",
+      "candidate_kinds": [
+        "measurement"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 444,
+      "planted": "basis",
+      "covenant": "debt / tnw",
+      "detail": "consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "basis",
+      "candidate_kinds": [
+        "basis"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 445,
+      "planted": "unit_slip",
+      "covenant": "gnpa_ratio",
+      "detail": "gnpa_ratio x0.01 at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unit_slip",
+      "candidate_kinds": [
+        "unit_slip"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 446,
+      "planted": "stale_quarter",
+      "covenant": "net_debt / ebitda",
+      "detail": "2026-06-30 reports previous quarter",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "stale_quarter",
+      "candidate_kinds": [
+        "stale_quarter"
+      ]
+    },
+    {
+      "needs_review": false,
+      "seed": 447,
+      "planted": "rounding",
+      "covenant": "net_debt / ebitda",
+      "detail": "rounded to crore",
+      "flagged": true,
+      "baseline_flagged": false,
+      "predicted": "rounding",
+      "candidate_kinds": [
+        "rounding"
+      ]
+    },
+    {
+      "needs_review": true,
+      "seed": 448,
+      "planted": "typo",
+      "covenant": "debt / tnw",
+      "detail": "typo at 2026-09-30",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    },
+    {
+      "needs_review": true,
+      "seed": 449,
+      "planted": "compound",
+      "covenant": "debt / tnw",
+      "detail": "debt.gross+consolidated",
+      "flagged": true,
+      "baseline_flagged": true,
+      "predicted": "unexplained",
+      "candidate_kinds": []
+    }
+  ]
+}

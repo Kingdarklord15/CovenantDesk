@@ -38,4 +38,4 @@ select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
 strict = true
 python_version = "3.12"
 plugins = ["pydantic.mypy"]
-files = ["src", "tests"]
+files = ["src", "tests", "scripts"]

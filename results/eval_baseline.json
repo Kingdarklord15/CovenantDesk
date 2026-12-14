@@ -1,0 +1,7 @@
+{
+  "detection.recall": {"min": 1.0},
+  "needs_review_after_explanation.precision": {"min": 0.98},
+  "needs_review_after_explanation.recall": {"min": 1.0},
+  "explanation_accuracy": {"min": 0.97},
+  "wrong_explanation_rate": {"max": 0.01}
+}

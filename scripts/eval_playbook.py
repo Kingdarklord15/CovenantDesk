@@ -1,0 +1,202 @@
+"""Measure break detection and explanation on seeded synthetic cases.
+
+Writes results/leaderboard.md and results/playbook_eval.json. Run:
+
+    uv run python scripts/eval_playbook.py
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+import time
+from collections import Counter, defaultdict
+from decimal import Decimal
+from pathlib import Path
+
+from covenantdesk.covenants import Frequency, check_covenant
+from covenantdesk.env.synthetic import REPORTED_QUARTERS, Case, Planted, make_case
+from covenantdesk.recon.playbook import explain_break
+from covenantdesk.recon.tieout import tie
+
+CASES_PER_KIND = 50
+RESULTS = Path(__file__).resolve().parent.parent / "results"
+EXPLAINABLE = {
+    Planted.DEFINITION,
+    Planted.MEASUREMENT,
+    Planted.BASIS,
+    Planted.UNIT_SLIP,
+    Planted.STALE_QUARTER,
+}
+
+
+def ours(case: Case) -> dict[str, Decimal | None]:
+    anytime = case.covenant.model_copy(update={"frequency": Frequency.QUARTERLY})
+    return {str(q): check_covenant(anytime, case.history, q).value for q in REPORTED_QUARTERS}
+
+
+def run_case(case: Case) -> dict[str, object]:
+    values = ours(case)
+    breaks = [
+        q
+        for q in REPORTED_QUARTERS
+        if tie("x", q, values[str(q)], case.reported[q], case.decimals).is_break
+    ]
+    # Baseline: flag anything more than 1% off, ignoring printed precision.
+    baseline_flag = any(
+        v is not None and abs(v - case.reported[q]) > abs(case.reported[q]) * Decimal("0.01")
+        for q in REPORTED_QUARTERS
+        if (v := values[str(q)]) is not None
+    )
+    if not breaks:
+        predicted, kinds = "clean", []
+    else:
+        causes = explain_break(case.covenant, case.history, case.reported, breaks[0], case.decimals)
+        kinds = list(dict.fromkeys(c.kind.value for c in causes))
+        predicted = kinds[0] if kinds else "unexplained"
+    needs_review = bool(breaks) and predicted != "rounding"
+    return {
+        "needs_review": needs_review,
+        "seed": case.seed,
+        "planted": case.planted.value,
+        "covenant": case.covenant.expression,
+        "detail": case.detail,
+        "flagged": bool(breaks),
+        "baseline_flagged": baseline_flag,
+        "predicted": predicted,
+        "candidate_kinds": kinds,
+    }
+
+
+NOT_ERRORS = {"clean", "rounding"}  # nothing is wrong in these cases
+
+
+def expected_label(planted: str) -> str:
+    return {"clean": "clean", "typo": "unexplained", "compound": "unexplained"}.get(
+        planted, planted
+    )
+
+
+def prf(rows: list[dict[str, object]], key: str) -> dict[str, float]:
+    tp = sum(1 for r in rows if r[key] and r["planted"] not in NOT_ERRORS)
+    fp = sum(1 for r in rows if r[key] and r["planted"] in NOT_ERRORS)
+    fn = sum(1 for r in rows if not r[key] and r["planted"] not in NOT_ERRORS)
+    p = tp / (tp + fp) if tp + fp else 0.0
+    rc = tp / (tp + fn) if tp + fn else 0.0
+    f1 = 2 * p * rc / (p + rc) if p + rc else 0.0
+    return {"precision": p, "recall": rc, "f1": f1}
+
+
+def main() -> int:
+    start = time.perf_counter()
+    kinds = list(Planted)
+    rows = [
+        run_case(make_case(seed, kinds[seed % len(kinds)]))
+        for seed in range(CASES_PER_KIND * len(kinds))
+    ]
+
+    detection = prf(rows, "flagged")
+    baseline = prf(rows, "baseline_flagged")
+    review = prf(rows, "needs_review")
+
+    per_kind: dict[str, Counter[str]] = defaultdict(Counter)
+    for r in rows:
+        planted = str(r["planted"])
+        predicted = str(r["predicted"])
+        c = per_kind[planted]
+        c["n"] += 1
+        c["correct"] += predicted == expected_label(planted)
+        c["ambiguous"] += len(r["candidate_kinds"]) > 1  # type: ignore[arg-type]
+        c["wrong_explanation"] += predicted not in ("clean", "unexplained") and (
+            predicted != planted
+        )
+
+    total = Counter[str]()
+    for c in per_kind.values():
+        total.update(c)
+    summary = {
+        "cases": len(rows),
+        "detection": detection,
+        "detection_baseline_1pct": baseline,
+        "needs_review_after_explanation": review,
+        "explanation_accuracy": total["correct"] / total["n"],
+        "wrong_explanation_rate": total["wrong_explanation"] / total["n"],
+        "per_kind": {k: dict(v) for k, v in sorted(per_kind.items())},
+        "seconds": round(time.perf_counter() - start, 2),
+    }
+
+    RESULTS.mkdir(exist_ok=True)
+    (RESULTS / "playbook_eval.json").write_text(
+        json.dumps({"summary": summary, "cases": rows}, indent=2, default=str) + "\n"
+    )
+    (RESULTS / "leaderboard.md").write_text(render(summary))
+    print(render(summary))
+    return 0
+
+
+def pct(x: float) -> str:
+    return f"{100 * x:.1f}%"
+
+
+def render(s: dict[str, object]) -> str:
+    det = s["detection"]
+    base = s["detection_baseline_1pct"]
+    rev = s["needs_review_after_explanation"]
+    assert isinstance(det, dict) and isinstance(base, dict) and isinstance(rev, dict)
+    lines = [
+        "# Leaderboard",
+        "",
+        "Generated by `scripts/eval_playbook.py`. Do not edit by hand.",
+        "",
+        f"Synthetic cases: {s['cases']} ({CASES_PER_KIND} per planted error type, seeded).",
+        "",
+        "## Break detection",
+        "",
+        "| Method | Precision | Recall | F1 |",
+        "|---|---|---|---|",
+        f"| Tie-out at printed precision | {det['precision']:.3f} | {det['recall']:.3f} "
+        f"| {det['f1']:.3f} |",
+        f"| Baseline: flag if more than 1% off | {base['precision']:.3f} "
+        f"| {base['recall']:.3f} | {base['f1']:.3f} |",
+        f"| Tie-out, then drop breaks explained as benign rounding | {rev['precision']:.3f} "
+        f"| {rev['recall']:.3f} | {rev['f1']:.3f} |",
+        "",
+        "Rounding cases (issuer computed from amounts rounded to whole crore) count as "
+        "negatives: nothing is wrong, but the printed ratio can still differ.",
+        "",
+        "## Explanation (playbook, verified by recomputation)",
+        "",
+        f"Overall correct: **{pct(float(s['explanation_accuracy']))}** · "  # type: ignore[arg-type]
+        f"wrong explanation: **{pct(float(s['wrong_explanation_rate']))}**",  # type: ignore[arg-type]
+        "",
+        "| Planted | Cases | Correct | Ambiguous | Wrong explanation |",
+        "|---|---|---|---|---|",
+    ]
+    per_kind = s["per_kind"]
+    assert isinstance(per_kind, dict)
+    for kind, c in per_kind.items():
+        n = c["n"]
+        lines.append(
+            f"| {kind} | {n} | {pct(c.get('correct', 0) / n)} | "
+            f"{pct(c.get('ambiguous', 0) / n)} | {pct(c.get('wrong_explanation', 0) / n)} |"
+        )
+    lines += [
+        "",
+        "Correct means: clean cases raise no break; typos and compound (two-change) errors "
+        "are flagged but left unexplained; every other planted case is explained by its own "
+        "cause, ranked first.",
+        "",
+        "## What this does and doesn't show",
+        "",
+        "These cases are generated by the same code that checks them, and every planted error "
+        "is a type the playbook knows how to test. So these scores show that detection and "
+        "verification work as designed - nothing more. Real filings will contain causes the "
+        "playbook has no hypothesis for, and those breaks will (correctly) stay unexplained. "
+        "Results on real filings will be reported separately once they are downloaded.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
