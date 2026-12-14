@@ -1,60 +1,110 @@
 # CovenantDesk
 
-Quarterly covenant and security-cover monitoring for Indian listed bonds (NCDs).
+Quarterly covenant and security-cover monitoring for Indian listed bonds (NCDs), built around
+the debenture trustee's workflow.
 
-Every quarter, a debenture trustee has to check each bond issuer's financial covenants and security cover certificate: read the covenants in the offer document, rebuild the ratios from the issuer's results, compare them with what the issuer certified, chase every difference, and get sign-off. CovenantDesk automates that workflow on public data from NSE/BSE.
+Every quarter a debenture trustee has to check each issuer's financial covenants and security
+cover: read the covenants in the offer document, rebuild the ratios from the issuer's results,
+compare them with what the issuer certified, chase every difference, and sign off. CovenantDesk
+does that on public filings.
 
-Same idea as [TapeRecon](https://github.com/Kingdarklord15/taperecon): language models read the documents, but every number is computed and checked in code, and nothing is final until a person signs off.
+Same rule as [TapeRecon](https://github.com/Kingdarklord15/taperecon): **models read, code
+computes.** A language model may find a covenant or suggest why a figure differs, but every
+number is recomputed in code, every quote is checked against the PDF, and nothing is final
+until a person signs off.
 
-## Status
+## What it found on real filings
 
-| Part | State |
+**Muthoot Finance - security cover, 8 quarters.** The issuer's Annex-VA certificates are
+sideways scans; the trustee's (IDBI Trusteeship) copies are digital. Cover recomputed with
+SEBI's formula ties to the trustee's stated cover in **all 8 quarters** that have one (6 fully
+confirmed by column totals, 2 on totals only). Sep 2026 is 1.0785x on the issuer's certificate.
+[results/recon_muthoot.md](results/recon_muthoot.md)
+
+**Navi Finserv - nine ratio covenants from the IM, 5 quarters.**
+[results/recon_navi.md](results/recon_navi.md)
+- CRAR, GNPA, NNPA and minimum net worth pass with wide headroom.
+- The published **debt-equity** ratio doesn't follow its own footnote: the footnote leaves out
+  ₹500m of CCPS, the number includes them. The playbook found this unaided.
+- **Net worth was restated**: Sep 2025 is 30,427.32 (₹m) in its own filing and 31,298.76 a year
+  later. The gap equals that quarter's deferred tax assets exactly - the definition changed.
+- **Debt / tangible net worth can't be tested** from public filings (the IM deducts equity
+  investments and FLDG, which results don't show). The engine says *cannot test* and drafts the
+  question for the issuer instead of guessing; a labelled proxy shows 3.28x against 4x.
+
+Things it couldn't explain are listed in [docs/open_questions.md](docs/open_questions.md).
+
+## Evaluations
+
+| What | Result | File |
+|---|---|---|
+| Break detection, synthetic (450 seeded cases) | tie-out at printed precision + rounding check: P 1.00 / R 1.00; 1% rule misses 4% | [leaderboard](results/leaderboard.md) |
+| Explaining breaks, playbook | 100% correct, 0% wrong explanation (with honest caveats) | [leaderboard](results/leaderboard.md) |
+| Covenant extraction, Navi IM | LLM + verified quotes: precision **1.00**, recall 0.64, all thresholds exact; regex: precision 0.57-0.70 | [extraction](results/extraction.md) |
+| Hard negative: Muthoot 1,071-page prospectus | LLM: **0** false covenants; regex: 30 | [extraction](results/extraction.md) |
+| Explaining breaks: playbook vs LLM unscoped vs LLM with tools + verifier | see file | [investigator](results/investigator.md) |
+| Next-quarter breach probability | isotonic calibration: ECE 0.020 → 0.008 | [calibration](results/calibration.md) |
+
+LLM results use **Qwen2.5-3B-Instruct on 2 CPU cores** through a local llama.cpp server - no API
+keys. CI reruns the deterministic evals and fails if a score drops below
+[results/eval_baseline.json](results/eval_baseline.json).
+
+## How it works
+
+```
+offer document ──► retrieve pages ──► LLM drafts covenants ──► quotes verified ──► person reviews
+                                       (numbers read by rule)        │
+results / certificates ──► OCR / table readers ──► Period figures    ▼
+                                │                         covenant engine (Decimal)
+             printed twice? must agree                          │
+                                                tie-out at the issuer's printed precision
+                                                                │ break
+                                            playbook / LLM investigator (verified causes)
+                                                                │
+                      watchlist (headroom, trend, calibrated P) ─► sign-off (LangGraph, waits
+                                                                   for a person) ─► audit log
+                                                                   + Excel / PDF pack
+```
+
+| Package | Does |
 |---|---|
-| Domain notes and feasibility ([docs/notes/M0_domain.md](docs/notes/M0_domain.md), [docs/feasibility.md](docs/feasibility.md)) | done |
-| Metric library with named definition variants | done |
-| Covenant rule language and evaluator | done |
-| Security cover certificate model and cover formulas (Annex-VA) | done |
-| Tie-out at printed precision | done |
-| Error injection and playbook investigator, with evaluation | done |
-| Real filings: Muthoot Finance (8 quarters + offer document) | downloaded |
-| Certificate reader: scanned, sideways Annex-VA tables via grid detection + OCR | done |
-| Trustee's own certificates (IDBI Trusteeship) as the benchmark | 8 quarters read |
-| Trustee's copy of the statement (digital table or positioned text) | 8 quarters read |
-| Tie-out against the trustee (Muthoot Finance) | 8 of 8 quarters with a trustee figure tie |
-| Covenant extraction from offer documents; issuer with ratio covenants | next |
+| `metrics` | line items, units, 22 named definition variants (debt, EBITDA, net worth, TNW...) |
+| `covenants` | covenant model, safe expression language, evaluator with statuses and headroom |
+| `certificate` | SEBI Annex-VA security cover certificate and cover formulas |
+| `ingest` | Annex-VA OCR, trustee certificates, results tables from word positions |
+| `recon` | tie-out, playbook, LLM investigator |
+| `extract` | page retrieval, regex baseline, LLM extraction with quote verification |
+| `monitor` | projection, isotonic calibration, simulated histories |
+| `workflow`, `audit`, `report` | sign-off graph, hash-chained audit log, Excel/PDF pack |
+| `app` | FastAPI pages |
 
-## Results so far
-
-**Real data:** [results/recon_muthoot.md](results/recon_muthoot.md), generated by
-`scripts/recon_muthoot.py`. A certificate's figures are only reported when every row and column
-total in it adds up after OCR. What isn't explained yet is in
-[docs/open_questions.md](docs/open_questions.md).
-
-**Synthetic cases:
-** see [results/leaderboard.md](results/leaderboard.md), generated
-by `scripts/eval_playbook.py`. CI runs `scripts/eval_gate.py` and fails if a score drops below
-[results/eval_baseline.json](results/eval_baseline.json). Results on real filings will be added
-once they are downloaded.
-
-Reference for the rules: SEBI Master Circular for Debenture Trustees, 28 September 2026.
+Notes with interview questions for each stage are in [docs/notes](docs/notes).
 
 ## Run it
 
 ```
-uv sync --all-groups
+uv sync --all-groups --all-extras        # OCR also needs the tesseract binary
 uv run pytest
 uv run python scripts/eval_playbook.py
+uv run python scripts/recon_navi.py       # needs the raw filings (see data/manifest.csv)
+uv run python scripts/watchlist.py
+uv run python scripts/signoff.py navi     # pauses for your decision
+uv run uvicorn covenantdesk.app.main:app  # http://127.0.0.1:8000
 ```
 
-## Planned
+LLM evals need a model server, for example Ollama on a laptop:
 
-- Covenant extraction from offer documents, with the source quote and page for each covenant
-- Ratio and security cover recomputation from quarterly XBRL results
-- Tie-out against the issuer's certificate, with every break listed and explained
-- Watchlist for issuers close to a covenant limit
-- Review and sign-off step with an audit log
-- Excel/PDF quarterly monitoring report
+```
+ollama pull qwen2.5:3b
+COVENANTDESK_LLM=ollama:qwen2.5:3b uv run python scripts/eval_extraction.py
+```
+
+Docker: `docker build -t covenantdesk . && docker run -p 8000:8000 covenantdesk`.
+
+Raw filings are not in git; `data/manifest.csv` lists every file with its source URL and SHA-256.
 
 ## Note
 
-This is a monitoring and analysis tool. It does not make legal determinations of default.
+A monitoring and analysis tool. It reports a *potential breach that requires trustee review*,
+never a default. Reference for the rules: SEBI Master Circular for Debenture Trustees,
+28 September 2026.

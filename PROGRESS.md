@@ -52,3 +52,21 @@
 
 Next: download offer documents, results and certificates for 3 issuers; then covenant
 extraction (M3 part 2) and certificate parsing (M4).
+
+## 14 Dec 2026 (evening)
+
+- Issuer #2, Navi Finserv: IM for INE342T07627 (nine financial covenants, hand-encoded with
+  quotes) and four quarterly results filings. New reader for the Reg 52(4) ratio table and the
+  balance sheet from Tesseract word positions, with column dates taken from the SEBI layout.
+  A figure printed in two filings must agree.
+- Findings: Navi's debt-equity footnote omits CCPS that the printed ratio includes; net worth
+  for Sep 2025 was restated by exactly its deferred tax assets. Debt/TNW is untestable from
+  public filings; reported as such with a labelled proxy.
+- Covenant extraction: BM25 retrieval, regex baseline, LLM extractor with verified quotes and
+  rule-read numbers. Muthoot's shelf prospectus as a hard negative.
+- Provider-agnostic LLM client (OpenAI-compatible / Anthropic / fake) with a reply cache. Ran
+  Qwen2.5-3B locally on CPU via llama.cpp.
+- LLM investigator with read-only tools and a verifier; three-way comparison with the playbook.
+- Monitoring: damped-trend projection, isotonic calibration (ECE), watchlist.
+- Sign-off as a LangGraph graph that waits for a reviewer; hash-chained audit log; Excel and
+  PDF pack; FastAPI app; Dockerfile.
