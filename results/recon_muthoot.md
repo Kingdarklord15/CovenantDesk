@@ -24,3 +24,16 @@ confirm.
 Quarters with a trustee figure: 8. Quarters where at least one recomputed cover ties to it: 8.
 
 Book cover is shown; market cover is in `recon_muthoot.json`.
+
+## Row checks on the trustee's copy
+
+Each liability line's columns C-I should add up to its total in column J.
+
+- 2026-06-30: Others: J exceeds its parts by 2,409.51
+
+Pari-passu debt (column F, ₹ crore) where both copies were read:
+
+| Quarter | Trustee's copy | Issuer's certificate | Gap | Issuer read confirmed? |
+|---|---|---|---|---|
+| 2025-09-30 | 105,958.85 | 107,637.66 | 1,678.81 | - |
+| 2026-06-30 | 141,710.66 | 144,123.74 | 2,413.08 | full |

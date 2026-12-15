@@ -1,0 +1,19 @@
+{
+ "issuer": "Navi Finserv Limited",
+ "isin": "INE342T07627",
+ "doc": "data/raw/navi/results/2026-09-30.pdf",
+ "page": 20,
+ "as_of": "2026-09-30",
+ "note": "The issuer's own quarterly statement of covenant compliance (filed with the Sep 2026 results). For this ISIN (rows dated 04-Aug-25 and 18-Dec-25, grouped with INE342T07585 and INE342T07510) it lists three covenants and states 'Complied'. Hand-encoded; quotes checked against the PDF by tests.",
+ "stated": [
+  {"metric": "crar", "comparator": ">=", "threshold": "20", "quote": "whichever is higher", "response": "We confirm that the capital adequacy ratio of the Company is in excess of"},
+  {"metric": "gnpa", "comparator": "<=", "threshold": "5", "quote": "Gross NPA shall not exceed 5% (Five Percent).", "response": "We confirm that the Gross NPA ratio of the Company is not exceeding 5%"},
+  {"metric": "nnpa", "comparator": "<", "threshold": "4", "quote": "NNPA (Net Non Performing Asset) less than 4%", "response": "We confirm that the Net NPA ratio of the Company is not exceeding 4%"}
+ ],
+ "status": "Complied",
+ "definitions": {
+  "tangible_net_worth": "Share Capital + Other equity - Prepaid Expenses - Deferred Tax Asset - Right of Use Asset - Loss Default Guarantees on managed portfolio",
+  "net_worth": "Share Capital + Other equity - Prepaid Expenses - Deferred tax expenses - Right to Use Asset"
+ },
+ "definition_quotes": ["Tangible Net worth = Share Capital + Other equity - Prepaid Expenses - Deferred Tax Asset - Right of Use Asset - Loss Default Guarantees on managed portfolio"]
+}

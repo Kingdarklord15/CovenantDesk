@@ -106,11 +106,20 @@ def score(pred: list[Extracted], gold: list[Gold]) -> dict[str, Any]:
     }
 
 
+def _ping(llm: object) -> None:
+    """Fail fast if the model server isn't answering, rather than scoring errors as results."""
+    try:
+        llm.complete([{"role": "user", "content": "Reply OK."}], max_tokens=3)  # type: ignore[attr-defined]
+    except LLMError as e:
+        sys.exit(f"model server not reachable: {e}")
+
+
 def main() -> None:
     llm = None
     if os.environ.get("COVENANTDESK_LLM"):
         try:
             llm = CachedLLM(from_env(), ROOT / "data" / "processed" / "llm_cache")
+            _ping(llm.inner)
         except LLMError as e:
             print(f"LLM disabled: {e}", file=sys.stderr)
     rows: list[dict[str, Any]] = []
@@ -166,9 +175,15 @@ def main() -> None:
     OUT.mkdir(exist_ok=True)
     previous: list[dict[str, Any]] = []
     target = OUT / "extraction.json"
-    if llm is None and target.exists():
-        # Keep the last LLM run (CI has no model); regex rows are recomputed.
-        previous = [r for r in json.loads(target.read_text()) if r["method"].startswith("llm")]
+    if target.exists():
+        # Keep earlier LLM runs of other models (CI has no model); regex rows are recomputed.
+        current = f"llm {llm.name} " if llm is not None else None
+        previous = [
+            r
+            for r in json.loads(target.read_text())
+            if r["method"].startswith("llm")
+            and (current is None or not r["method"].startswith(current))
+        ]
     rows += previous
     target.write_text(json.dumps(rows, indent=1) + "\n")
 

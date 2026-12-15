@@ -1,0 +1,367 @@
+{
+ "tieout": [
+  {
+   "figure": "debt-equity (consolidated)",
+   "date": "2025-12-31",
+   "ours": null,
+   "theirs": "3.77",
+   "status": "ours_missing",
+   "explanation": ""
+  },
+  {
+   "figure": "debt-equity (consolidated)",
+   "date": "2026-03-31",
+   "ours": "3.710327746985558353694234150",
+   "theirs": "3.71",
+   "status": "match",
+   "explanation": ""
+  },
+  {
+   "figure": "debt-equity (consolidated)",
+   "date": "2026-06-30",
+   "ours": null,
+   "theirs": "3.63",
+   "status": "ours_missing",
+   "explanation": ""
+  },
+  {
+   "figure": "debt-equity (consolidated)",
+   "date": "2026-09-30",
+   "ours": "3.622827194874267301693600682",
+   "theirs": "3.62",
+   "status": "match",
+   "explanation": ""
+  }
+ ],
+ "tests": [
+  {
+   "covenant": "ugro-crar",
+   "date": "2025-12-31",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "missing capital_adequacy_ratio",
+   "status_now": "not_due"
+  },
+  {
+   "covenant": "ugro-crar",
+   "date": "2026-03-31",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "missing capital_adequacy_ratio",
+   "status_now": "not_due"
+  },
+  {
+   "covenant": "ugro-crar",
+   "date": "2026-06-30",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "missing capital_adequacy_ratio",
+   "status_now": "not_due"
+  },
+  {
+   "covenant": "ugro-crar",
+   "date": "2026-09-30",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "missing capital_adequacy_ratio",
+   "status_now": "not_due"
+  },
+  {
+   "covenant": "ugro-debt-nw",
+   "date": "2025-12-31",
+   "status": "pass",
+   "value": "3.77",
+   "headroom": "0.3145454545454545454545454545",
+   "assumptions": [
+    "issuer-reported debt-equity"
+   ],
+   "note": "no balance sheet published this quarter",
+   "status_now": "not_due"
+  },
+  {
+   "covenant": "ugro-debt-nw",
+   "date": "2026-03-31",
+   "status": "pass",
+   "value": "3.710327746985558353694234150",
+   "headroom": "0.3253949550935348447828665182",
+   "assumptions": [
+    "debt = debt.gross",
+    "net_worth = net_worth.total_equity"
+   ],
+   "note": "",
+   "status_now": "not_due"
+  },
+  {
+   "covenant": "ugro-debt-nw",
+   "date": "2026-06-30",
+   "status": "pass",
+   "value": "3.63",
+   "headroom": "0.34",
+   "assumptions": [
+    "issuer-reported debt-equity"
+   ],
+   "note": "no balance sheet published this quarter",
+   "status_now": "not_due"
+  },
+  {
+   "covenant": "ugro-debt-nw",
+   "date": "2026-09-30",
+   "status": "pass",
+   "value": "3.622827194874267301693600682",
+   "headroom": "0.3413041463864968542375271487",
+   "assumptions": [
+    "debt = debt.gross",
+    "net_worth = net_worth.total_equity"
+   ],
+   "note": "",
+   "status_now": "not_due"
+  },
+  {
+   "covenant": "ugro-gnpa",
+   "date": "2025-12-31",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [
+    "gnpa = gross_stage3_ratio.reported"
+   ],
+   "note": "missing gross_stage3_ratio",
+   "status_now": "not_due"
+  },
+  {
+   "covenant": "ugro-gnpa",
+   "date": "2026-03-31",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [
+    "gnpa = gross_stage3_ratio.reported"
+   ],
+   "note": "missing gross_stage3_ratio",
+   "status_now": "not_due"
+  },
+  {
+   "covenant": "ugro-gnpa",
+   "date": "2026-06-30",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [
+    "gnpa = gross_stage3_ratio.reported"
+   ],
+   "note": "missing gross_stage3_ratio",
+   "status_now": "not_due"
+  },
+  {
+   "covenant": "ugro-gnpa",
+   "date": "2026-09-30",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [
+    "gnpa = gross_stage3_ratio.reported"
+   ],
+   "note": "missing gross_stage3_ratio",
+   "status_now": "not_due"
+  },
+  {
+   "covenant": "ugro-nnpa",
+   "date": "2025-12-31",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [
+    "nnpa = net_stage3_ratio.reported"
+   ],
+   "note": "missing net_stage3_ratio",
+   "status_now": "not_due"
+  },
+  {
+   "covenant": "ugro-nnpa",
+   "date": "2026-03-31",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [
+    "nnpa = net_stage3_ratio.reported"
+   ],
+   "note": "missing net_stage3_ratio",
+   "status_now": "not_due"
+  },
+  {
+   "covenant": "ugro-nnpa",
+   "date": "2026-06-30",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [
+    "nnpa = net_stage3_ratio.reported"
+   ],
+   "note": "missing net_stage3_ratio",
+   "status_now": "not_due"
+  },
+  {
+   "covenant": "ugro-nnpa",
+   "date": "2026-09-30",
+   "status": "cannot_test",
+   "value": null,
+   "headroom": null,
+   "assumptions": [
+    "nnpa = net_stage3_ratio.reported"
+   ],
+   "note": "missing net_stage3_ratio",
+   "status_now": "not_due"
+  },
+  {
+   "covenant": "ugro-lcr",
+   "date": "2025-12-31",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "other covenant",
+   "status_now": "not_auto_tested"
+  },
+  {
+   "covenant": "ugro-lcr",
+   "date": "2026-03-31",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "other covenant",
+   "status_now": "not_auto_tested"
+  },
+  {
+   "covenant": "ugro-lcr",
+   "date": "2026-06-30",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "other covenant",
+   "status_now": "not_auto_tested"
+  },
+  {
+   "covenant": "ugro-lcr",
+   "date": "2026-09-30",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "other covenant",
+   "status_now": "not_auto_tested"
+  },
+  {
+   "covenant": "ugro-alm",
+   "date": "2025-12-31",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "other covenant",
+   "status_now": "not_auto_tested"
+  },
+  {
+   "covenant": "ugro-alm",
+   "date": "2026-03-31",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "other covenant",
+   "status_now": "not_auto_tested"
+  },
+  {
+   "covenant": "ugro-alm",
+   "date": "2026-06-30",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "other covenant",
+   "status_now": "not_auto_tested"
+  },
+  {
+   "covenant": "ugro-alm",
+   "date": "2026-09-30",
+   "status": "not_auto_tested",
+   "value": null,
+   "headroom": null,
+   "assumptions": [],
+   "note": "other covenant",
+   "status_now": "not_auto_tested"
+  }
+ ],
+ "indicative_standalone": [
+  {
+   "metric": "capital_adequacy_ratio",
+   "date": "2025-12-31",
+   "value": "0.2078"
+  },
+  {
+   "metric": "capital_adequacy_ratio",
+   "date": "2026-03-31",
+   "value": "0.2117"
+  },
+  {
+   "metric": "capital_adequacy_ratio",
+   "date": "2026-06-30",
+   "value": "0.2096"
+  },
+  {
+   "metric": "capital_adequacy_ratio",
+   "date": "2026-09-30",
+   "value": "0.1876"
+  },
+  {
+   "metric": "gross_stage3_ratio",
+   "date": "2025-12-31",
+   "value": "0.0368"
+  },
+  {
+   "metric": "gross_stage3_ratio",
+   "date": "2026-03-31",
+   "value": "0.0366"
+  },
+  {
+   "metric": "gross_stage3_ratio",
+   "date": "2026-06-30",
+   "value": "0.0275"
+  },
+  {
+   "metric": "gross_stage3_ratio",
+   "date": "2026-09-30",
+   "value": "0.0273"
+  },
+  {
+   "metric": "net_stage3_ratio",
+   "date": "2025-12-31",
+   "value": "0.0223"
+  },
+  {
+   "metric": "net_stage3_ratio",
+   "date": "2026-03-31",
+   "value": "0.0224"
+  },
+  {
+   "metric": "net_stage3_ratio",
+   "date": "2026-06-30",
+   "value": "0.0171"
+  },
+  {
+   "metric": "net_stage3_ratio",
+   "date": "2026-09-30",
+   "value": "0.0173"
+  }
+ ],
+ "first_test_date": "2026-12-31"
+}

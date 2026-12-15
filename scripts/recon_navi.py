@@ -111,6 +111,40 @@ def _latest_printing(figs: list[rt.Figure], key: str) -> dict[date, Decimal]:
     return {d: v for d, (_, v) in out.items()}
 
 
+STATEMENT = json.loads(
+    (ROOT / "data" / "covenants" / "navi_statement_2026-09-30.json").read_text(encoding="utf-8")
+)
+
+
+def compare_statement(covenants: list[Covenant]) -> list[dict[str, Any]]:
+    """Which IM covenants the issuer's own statement mentions, and at what limit."""
+    raw = json.loads(COVENANTS.read_text(encoding="utf-8"))["covenants"]
+    metric_of = {c["id"]: c.get("metric") for c in raw}
+    stated = {s["metric"]: s for s in STATEMENT["stated"]}
+    rows = []
+    for cov in covenants:
+        metric = metric_of.get(cov.id)
+        im_limit = (
+            f"{cov.comparator} {cov.threshold}{'%' if cov.threshold_kind == 'percent' else ''}"
+            if cov.threshold is not None and cov.comparator is not None
+            else "\u2013"
+        )
+        s = stated.get(metric or "")
+        if s is None and metric == "security_cover":
+            note = "reported in the separate security cover certificate, not here"
+            stated_limit = None
+        elif s is None:
+            note = "not covered by the issuer's statement for this ISIN - ask"
+            stated_limit = None
+        else:
+            stated_limit = f"{s['comparator']} {s['threshold']}%"
+            same = cov.threshold is not None and Decimal(s["threshold"]) == cov.threshold
+            note = "same limit" if same else "**different limit from the IM** - ask which applies"
+        rows.append({"covenant": cov.description, "im_limit": im_limit,
+                     "stated_limit": stated_limit, "note": note})  # fmt: skip
+    return rows
+
+
 def fmt(v: Decimal | None, places: int = 2) -> str:
     return "-" if v is None else f"{v:,.{places}f}"
 
@@ -286,11 +320,26 @@ def main() -> None:
     if warnings:
         md += ["", "OCR header warnings:", *[f"- {w}" for w in warnings]]
 
+    statement_rows = compare_statement(covenants)
+    md += ["", "## 5. The issuer's own compliance statement vs the IM", "",
+           f"Navi's statement of covenant compliance for {STATEMENT['as_of']} "
+           f"(results p.{STATEMENT['page']}) lists these covenants for {STATEMENT['isin']} "
+           f"and says \"{STATEMENT['status']}\":", "",
+           "| IM covenant | IM limit | In the issuer's statement | Note |", "|---|---|---|---|"]  # fmt: skip
+    for st in statement_rows:
+        md.append(f"| {st['covenant']} | {st['im_limit']} | {st['stated_limit'] or 'not listed'} | "
+                  f"{st['note']} |")  # fmt: skip
+    md += ["", "Caveat: our copy of the IM is the key information document dated 31 July 2025 "
+           "with counsel's comments; the executed terms could differ. That is the question to "
+           "ask, not a conclusion.",
+           "", f"Tangible net worth as the issuer defines it there: {STATEMENT['definitions']['tangible_net_worth']}. "
+           "The last two deductions (right-of-use assets, loss default guarantees) are not on "
+           "the face of the results, so debt/TNW stays untestable from public filings."]  # fmt: skip
     OUT.mkdir(exist_ok=True)
     (OUT / "recon_navi.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     (OUT / "recon_navi.json").write_text(json.dumps({
         "coverage": coverage, "tieout": tie_rows, "restatements": restatements,
-        "tests": tests, "proxy": proxy_rows}, indent=1) + "\n", encoding="utf-8")  # fmt: skip
+        "tests": tests, "proxy": proxy_rows, "statement": statement_rows}, indent=1) + "\n", encoding="utf-8")  # fmt: skip
     print("\n".join(md))
 
 

@@ -8,6 +8,8 @@
       "level": "full",
       "book": "1.1220",
       "market": "1.1220",
+      "rows_not_adding": [],
+      "pari_passu_debt_F": "68709.6200",
       "tie_book": "match",
       "tie_market": "match"
     }
@@ -21,10 +23,13 @@
       "level": "full",
       "book": "1.1188",
       "market": "1.1188",
+      "rows_not_adding": [],
+      "pari_passu_debt_F": "75734.8600",
       "tie_book": "match",
       "tie_market": "match"
     },
     "issuer_cert": {
+      "pari_passu_debt_F": null,
       "source": "results/2024-12-31.pdf",
       "level": null,
       "book": null,
@@ -40,9 +45,12 @@
       "level": "totals only",
       "book": "1.1263",
       "market": null,
+      "rows_not_adding": [],
+      "pari_passu_debt_F": "83482.5000",
       "tie_book": "match"
     },
     "issuer_cert": {
+      "pari_passu_debt_F": null,
       "source": "results/2025-03-31.pdf",
       "level": null,
       "book": null,
@@ -58,10 +66,13 @@
       "level": "full",
       "book": "1.1057",
       "market": "1.1057",
+      "rows_not_adding": [],
+      "pari_passu_debt_F": "95864.8600",
       "tie_book": "match",
       "tie_market": "match"
     },
     "issuer_cert": {
+      "pari_passu_debt_F": null,
       "source": "results/2025-06-30.pdf",
       "level": null,
       "book": null,
@@ -77,10 +88,13 @@
       "level": "full",
       "book": "1.1075",
       "market": "1.1075",
+      "rows_not_adding": [],
+      "pari_passu_debt_F": "105958.8500",
       "tie_book": "match",
       "tie_market": "match"
     },
     "issuer_cert": {
+      "pari_passu_debt_F": "107637.6620",
       "source": "results/2025-09-30.pdf",
       "level": null,
       "book": null,
@@ -96,10 +110,13 @@
       "level": "full",
       "book": "1.1032",
       "market": "1.1032",
+      "rows_not_adding": [],
+      "pari_passu_debt_F": "119779.9400",
       "tie_book": "match",
       "tie_market": "match"
     },
     "issuer_cert": {
+      "pari_passu_debt_F": null,
       "source": "certificates/2025-12-31.pdf",
       "level": null,
       "book": null,
@@ -115,9 +132,12 @@
       "level": "totals only",
       "book": "1.1021",
       "market": null,
+      "rows_not_adding": [],
+      "pari_passu_debt_F": "130374.2600",
       "tie_book": "match"
     },
     "issuer_cert": {
+      "pari_passu_debt_F": null,
       "source": "certificates/2026-03-31.pdf",
       "level": null,
       "book": null,
@@ -133,10 +153,15 @@
       "level": "full",
       "book": "1.0972",
       "market": "1.0972",
+      "rows_not_adding": [
+        "Others: J exceeds its parts by 2,409.51"
+      ],
+      "pari_passu_debt_F": "141710.6600",
       "tie_book": "match",
       "tie_market": "match"
     },
     "issuer_cert": {
+      "pari_passu_debt_F": "144123.7440",
       "source": "certificates/2026-06-30.pdf",
       "level": "full",
       "book": "1.0788",
@@ -150,6 +175,7 @@
     "trustee_stated_book": null,
     "trustee_stated_market": null,
     "issuer_cert": {
+      "pari_passu_debt_F": "160062.7740",
       "source": "results/2026-09-30.pdf",
       "level": "full",
       "book": "1.0785",

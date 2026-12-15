@@ -94,6 +94,29 @@ def recompute(cert: Certificate, rounding: Decimal) -> dict[str, Any]:
     return out
 
 
+SUM_PARTS = (Col.C, Col.D, Col.F, Col.G, Col.H_DEBT, Col.H, Col.I)
+
+
+def rows_not_adding(cert: Certificate, tolerance: Decimal = Decimal("0.1")) -> list[str]:
+    """Liability lines whose columns C-I don't add up to their own total, column J."""
+    out = []
+    for r in cert.rows:
+        if r.section is not Section.LIABILITY or r.kind is RowKind.TOTAL or Col.J not in r.values:
+            continue
+        parts = sum((r.values.get(c, Decimal(0)) for c in SUM_PARTS), Decimal(0))
+        if abs(parts - r.values[Col.J]) > tolerance:
+            out.append(f"{r.label}: J exceeds its parts by {r.values[Col.J] - parts:,.2f}")
+    return out
+
+
+def pari_passu_debt(cert: Certificate) -> Decimal | None:
+    total = next(
+        (r for r in cert.rows if r.section is Section.LIABILITY and r.kind is RowKind.TOTAL),
+        None,
+    )
+    return None if total is None else total.values.get(Col.F)
+
+
 def q(x: Decimal | None) -> str | None:
     return None if x is None else str(x.quantize(Decimal("0.0001")))
 
@@ -122,6 +145,8 @@ def main() -> int:
                     "level": t["level"],
                     "book": q(t["book"]),
                     "market": q(t["market"]),
+                    "rows_not_adding": rows_not_adding(st.certificate),
+                    "pari_passu_debt_F": q(pari_passu_debt(st.certificate)),
                 }
             except ValueError as e:
                 row["trustee_copy"] = {"error": str(e)}
@@ -138,7 +163,9 @@ def main() -> int:
                 cache=CACHE,
             )
             i = recompute(parsed.certificate, Decimal(0))
+            debt_f = pari_passu_debt(parsed.certificate)
             row["issuer_cert"] = {
+                "pari_passu_debt_F": q(debt_f / 10 if debt_f is not None else None),
                 "source": f"{ipdf.parent.name}/{ipdf.name}",
                 "level": i["level"],
                 "book": q(i["book"]),
@@ -214,7 +241,27 @@ def render(rows: list[dict[str, Any]]) -> str:
         "",
         "Book cover is shown; market cover is in `recon_muthoot.json`.",
         "",
+        "## Row checks on the trustee's copy",
+        "",
+        "Each liability line's columns C-I should add up to its total in column J.",
+        "",
     ]
+    for r in rows:
+        t = r.get("trustee_copy") or {}
+        for problem in t.get("rows_not_adding") or []:
+            out.append(f"- {r['period_end']}: {problem}")
+    both = [r for r in rows if (r.get("trustee_copy") or {}).get("pari_passu_debt_F")
+            and (r.get("issuer_cert") or {}).get("pari_passu_debt_F")]  # fmt: skip
+    if both:
+        out += ["", "Pari-passu debt (column F, ₹ crore) where both copies were read:", "",
+                "| Quarter | Trustee's copy | Issuer's certificate | Gap | Issuer read confirmed? |",
+                "|---|---|---|---|---|"]  # fmt: skip
+        for r in both:
+            a = Decimal(r["trustee_copy"]["pari_passu_debt_F"])
+            b = Decimal(r["issuer_cert"]["pari_passu_debt_F"])
+            level = r["issuer_cert"].get("level") or "-"
+            out.append(f"| {r['period_end']} | {a:,.2f} | {b:,.2f} | {b - a:,.2f} | {level} |")
+    out.append("")
     return "\n".join(out)
 
 

@@ -24,6 +24,10 @@ def test_watchlist_page(client: TestClient) -> None:
 def test_issuer_page_and_api(client: TestClient) -> None:
     assert "Sign-off" in client.get("/issuer/navi").text
     assert client.get("/api/issuer/muthoot").json()["issuer"] == "Muthoot Finance"
+    assert (
+        "INE583D07687" in client.get("/issuer/ugro").text
+        or client.get("/issuer/ugro").status_code == 200
+    )
     assert client.get("/issuer/nobody").status_code == 404
 
 

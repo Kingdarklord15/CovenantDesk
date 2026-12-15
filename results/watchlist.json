@@ -45,6 +45,51 @@
   "history": []
  },
  {
+  "issuer": "UGRO Capital",
+  "covenant": "ugro-crar",
+  "limit": "-",
+  "as_of": "2026-09-30",
+  "value": null,
+  "headroom": null,
+  "trend": "-",
+  "probability": null,
+  "tier": "amber",
+  "reasons": [
+   "not due until 2026-12-31; not testable on the covenant's basis (consolidated / % of AUM) from public filings"
+  ],
+  "history": []
+ },
+ {
+  "issuer": "UGRO Capital",
+  "covenant": "ugro-gnpa",
+  "limit": "-",
+  "as_of": "2026-09-30",
+  "value": null,
+  "headroom": null,
+  "trend": "-",
+  "probability": null,
+  "tier": "amber",
+  "reasons": [
+   "not due until 2026-12-31; not testable on the covenant's basis (consolidated / % of AUM) from public filings"
+  ],
+  "history": []
+ },
+ {
+  "issuer": "UGRO Capital",
+  "covenant": "ugro-nnpa",
+  "limit": "-",
+  "as_of": "2026-09-30",
+  "value": null,
+  "headroom": null,
+  "trend": "-",
+  "probability": null,
+  "tier": "amber",
+  "reasons": [
+   "not due until 2026-12-31; not testable on the covenant's basis (consolidated / % of AUM) from public filings"
+  ],
+  "history": []
+ },
+ {
   "issuer": "Muthoot Finance",
   "covenant": "Security cover (book value)",
   "limit": ">= 1.00x",
@@ -154,6 +199,38 @@
    [
     "2026-09-30",
     25.009999999999998
+   ]
+  ]
+ },
+ {
+  "issuer": "UGRO Capital",
+  "covenant": "ugro-debt-nw",
+  "limit": "<= 5.5x",
+  "as_of": "2026-09-30",
+  "value": 3.6228271948742674,
+  "headroom": 0.3413041463864968,
+  "trend": "better",
+  "probability": 0.0,
+  "tier": "green",
+  "reasons": [
+   "not due until 2026-12-31; pro forma"
+  ],
+  "history": [
+   [
+    "2025-12-31",
+    3.77
+   ],
+   [
+    "2026-03-31",
+    3.7103277469855582
+   ],
+   [
+    "2026-06-30",
+    3.63
+   ],
+   [
+    "2026-09-30",
+    3.6228271948742674
    ]
   ]
  },

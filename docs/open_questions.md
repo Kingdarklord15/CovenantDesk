@@ -4,39 +4,42 @@ Things the data doesn't explain yet. Each one says what was tested.
 
 ## Muthoot Finance
 
-### 1. The printed cover "1.00/1.25" vs our 1.0785x (30 Sep 2026)
+### 1. The printed cover "1.00/1.25" vs our 1.0785x (30 Sep 2026) - half resolved
 
 - **Ours:** SEBI's formula on Annexure A: pari-passu assets (column F) 17,26,245.32 ÷ pari-passu
-  debt (column F) 16,00,627.74 = **1.0785x** (₹ million). Book and market cover agree because
-  almost all pari-passu assets are loans carried at book value (column N).
+  debt (column F) 16,00,627.74 = **1.0785x** (₹ million).
 - **Printed:** "1.00/1.25" in both "Cover on Book Value" and "Pari-Passu Security Cover Ratio".
-- **Reading:** footnote (2) of the certificate says the assets earmarked for the pari-passu
-  charge are "calculated based on security cover requirement as per respective offer document"
-  for this debt and "as per respective loan agreements" for other debt. So "1.00/1.25" looks like
-  the *required* covers (1.00x on the public NCDs, 1.25x on other pari-passu debt), not a ratio.
-- **Tested and rejected:** assets = 1.00 × covered debt + 1.25 × other debt. On column F book
-  values that needs ₹18,56,046.68 million of assets, on column J (after eliminations)
-  ₹18,54,943.41 million; the certificate earmarks ₹17,26,245.32 million. Solving for the other
-  debt's multiple gives about 1.12x (F) or 1.12x (J), not 1.25x.
-- **The trustee's view:** IDBI Trusteeship (Muthoot's debenture trustee) publishes its own
-  certificate each quarter. For 30 Jun 2026 it states the cover as "1.1 times (market value) and
-  1.1 times (Book value)". Our SEBI-formula cover for that quarter is 1.0788x (book) and
-  1.0789x (market), which **ties to the trustee's figures at the precision printed**. So the
-  trustee's ratio is the SEBI ratio, and "1.00/1.25" on the issuer's certificate is a statement
-  of requirements, not of the cover.
-- **Still open:** why the earmarked assets don't equal 1.00x + 1.25x of the two debt classes
-  (they imply about 1.12x on the other debt). Possibly some other debt needs less than 1.25x.
+- **Resolved - the 1.00:** the Tranche III prospectus (21 Dec 2023, p.22 and p.27) requires
+  security "to the extent of 100% of the amount outstanding in respect of Secured NCDs,
+  including interest thereon", on book value. So 1.00 is the public NCDs' required cover, and
+  the covenant is now encoded with that quote (`data/covenants/muthoot_INE414G07000.json`).
+  The trustee's own stated cover (1.1x for Jun 2026) ties to our SEBI-formula figure, so the
+  "1.00/1.25" on the certificate is a statement of requirements, not of the cover.
+- **Still open - the 1.25:** the other pari-passu debt's terms are in loan agreements, which
+  aren't public. Earmarked assets imply about 1.12x on that debt, not 1.25x. Either some
+  lenders need less, or the earmarking is short; only the trustee can see which.
 
-### 2. The trustee's copy and the issuer's certificate use different debt figures
+### 2. The trustee's copy and the issuer's certificate use different debt figures - explained
 
-For 30 Jun 2026, the statement attached to the trustee's certificate lists pari-passu debt of
-Rs 1,41,710.66 crore (NCDs 51,075.18 + other 90,635.49) and marks the other debt "Yes" in
-column E. Muthoot's own certificate for the same date lists Rs 14,41,237.44 million (Rs 1,44,123.74
-crore; NCDs 52,750.33 + other 91,373.42) and marks the other debt "No". Covers: 1.0972x from the
-trustee's copy, 1.0788x from the issuer's. Both round to the trustee's stated 1.1.
+For 30 Jun 2026 the two copies have the **same total liabilities** (column J: ₹1,53,324.83
+crore vs ₹1,53,326.82 crore) but the trustee's copy puts **₹2,413.08 crore less** in the
+pari-passu debt column F (NCDs 1,675.15 less, other debt 737.93 less).
 
-Likely explanation (not yet checked): the trustee's copy covers only the NCDs for which IDBI
-Trusteeship is trustee, while the issuer's certificate covers all its secured listed NCDs.
+The new row check in `scripts/recon_muthoot.py` finds where it went: in the trustee's copy,
+the liabilities line "Others" has a column-J total that **exceeds its own parts by
+₹2,409.51 crore**. No other quarter of the trustee's copy has a row that fails to add up. So
+in that one quarter about ₹2,410 crore of debt was taken out of the pari-passu columns and
+left only in the total of "Others".
+
+Why it matters: the covenant is 100% of the NCDs **including interest**. With the full debt
+(the issuer's certificate, which adds up) cover is **1.0788x**; with the trustee's copy it is
+1.0972x. Both round to the trustee's stated 1.1, so nothing is in breach. But the margin over
+the 1.00x requirement is 7.9%, not 9.7%, and the trustee's copy for that quarter shouldn't
+be relied on line by line. The earlier guess (the trustee's copy covers only IDBI's NCDs)
+doesn't fit: total liabilities are identical.
+
+A smaller gap (₹1,678.81 crore) appears for Sep 2025, but the issuer's scan for that quarter
+didn't confirm against its own totals, so it isn't evidence.
 
 ### 3. Coverage of the tie-out
 

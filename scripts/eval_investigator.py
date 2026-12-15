@@ -58,9 +58,18 @@ def cases() -> list[tuple[Any, Any]]:
     return out
 
 
+def _ping(llm: object) -> None:
+    """Fail fast if the model server isn't answering, rather than scoring errors as results."""
+    try:
+        llm.complete([{"role": "user", "content": "Reply OK."}], max_tokens=3)  # type: ignore[attr-defined]
+    except LLMError as e:
+        sys.exit(f"model server not reachable: {e}")
+
+
 def main() -> None:
     try:
         llm = CachedLLM(from_env(), ROOT / "data" / "processed" / "llm_cache")
+        _ping(llm.inner)
     except LLMError as e:
         sys.exit(f"needs an LLM: {e}")
     rows: list[dict[str, Any]] = []
@@ -121,7 +130,8 @@ def main() -> None:
         for k in dict.fromkeys(r["planted"] for r in rows)
     }  # fmt: skip
     OUT.mkdir(exist_ok=True)
-    (OUT / "investigator.json").write_text(json.dumps({"summary": result, "cases": rows},
+    slug = llm.name.replace(":", "-").replace("/", "-")
+    (OUT / f"investigator_{slug}.json").write_text(json.dumps({"summary": result, "cases": rows},
                                                       indent=1) + "\n")  # fmt: skip
     md = [
         "# Explaining breaks: playbook vs LLM (unscoped) vs LLM (scoped tools + verifier)",
@@ -155,7 +165,7 @@ def main() -> None:
         "The verifier is why the scoped agent can't be confidently wrong about a cause it "
         "never reproduced; what it can still do is give up too early.",
     ]
-    (OUT / "investigator.md").write_text("\n".join(md) + "\n")
+    (OUT / f"investigator_{slug}.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
 
 

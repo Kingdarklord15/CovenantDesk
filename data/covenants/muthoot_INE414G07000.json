@@ -1,0 +1,24 @@
+{
+ "issuer": "Muthoot Finance Limited",
+ "isin": "INE414G07000",
+ "doc": "data/raw/muthoot/offer/tranche3_prospectus_2023-12-21.pdf",
+ "reviewed_by": "author",
+ "note": "Public secured NCDs (trustee IDBI Trusteeship). The one quantitative covenant: security cover of 100% of principal and interest, on book value. Hand-encoded with quote.",
+ "covenants": [
+  {
+   "id": "muthoot-security-cover",
+   "metric": "security_cover",
+   "isin": "INE414G07000",
+   "type": "security_cover",
+   "description": "Security cover at least 100% of NCDs outstanding including interest, on book value",
+   "comparator": ">=",
+   "threshold": "1.00",
+   "threshold_kind": "ratio",
+   "source": {
+    "doc": "tranche3_prospectus_2023-12-21.pdf",
+    "page": 27,
+    "quote": "to the extent of 100% of the amount outstanding in respect of Secured NCDs, including interest thereon, at any time"
+   }
+  }
+ ]
+}

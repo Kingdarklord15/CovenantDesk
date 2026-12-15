@@ -61,3 +61,31 @@ Notes:
 | Sep 2026 | 3.28x | 18% |
 
 The proxy overstates TNW, so it understates the ratio: true headroom is smaller by however much equity investments and FLDG are.
+
+OCR header warnings:
+- 2025-09-30.pdf p8: no column for 2025-09-30
+- 2026-09-30.pdf p1: no column for 2026-09-30
+- 2026-09-30.pdf p4: p4: 6 values but 5 headings
+- 2026-09-30.pdf p8: p8: 4 values but 2 headings
+
+## 5. The issuer's own compliance statement vs the IM
+
+Navi's statement of covenant compliance for 2026-09-30 (results p.20) lists these covenants for INE342T07627 and says "Complied":
+
+| IM covenant | IM limit | In the issuer's statement | Note |
+|---|---|---|---|
+| Capital adequacy ratio at least 20% | >= 20% | >= 20% | same limit |
+| Tier I capital ratio at least 18% | >= 18% | not listed | not covered by the issuer's statement for this ISIN - ask |
+| Gross NPA at most 5% | <= 5% | <= 5% | same limit |
+| Net NPA at most 3% | <= 3% | < 4% | **different limit from the IM** - ask which applies |
+| Total debt to tangible net worth at most 4x | <= 4 | not listed | not covered by the issuer's statement for this ISIN - ask |
+| Standalone net worth at least ₹2,800 crore | >= 2800 | not listed | not covered by the issuer's statement for this ISIN - ask |
+| Gross NPA amount to net worth at most 12% | <= 12% | not listed | not covered by the issuer's statement for this ISIN - ask |
+| Cumulative ALM mismatches positive for all buckets up to 1 year (not in results filings) | – | not listed | not covered by the issuer's statement for this ISIN - ask |
+| Exposure to top 20 borrowers at most 5% of net worth (not in results filings) | <= 5% | not listed | not covered by the issuer's statement for this ISIN - ask |
+| Exposure to top 30 unsecured borrowers at most 1% of net worth (not in results filings) | <= 1% | not listed | not covered by the issuer's statement for this ISIN - ask |
+| Minimum security cover 1.10x on hypothecated receivables | >= 1.10 | not listed | reported in the separate security cover certificate, not here |
+
+Caveat: our copy of the IM is the key information document dated 31 July 2025 with counsel's comments; the executed terms could differ. That is the question to ask, not a conclusion.
+
+Tangible net worth as the issuer defines it there: Share Capital + Other equity - Prepaid Expenses - Deferred Tax Asset - Right of Use Asset - Loss Default Guarantees on managed portfolio. The last two deductions (right-of-use assets, loss default guarantees) are not on the face of the results, so debt/TNW stays untestable from public filings.

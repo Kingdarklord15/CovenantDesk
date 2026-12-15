@@ -708,5 +708,73 @@
    ],
    "note": "TNW before equity investments and FLDG"
   }
+ ],
+ "statement": [
+  {
+   "covenant": "Capital adequacy ratio at least 20%",
+   "im_limit": ">= 20%",
+   "stated_limit": ">= 20%",
+   "note": "same limit"
+  },
+  {
+   "covenant": "Tier I capital ratio at least 18%",
+   "im_limit": ">= 18%",
+   "stated_limit": null,
+   "note": "not covered by the issuer's statement for this ISIN - ask"
+  },
+  {
+   "covenant": "Gross NPA at most 5%",
+   "im_limit": "<= 5%",
+   "stated_limit": "<= 5%",
+   "note": "same limit"
+  },
+  {
+   "covenant": "Net NPA at most 3%",
+   "im_limit": "<= 3%",
+   "stated_limit": "< 4%",
+   "note": "**different limit from the IM** - ask which applies"
+  },
+  {
+   "covenant": "Total debt to tangible net worth at most 4x",
+   "im_limit": "<= 4",
+   "stated_limit": null,
+   "note": "not covered by the issuer's statement for this ISIN - ask"
+  },
+  {
+   "covenant": "Standalone net worth at least \u20b92,800 crore",
+   "im_limit": ">= 2800",
+   "stated_limit": null,
+   "note": "not covered by the issuer's statement for this ISIN - ask"
+  },
+  {
+   "covenant": "Gross NPA amount to net worth at most 12%",
+   "im_limit": "<= 12%",
+   "stated_limit": null,
+   "note": "not covered by the issuer's statement for this ISIN - ask"
+  },
+  {
+   "covenant": "Cumulative ALM mismatches positive for all buckets up to 1 year (not in results filings)",
+   "im_limit": "\u2013",
+   "stated_limit": null,
+   "note": "not covered by the issuer's statement for this ISIN - ask"
+  },
+  {
+   "covenant": "Exposure to top 20 borrowers at most 5% of net worth (not in results filings)",
+   "im_limit": "<= 5%",
+   "stated_limit": null,
+   "note": "not covered by the issuer's statement for this ISIN - ask"
+  },
+  {
+   "covenant": "Exposure to top 30 unsecured borrowers at most 1% of net worth (not in results filings)",
+   "im_limit": "<= 1%",
+   "stated_limit": null,
+   "note": "not covered by the issuer's statement for this ISIN - ask"
+  },
+  {
+   "covenant": "Minimum security cover 1.10x on hypothecated receivables",
+   "im_limit": ">= 1.10",
+   "stated_limit": null,
+   "note": "reported in the separate security cover certificate, not here"
+  }
  ]
 }

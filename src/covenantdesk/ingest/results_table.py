@@ -10,6 +10,7 @@ usually printed in two filings (this quarter and as a comparative a year later),
 
 from __future__ import annotations
 
+import contextlib
 import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
@@ -46,6 +47,7 @@ class Table:
     columns: list[Column]
     rows: list[tuple[str, dict[int, Decimal]]] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
+    basis: str = ""  # "standalone" / "consolidated" from the page heading, "" if not stated
 
 
 def _month(name: str) -> int | None:
@@ -53,6 +55,10 @@ def _month(name: str) -> int | None:
     for full, number in MONTHS.items():
         if full.startswith(name[:3]):
             return number
+    if len(name) >= 4:  # OCR or typing slips: "Mrach", "Septmber"
+        best = max(MONTHS, key=lambda m: SequenceMatcher(None, name, m).ratio())
+        if SequenceMatcher(None, name, best).ratio() >= 0.7:
+            return MONTHS[best]
     return None
 
 
@@ -137,18 +143,109 @@ def _parse_date(words: list[Word]) -> date | None:
     return None
 
 
-def _date_spans(rows: list[list[Word]]) -> list[tuple[int, int]]:
-    """(left, right) of each "30 September 2026" in the given lines, left to right."""
+def _dated_spans(rows: list[list[Word]]) -> list[tuple[int, int, date]]:
+    """(left, right, date) of each date written in the given lines, left to right.
+
+    Accepts "30 September 2026", "September 30, 2026" and "30.09.2026".
+    """
     spans = []
     for line in rows:
-        spans += [
-            (w.left, w.right) for w in line if _NUMERIC_DATE.match(w.text.strip(_NOISE + "(),"))
-        ]
+        for w in line:
+            n = _NUMERIC_DATE.match(w.text.strip(_NOISE + "(),"))
+            if n:
+                with contextlib.suppress(ValueError):
+                    spans.append((w.left, w.right, date(int(n[3]), int(n[2]), int(n[1]))))
         for a, b, c in zip(line, line[1:], line[2:], strict=False):
-            d, m, y = (x.text.strip(_NOISE + "().,") for x in (a, b, c))
-            if d.isdigit() and m.isalpha() and _month(m) and y[:4].isdigit():
-                spans.append((a.left, c.right))
+            x, y, z = (t.text.strip(_NOISE + "().,") for t in (a, b, c))
+            day = month = None
+            if x.isdigit() and y.isalpha() and _month(y):
+                day, month = int(x), _month(y)
+            elif x.isalpha() and _month(x) and y.isdigit():
+                day, month = int(y), _month(x)
+            if day and month and z[:4].isdigit() and z.startswith("20"):
+                with contextlib.suppress(ValueError):
+                    spans.append((a.left, c.right, date(int(z[:4]), month, day)))
     return sorted(spans)
+
+
+def _date_spans(rows: list[list[Word]]) -> list[tuple[int, int]]:
+    """(left, right) of each date written in the given lines, left to right."""
+    return [(lo, hi) for lo, hi, _ in _dated_spans(rows)]
+
+
+def _header_by_dates(
+    words: list[list[Word]], i: int, period_end: date | None
+) -> tuple[int, list[Column], list[str]] | None:
+    """A header that is just a row of dates ("June 30, 2026  March 31, 2026 ...").
+
+    Column edges are midway between neighbouring dates; a column's kind comes from a
+    heading above it ("Quarter Ended", "Year Ended") that overlaps it, else "quarter"
+    ("as_at" for balance sheets, where the heading says "As at").
+    """
+    line = words[i]
+    if any("=" in w.text for w in line):
+        return None
+    spans = _dated_spans([line])
+    if len(spans) < 2 or spans[0][0] < 600:
+        return None
+    for nxt in words[i + 1 : i + 3]:
+        marks = [w for w in nxt if w.text.lower().strip(_NOISE + ".,") in _STATUS]
+        if len(marks) > len(spans):
+            return None  # a date wasn't read; the Reviewed/Audited row has every column
+    above = [w for ln in words[max(0, i - 2) : i] for w in ln] + line
+    headings = []
+    for k, w in enumerate(above):
+        t = w.text.lower().strip(_NOISE + ".,")
+        kind = {"quarter": "quarter", "year": "year", "vear": "year", "half": "half",
+                "nine": "nine", "six": "half"}.get(t)  # fmt: skip
+        if t == "as" and k + 1 < len(above) and above[k + 1].text.lower().startswith("at"):
+            kind = "as_at"
+        if kind:
+            headings.append((w.left, w.right + 200, kind))
+    bounds = [spans[0][0] - 100]
+    bounds += [(a[1] + b[0]) // 2 for a, b in pairwise(spans)]
+    bounds += [spans[-1][1] + 120]
+    default = "as_at" if any(k == "as_at" for *_, k in headings) else "quarter"
+    columns = []
+    for j, (lo, hi, day) in enumerate(spans):
+        kind = next((k for a, b, k in headings if a < hi and b > lo), default)
+        columns.append(Column(day, kind, bounds[j], bounds[j + 1]))
+    warnings = []
+    if period_end is not None and all(c.day != period_end for c in columns):
+        warnings.append(f"no column for {period_end}")
+    return i, columns, warnings
+
+
+STANDARD_LAYOUTS: dict[tuple[int, int], list[str]] = {
+    # (month of the period end, number of columns) -> column kinds, left to right
+    (6, 4): ["quarter", "quarter", "quarter", "year"],
+    (9, 6): ["quarter", "quarter", "quarter", "half", "half", "year"],
+    (12, 6): ["quarter", "quarter", "quarter", "nine", "nine", "year"],
+    (3, 5): ["quarter", "quarter", "quarter", "year", "year"],
+}
+_STATUS = {"reviewed", "audited", "unaudited", "(reviewed)", "(audited)", "(unaudited)"}
+
+
+def _header_by_status(
+    words: list[list[Word]], i: int, period_end: date | None
+) -> tuple[int, list[Column], list[str]] | None:
+    """A header whose dates OCR couldn't read, but whose "Reviewed / Audited" line has one
+    word per column. Kinds and dates then come from the standard SEBI layout for that
+    quarter and column count; any other count is refused."""
+    line = words[i]
+    marks = [w for w in line if w.text.lower().strip(_NOISE + ".,") in _STATUS]
+    if period_end is None or len(marks) < 4 or len(marks) != len(line) or marks[0].left < 500:
+        return None
+    kinds = STANDARD_LAYOUTS.get((period_end.month, len(marks)))
+    days = expected_dates(kinds, period_end) if kinds else None
+    if kinds is None or days is None:
+        return None
+    centres = [w.centre for w in marks]
+    bounds = [centres[0] - (centres[1] - centres[0]) // 2]
+    bounds += [(a + b) // 2 for a, b in pairwise(centres)]
+    bounds += [centres[-1] + (centres[-1] - centres[-2]) // 2]
+    columns = [Column(days[j], kinds[j], bounds[j], bounds[j + 1]) for j in range(len(marks))]
+    return i, columns, ["column dates taken from the standard layout"]
 
 
 def _header(
@@ -161,6 +258,12 @@ def _header(
             continue
         if len(starts) < 3 or starts[0].left < 600:
             starts = []
+            by_dates = _header_by_dates(words, i, period_end)
+            if by_dates is not None:
+                return by_dates
+            by_status = _header_by_status(words, i, period_end)
+            if by_status is not None:
+                return by_status
         date_line = None
         if not starts:
             # A header with dates only ("As at 30 September 2026   As at 31 March 2026").
@@ -214,6 +317,35 @@ def _header(
     return None
 
 
+def _figure_count(line: list[Word], first_col: int) -> int:
+    """Numbers in a row that look like figures (not footnote marks), right of the labels."""
+    n = 0
+    for w in line:
+        v = parse_number(w.text) if w.right >= first_col else None
+        if v is not None and (int(v.as_tuple().exponent) < 0 or abs(v) >= 100):
+            n += 1
+    return n
+
+
+def _drop_footnote_marks(values: dict[int, Decimal]) -> dict[int, Decimal]:
+    """Drop a lone small integer (a footnote mark like the "4" in "Net worth 4") when the
+    rest of the row has decimals: real figures in these tables are printed with decimals."""
+    decimals = [v for v in values.values() if int(v.as_tuple().exponent) < 0]
+    if not decimals:
+        return values
+    return {j: v for j, v in values.items() if int(v.as_tuple().exponent) < 0 or abs(v) >= 100}
+
+
+def _basis(grouped: list[list[Word]]) -> str:
+    """Standalone or consolidated, from the page's heading lines."""
+    head = " ".join(w.text.lower() for line in grouped[:14] for w in line)
+    if "consolidated" in head:
+        return "consolidated"
+    if "standalone" in head or "stand-alone" in head:
+        return "standalone"
+    return ""
+
+
 def _assign(word: Word, columns: list[Column]) -> int | None:
     for j, c in enumerate(columns):
         if c.left <= word.centre <= c.right + 20:
@@ -231,8 +363,11 @@ def read_tables(pages: Mapping[int, list[Word]], period_end: date | None = None)
             continue
         at, columns, warnings = found
         first_col = min(c.left for c in columns)
-        table = Table(page=page, columns=columns, warnings=warnings)
+        table = Table(page=page, columns=columns, warnings=warnings, basis=_basis(grouped))
+        widest = 0
         for line in grouped[at + 1 :]:
+            if not any("=" in w.text for w in line):
+                widest = max(widest, _figure_count(line, first_col))
             if any("=" in w.text for w in line):
                 continue  # formula notes under the table
             label = " ".join(w.text for w in line if w.right < first_col)
@@ -244,8 +379,14 @@ def read_tables(pages: Mapping[int, list[Word]], period_end: date | None = None)
                 j = _assign(w, columns) if n is not None else None
                 if n is not None and j is not None and j not in values:
                     values[j] = n
+            values = _drop_footnote_marks(values)
             if label.strip() and values:
                 table.rows.append((label, values))
+        if widest > len(table.columns):
+            # More numbers in a row than headings: a column heading wasn't read, so every
+            # number would land one column off. Don't guess; other filings print these too.
+            table.warnings.append(f"p{page}: {widest} values but {len(table.columns)} headings")
+            table.rows = []
         tables.append(table)
     return tables
 
@@ -262,7 +403,13 @@ RATIO_KEYS: dict[str, tuple[str, ...]] = {
     "debt_equity": ("debt-equity", "debt equity", "debt-cquity"),
     "net_worth": ("net worth",),
     "profit_after_tax": ("profit after tax",),
-    "debt_to_assets": ("debts to assets", "debt to asset", "debts to asset"),
+    "debt_to_assets": (
+        "debts to assets",
+        "debt to asset",
+        "debts to asset",
+        "debts to total assets",
+        "debt to total assets",
+    ),
     "net_profit_margin": ("profit margin",),
     "crar": ("crar", "capital adequacy", "capital to risk"),
     "gross_stage3_pct": ("gross stage 3", "gross stage", "gnpa", "gross npa"),
@@ -289,7 +436,7 @@ BALANCE_SHEET_KEYS: dict[str, tuple[str, ...]] = {
 
 
 def canonical(label: str, keys: Mapping[str, tuple[str, ...]]) -> str | None:
-    text = " ".join(label.lower().replace("\u2013", "-").split())
+    text = " ".join(label.lower().replace("\u2013", "-").split()).replace(" - ", "-")
     if text.startswith("total") and "equity" not in text and "assets" not in text:
         return None
     if "total liabilities and equity" in text:
@@ -318,6 +465,7 @@ class Figure:
     kind: str
     value: Decimal
     source: str  # "<file>#p<page>"
+    basis: str = ""
 
 
 def _has_decimals(values: Mapping[int, Decimal]) -> bool:
@@ -341,7 +489,7 @@ def figures(
                     continue
                 seen.add((key, j))
                 c = t.columns[j]
-                out.append(Figure(key, c.day, c.kind, v, f"{source}#p{t.page}"))
+                out.append(Figure(key, c.day, c.kind, v, f"{source}#p{t.page}", t.basis))
     return out
 
 

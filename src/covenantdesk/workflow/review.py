@@ -12,7 +12,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-ISSUERS = {"navi": "Navi Finserv", "muthoot": "Muthoot Finance"}
+ISSUERS = {"navi": "Navi Finserv", "muthoot": "Muthoot Finance", "ugro": "UGRO Capital"}
 
 
 @dataclass
@@ -98,9 +98,31 @@ def load_review(issuer_key: str, results: Path) -> Review:
             findings.append(
                 f"{r['date']}: net worth printed as {values} in different filings ({why})"
             )
+        for st in navi.get("statement", []):
+            if "different limit" in st["note"]:
+                findings.append(
+                    f"{st['covenant']}: the IM says {st['im_limit']}, your compliance statement "
+                    f"says {st['stated_limit']} - which applies to INE342T07627?"
+                )
+        missing = [st["covenant"] for st in navi.get("statement", []) if not st["stated_limit"]]
+        if missing:
+            findings.append(
+                "Your Sep 2026 compliance statement does not mention these IM covenants for "
+                "INE342T07627: " + "; ".join(missing)
+            )
         for t in navi["tests"]:
             if t["date"] == as_of and t["status"] == "not_auto_tested":
                 findings.append(f"{t['covenant']}: not in results filings - needs trustee data")
+    elif issuer_key == "ugro":
+        ugro = json.loads((results / "recon_ugro.json").read_text())
+        tieout = ugro["tieout"]
+        findings.append(
+            "Capital adequacy and NPA covenants are tested on the consolidated balance sheet "
+            "(NPAs as % of consolidated AUM), but your Reg 52(4) disclosures give them "
+            "standalone and as % of loans. Please provide the consolidated figures before the "
+            f"first test on {ugro['first_test_date']}."
+        )
+        findings.append("Please confirm the definition of net worth for the 5.5x covenant.")
     else:
         for q in json.loads((results / "recon_muthoot.json").read_text()):
             copy = q.get("trustee_copy") or {}

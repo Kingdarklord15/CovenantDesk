@@ -8,9 +8,11 @@ Retrieval: BM25 over pages, top 6.
 |---|---|---|---|---|---|---|---|---|
 | Navi Finserv IM | regex (all pages) | 14 | 8 | 6 | 0.571 | 0.727 | 0 | 0 |
 | Navi Finserv IM | regex (retrieved pages) | 10 | 7 | 6 | 0.7 | 0.636 | 0 | 0 |
-| Navi Finserv IM | llm qwen2.5-3b (retrieved pages) | 7 | 7 | 7 | 1.0 | 0.636 | 12 | 244.5 |
+| Navi Finserv IM | llm qwen2.5-7b (retrieved pages) | 0 | 0 | 0 | – | 0.0 | 0 | 0.0 |
 | Muthoot shelf prospectus | regex (all pages) | 30 | 0 | 0 | 0.0 | – | 0 | 0 |
 | Muthoot shelf prospectus | regex (retrieved pages) | 8 | 0 | 0 | 0.0 | – | 0 | 0 |
+| Muthoot shelf prospectus | llm qwen2.5-7b (retrieved pages) | 0 | 0 | 0 | – | – | 0 | 0.0 |
+| Navi Finserv IM | llm qwen2.5-3b (retrieved pages) | 7 | 7 | 7 | 1.0 | 0.636 | 12 | 244.5 |
 | Muthoot shelf prospectus | llm qwen2.5-3b (retrieved pages) | 0 | 0 | 0 | – | – | 16 | 234.9 |
 
 Retrieval recall@k (gold pages among retrieved):
@@ -38,11 +40,18 @@ False positives and misses:
   - missed: alm None
   - missed: concentration 5
   - missed: concentration 1
-- **Navi Finserv IM / llm qwen2.5-3b (retrieved pages)**
+- **Navi Finserv IM / llm qwen2.5-7b (retrieved pages)**
+  - missed: crar 20
   - missed: tier1 18
+  - missed: gnpa 5
+  - missed: nnpa 3
+  - missed: debt_tnw 4
+  - missed: net_worth_min 2800
+  - missed: gnpa_to_nw 12
   - missed: alm None
   - missed: concentration 5
   - missed: concentration 1
+  - missed: security_cover 1.10
 - **Muthoot shelf prospectus / regex (all pages)**
   - false positive: p16 concentration <= 10
   - false positive: p16 concentration >= 5
@@ -83,3 +92,8 @@ False positives and misses:
   - false positive: p259 concentration <= 15
   - false positive: p63 tier1 <= 15
   - false positive: p64 nnpa <= 30
+- **Navi Finserv IM / llm qwen2.5-3b (retrieved pages)**
+  - missed: tier1 18
+  - missed: alm None
+  - missed: concentration 5
+  - missed: concentration 1

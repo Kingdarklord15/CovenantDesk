@@ -192,9 +192,36 @@ def navi_rows(iso: Isotonic | None) -> list[Row]:
     return rows
 
 
+def ugro_rows(iso: Isotonic | None) -> list[Row]:
+    """A new issue: nothing is due until the first test date, so the tier reflects the pro
+    forma figures - amber where the covenant can't be tested from public filings."""
+    path = RESULTS / "recon_ugro.json"
+    if not path.exists():
+        return []
+    data = json.loads(path.read_text())
+    first = data["first_test_date"]
+    rows = []
+    by_cov: dict[str, list[dict[str, Any]]] = {}
+    for t in data["tests"]:
+        by_cov.setdefault(t["covenant"], []).append(t)
+    for cid, tests in by_cov.items():
+        tests.sort(key=lambda t: t["date"])
+        if cid == "ugro-debt-nw":
+            history = [(t["date"], float(t["value"])) for t in tests if t["value"] is not None]
+            row = build_row("UGRO Capital", cid, "<= 5.5x", 5.5, True, history, iso,
+                            assumed=True,
+                            extra_reasons=[f"not due until {first}; pro forma"])  # fmt: skip
+            rows.append(row)
+        elif tests[-1]["status"] == "cannot_test":
+            rows.append(Row("UGRO Capital", cid, "-", tests[-1]["date"], None, None, "-", None,
+                            "amber", [f"not due until {first}; not testable on the covenant's "
+                                      "basis (consolidated / % of AUM) from public filings"]))  # fmt: skip
+    return rows
+
+
 def main() -> None:
     iso = _calibrator()
-    rows = muthoot_rows(iso) + navi_rows(iso)
+    rows = muthoot_rows(iso) + navi_rows(iso) + ugro_rows(iso)
     order = {"red": 0, "amber": 1, "green": 2}
     rows.sort(key=lambda r: (order[r.tier], r.headroom if r.headroom is not None else -1))
     RESULTS.mkdir(exist_ok=True)

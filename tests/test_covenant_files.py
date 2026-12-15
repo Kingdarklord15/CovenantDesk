@@ -8,7 +8,9 @@ import pytest
 from covenantdesk.covenants.load import load_covenant_file
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = sorted((ROOT / "data" / "covenants").glob("*.json"))
+FILES = sorted(
+    p for p in (ROOT / "data" / "covenants").glob("*.json") if "_statement_" not in p.name
+)
 
 
 def _norm(text: str) -> str:
@@ -33,3 +35,19 @@ def test_quotes_are_verbatim(path: Path) -> None:
     for c in covenants:
         page = _norm(pdf[c.source.page - 1].get_text())
         assert _norm(c.source.quote) in page, f"{c.id}: quote not on p.{c.source.page}"
+
+
+def test_issuer_statement_quotes_are_verbatim() -> None:
+    import json
+
+    pymupdf = pytest.importorskip("pymupdf")
+    raw = json.loads((ROOT / "data/covenants/navi_statement_2026-09-30.json").read_text())
+    doc = ROOT / raw["doc"]
+    if not doc.exists():
+        pytest.skip(f"{doc} not downloaded")
+    page = _norm(pymupdf.open(doc)[raw["page"] - 1].get_text())
+    for s in raw["stated"]:
+        assert _norm(s["quote"]) in page
+        assert _norm(s["response"]) in page
+    for q in raw["definition_quotes"]:
+        assert _norm(q) in page
