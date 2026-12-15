@@ -15,7 +15,7 @@ measurement, basis, rounding, unit slip or stale quarter. Each tool recomputes w
 engine's own code. The model's conclusion is accepted only if a tool result in that session
 reproduced the issuer's figure under that cause; otherwise the verifier says so and the loop
 continues (max 12 calls). Compared against the playbook and an unscoped one-shot answer in
-[results/investigator.md](../../results/investigator.md).
+[results/investigator_qwen2.5-3b.md](../../results/investigator_qwen2.5-3b.md).
 
 ## M7: monitoring
 

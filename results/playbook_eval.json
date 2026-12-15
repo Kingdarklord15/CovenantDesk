@@ -8,8 +8,8 @@
     },
     "detection_baseline_1pct": {
       "precision": 1.0,
-      "recall": 0.9571428571428572,
-      "f1": 0.9781021897810218
+      "recall": 0.9485714285714286,
+      "f1": 0.9736070381231672
     },
     "needs_review_after_explanation": {
       "precision": 1.0,
@@ -74,7 +74,7 @@
         "wrong_explanation": 0
       }
     },
-    "seconds": 1.11
+    "seconds": 1.38
   },
   "cases": [
     {
@@ -315,9 +315,9 @@
       "seed": 19,
       "planted": "definition",
       "covenant": "debt / tnw",
-      "detail": "tnw=tnw.excl_deferred_tax_assets",
+      "detail": "debt=debt.gross",
       "flagged": true,
-      "baseline_flagged": true,
+      "baseline_flagged": false,
       "predicted": "definition",
       "candidate_kinds": [
         "definition"
@@ -537,9 +537,9 @@
       "seed": 37,
       "planted": "definition",
       "covenant": "debt / tnw",
-      "detail": "debt=debt.gross",
+      "detail": "debt=debt.incl_interest_accrued",
       "flagged": true,
-      "baseline_flagged": true,
+      "baseline_flagged": false,
       "predicted": "definition",
       "candidate_kinds": [
         "definition"
@@ -759,9 +759,9 @@
       "seed": 55,
       "planted": "definition",
       "covenant": "debt / tnw",
-      "detail": "tnw=tnw.standard",
+      "detail": "debt=debt.incl_interest_accrued",
       "flagged": true,
-      "baseline_flagged": true,
+      "baseline_flagged": false,
       "predicted": "definition",
       "candidate_kinds": [
         "definition"
@@ -1980,7 +1980,7 @@
       "seed": 154,
       "planted": "definition",
       "covenant": "debt / tnw",
-      "detail": "debt=debt.incl_interest_accrued",
+      "detail": "debt=debt.incl_lease_liabilities",
       "flagged": true,
       "baseline_flagged": true,
       "predicted": "definition",
@@ -2202,7 +2202,7 @@
       "seed": 172,
       "planted": "definition",
       "covenant": "debt / tnw",
-      "detail": "debt=debt.incl_lease_liabilities",
+      "detail": "debt=debt.excl_subordinated",
       "flagged": true,
       "baseline_flagged": true,
       "predicted": "definition",
@@ -3090,7 +3090,7 @@
       "seed": 244,
       "planted": "definition",
       "covenant": "debt / tnw",
-      "detail": "tnw=tnw.excl_deferred_tax_assets",
+      "detail": "debt=debt.excl_subordinated",
       "flagged": true,
       "baseline_flagged": true,
       "predicted": "definition",
@@ -3201,9 +3201,9 @@
       "seed": 253,
       "planted": "definition",
       "covenant": "debt / tnw",
-      "detail": "debt=debt.incl_interest_accrued",
+      "detail": "debt=debt.gross",
       "flagged": true,
-      "baseline_flagged": false,
+      "baseline_flagged": true,
       "predicted": "definition",
       "candidate_kinds": [
         "definition"
@@ -3423,7 +3423,7 @@
       "seed": 271,
       "planted": "definition",
       "covenant": "debt / tnw",
-      "detail": "debt=debt.gross",
+      "detail": "debt=debt.excl_subordinated",
       "flagged": true,
       "baseline_flagged": true,
       "predicted": "definition",
@@ -3756,7 +3756,7 @@
       "seed": 298,
       "planted": "definition",
       "covenant": "debt / tnw",
-      "detail": "debt=debt.excl_subordinated",
+      "detail": "tnw=tnw.standard",
       "flagged": true,
       "baseline_flagged": true,
       "predicted": "definition",
@@ -3867,7 +3867,7 @@
       "seed": 307,
       "planted": "definition",
       "covenant": "debt / tnw",
-      "detail": "tnw=tnw.excl_deferred_tax_assets",
+      "detail": "debt=debt.excl_subordinated",
       "flagged": true,
       "baseline_flagged": true,
       "predicted": "definition",
@@ -4311,7 +4311,7 @@
       "seed": 343,
       "planted": "definition",
       "covenant": "debt / tnw",
-      "detail": "debt=debt.excl_subordinated",
+      "detail": "tnw=tnw.excl_deferred_tax_assets",
       "flagged": true,
       "baseline_flagged": true,
       "predicted": "definition",
@@ -4422,7 +4422,7 @@
       "seed": 352,
       "planted": "definition",
       "covenant": "debt / tnw",
-      "detail": "debt=debt.gross",
+      "detail": "debt=debt.excl_subordinated",
       "flagged": true,
       "baseline_flagged": true,
       "predicted": "definition",
@@ -4533,7 +4533,7 @@
       "seed": 361,
       "planted": "definition",
       "covenant": "debt / tnw",
-      "detail": "debt=debt.gross",
+      "detail": "debt=debt.incl_interest_accrued",
       "flagged": true,
       "baseline_flagged": true,
       "predicted": "definition",
@@ -4644,9 +4644,9 @@
       "seed": 370,
       "planted": "definition",
       "covenant": "debt / tnw",
-      "detail": "debt=debt.incl_interest_accrued",
+      "detail": "debt=debt.incl_lease_liabilities",
       "flagged": true,
-      "baseline_flagged": true,
+      "baseline_flagged": false,
       "predicted": "definition",
       "candidate_kinds": [
         "definition"
@@ -4755,7 +4755,7 @@
       "seed": 379,
       "planted": "definition",
       "covenant": "debt / tnw",
-      "detail": "tnw=tnw.standard",
+      "detail": "debt=debt.excl_subordinated",
       "flagged": true,
       "baseline_flagged": true,
       "predicted": "definition",
@@ -4977,7 +4977,7 @@
       "seed": 397,
       "planted": "definition",
       "covenant": "debt / tnw",
-      "detail": "tnw=tnw.excl_deferred_tax_assets",
+      "detail": "debt=debt.gross",
       "flagged": true,
       "baseline_flagged": true,
       "predicted": "definition",
@@ -5310,9 +5310,9 @@
       "seed": 424,
       "planted": "definition",
       "covenant": "debt / tnw",
-      "detail": "debt=debt.incl_interest_accrued",
+      "detail": "tnw=tnw.standard",
       "flagged": true,
-      "baseline_flagged": false,
+      "baseline_flagged": true,
       "predicted": "definition",
       "candidate_kinds": [
         "definition"
@@ -5421,9 +5421,9 @@
       "seed": 433,
       "planted": "definition",
       "covenant": "debt / tnw",
-      "detail": "tnw=tnw.excl_deferred_tax_assets",
+      "detail": "debt=debt.incl_lease_liabilities",
       "flagged": true,
-      "baseline_flagged": true,
+      "baseline_flagged": false,
       "predicted": "definition",
       "candidate_kinds": [
         "definition"

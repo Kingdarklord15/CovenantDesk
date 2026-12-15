@@ -87,6 +87,9 @@ def main() -> None:
         scoped = investigate(llm, fresh)
         t_scoped = time.monotonic() - start
         tokens = sum(c.prompt_tokens + c.completion_tokens for c in llm.calls[before:])
+        if any(("error" in t and "8080" in str(t["error"])) or "Connection" in str(t.get("error", ""))
+               for t in scoped.transcript):  # fmt: skip
+            sys.exit(f"model server failed during case {case.seed}; no results written")
         rows.append({
             "seed": case.seed, "planted": case.planted.value, "expected": want,
             "playbook": playbook, "unscoped": unscoped.label, "scoped": scoped.label,

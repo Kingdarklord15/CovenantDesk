@@ -123,7 +123,9 @@ def muthoot_rows(iso: Isotonic | None) -> list[Row]:
     reasons = []
     if sources and sources[-1] == "issuer":
         reasons.append("latest quarter from the issuer's certificate; trustee's not yet filed")
-    reasons.append("trustee's Jun 2026 copy leaves Rs 2,413 cr of debt out of the cover columns; issuer's figure used")
+    reasons.append(
+        "trustee's Jun 2026 copy leaves Rs 2,413 cr of debt out of the cover columns; issuer's figure used"
+    )
     return [
         build_row(
             "Muthoot Finance",

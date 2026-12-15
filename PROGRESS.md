@@ -70,3 +70,18 @@ extraction (M3 part 2) and certificate parsing (M4).
 - Monitoring: damped-trend projection, isotonic calibration (ECE), watchlist.
 - Sign-off as a LangGraph graph that waits for a reviewer; hash-chained audit log; Excel and
   PDF pack; FastAPI app; Dockerfile.
+
+## 15 Dec 2026
+
+- Third issuer, UGRO Capital: KID for INE583D07687 (allotted 30 Sep 2026, first test
+  31 Dec 2026), five results filings from the company's investor page. Pro forma tests;
+  consolidated debt-equity ties; covenants on a consolidated / %-of-AUM basis can't be tested
+  from public filings. Table reader: month-first and misspelt dates, footnote marks,
+  Reviewed/Audited header rows, and a guard that skips a table with a missing column.
+- Muthoot: tranche prospectus confirms the 100% cover includes interest. A row check shows the
+  trustee's Jun 2026 copy moved Rs 2,409.51 crore out of the debt columns; the issuer's
+  figure (1.0788x) is the right base.
+- Navi: encoded the issuer's own compliance statement; it lists NNPA < 4% against the IM's 3%.
+- Evals: Qwen2.5-7B for extraction; 3B investigator on 24 cases; found and fixed a tool
+  that rejected variant names without their prefix. 7B tool use ran out of memory on 8 GB.
+- Public read-only snapshot on GitHub Pages (`scripts/build_site.py`, gh-pages branch).

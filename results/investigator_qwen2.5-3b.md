@@ -6,15 +6,15 @@ Model: `qwen2.5-3b` (local, CPU). 24 synthetic cases, 3 per planted error kind. 
 |---|---|---|---|
 | playbook | 100% | 0% | 0 |
 | unscoped | 12% | 88% | 0 |
-| scoped | 25% | 0% | 18 |
+| scoped | 29% | 0% | 17 |
 
-Scoped: 5.71 model calls per case on average, 4 conclusions rejected by the verifier, 0 cases ran out of budget; 57.4s per case on 2 CPU cores.
+Scoped: 5.21 model calls per case on average, 4 conclusions rejected by the verifier, 0 cases ran out of budget; about 57s per case on 2 CPU cores (measured on the first, uncached run; reruns replay cached replies).
 
 Correct answers by planted kind (of 3):
 
 | Planted | Playbook | Unscoped | Scoped |
 |---|---|---|---|
-| definition | 3 | 2 | 0 |
+| definition | 3 | 2 | 1 |
 | measurement | 3 | 0 | 0 |
 | basis | 3 | 0 | 0 |
 | unit_slip | 3 | 0 | 0 |
@@ -24,3 +24,7 @@ Correct answers by planted kind (of 3):
 | compound | 3 | 0 | 3 |
 
 The verifier is why the scoped agent can't be confidently wrong about a cause it never reproduced; what it can still do is give up too early.
+
+This run includes a fix found from the 7B runs: the definition tool now accepts a variant name without its family prefix ("cash_only" for "net_debt.cash_only"). That moved one definition case from gave-up to correct.
+
+Qwen2.5-7B was also tried. On this 8 GB machine its server ran out of memory once the tool-use conversations grew, so no 7B investigator results are reported.

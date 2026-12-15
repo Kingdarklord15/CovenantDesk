@@ -9,7 +9,7 @@ Synthetic cases: 450 (50 per planted error type, seeded).
 | Method | Precision | Recall | F1 |
 |---|---|---|---|
 | Tie-out at printed precision | 0.875 | 1.000 | 0.933 |
-| Baseline: flag if more than 1% off | 1.000 | 0.957 | 0.978 |
+| Baseline: flag if more than 1% off | 1.000 | 0.949 | 0.974 |
 | Tie-out, then drop breaks explained as benign rounding | 1.000 | 1.000 | 1.000 |
 
 Rounding cases (issuer computed from amounts rounded to whole crore) count as negatives: nothing is wrong, but the printed ratio can still differ.

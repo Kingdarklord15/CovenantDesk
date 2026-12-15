@@ -1,5 +1,7 @@
 # CovenantDesk
 
+**Live read-only snapshot: https://kingdarklord15.github.io/CovenantDesk/**
+
 Quarterly covenant and security-cover monitoring for Indian listed bonds (NCDs), built around
 the debenture trustee's workflow.
 
@@ -59,13 +61,15 @@ Things it couldn't explain are listed in [docs/open_questions.md](docs/open_ques
 |---|---|---|
 | Break detection, synthetic (450 seeded cases) | tie-out at printed precision + rounding check: P 1.00 / R 1.00; 1% rule misses 4% | [leaderboard](results/leaderboard.md) |
 | Explaining breaks, playbook | 100% correct, 0% wrong explanation (with honest caveats) | [leaderboard](results/leaderboard.md) |
-| Covenant extraction, Navi IM | LLM + verified quotes: precision **1.00**, recall 0.64, all thresholds exact; regex: precision 0.57-0.70 | [extraction](results/extraction.md) |
-| Hard negative: Muthoot 1,071-page prospectus | LLM: **0** false covenants; regex: 30 | [extraction](results/extraction.md) |
-| Explaining breaks (8 cases): playbook vs 3B LLM one-shot vs 3B LLM with tools + verifier | playbook 100%; one-shot LLM **wrong on all 8**; tools + verifier: 0 wrong, but gives up on 6 | [investigator](results/investigator.md) |
+| Covenant extraction, Navi IM (11 covenants) | Qwen2.5-3B: precision **1.00**, recall 0.64; Qwen2.5-7B: precision 0.89, recall 0.73; every threshold exact for both; regex: precision 0.57-0.70 | [extraction](results/extraction.md) |
+| Hard negative: Muthoot 1,071-page prospectus | 3B: **0** false covenants; 7B: 1; regex: 30 | [extraction](results/extraction.md) |
+| Explaining breaks (24 cases): playbook vs 3B LLM one-shot vs 3B LLM with tools + verifier | playbook 100%; one-shot LLM **wrong on 88%**; tools + verifier: never wrong, right on 29%, gives up on the rest | [investigator](results/investigator_qwen2.5-3b.md) |
 | Next-quarter breach probability | isotonic calibration: ECE 0.020 → 0.008 | [calibration](results/calibration.md) |
 
-LLM results use **Qwen2.5-3B-Instruct on 2 CPU cores** through a local llama.cpp server - no API
-keys. CI reruns the deterministic evals and fails if a score drops below
+LLM results use **Qwen2.5-3B and 7B (Instruct, Q4) on 2 CPU cores** through a local llama.cpp
+server - no API keys. The 7B model ran out of memory on this 8 GB machine in multi-turn tool use,
+so only the 3B investigator is reported. The bigger model reads more covenants but is less
+strict about what counts as one. CI reruns the deterministic evals and fails if a score drops below
 [results/eval_baseline.json](results/eval_baseline.json).
 
 ## How it works
@@ -106,6 +110,8 @@ uv sync --all-groups --all-extras        # OCR also needs the tesseract binary
 uv run pytest
 uv run python scripts/eval_playbook.py
 uv run python scripts/recon_navi.py       # needs the raw filings (see data/manifest.csv)
+uv run python scripts/recon_ugro.py
+uv run python scripts/build_site.py       # static snapshot in site/
 uv run python scripts/watchlist.py
 uv run python scripts/signoff.py navi     # pauses for your decision
 uv run uvicorn covenantdesk.app.main:app  # http://127.0.0.1:8000
