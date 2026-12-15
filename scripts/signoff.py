@@ -16,6 +16,7 @@ from pathlib import Path
 from langgraph.types import Command
 
 from covenantdesk.audit.log import AuditLog
+from covenantdesk.workflow.review import ISSUERS
 from covenantdesk.workflow.signoff import build_graph
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("issuer", choices=["navi", "muthoot"])
+    ap.add_argument("issuer", choices=sorted(ISSUERS))
     ap.add_argument("--decision", choices=["approve", "escalate", "clarify"])
     ap.add_argument("--reviewer", default="")
     ap.add_argument("--note", default="")

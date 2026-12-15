@@ -28,6 +28,8 @@ ROOT = Path(__file__).resolve().parents[3]
 RESULTS = Path(os.environ.get("COVENANTDESK_RESULTS", ROOT / "results"))
 STATE = Path(os.environ.get("COVENANTDESK_STATE", RESULTS))  # audit logs and reports
 
+STATIC = bool(os.environ.get("COVENANTDESK_STATIC"))  # read-only snapshot for hosting
+
 app = FastAPI(title="CovenantDesk")
 e = html.escape
 
@@ -119,13 +121,8 @@ def issuer(key: str) -> HTMLResponse:
         "<h2>Tie-out</h2><table><tr><th>Figure</th><th>Date</th><th>Ours</th><th>Theirs</th>"
         f"<th>Result</th><th>Explanation</th></tr>{ties}</table>"
         f"<h2>Findings</h2><ul>{findings or '<li>None.</li>'}</ul>"
-        f"<h2>Sign-off</h2><form method='post' action='/issuer/{e(key)}/signoff'>"
-        "<label>Decision<select name='decision'><option>approve</option>"
-        "<option>escalate</option><option>clarify</option></select></label>"
-        "<label>Reviewer<input name='reviewer' required></label>"
-        "<label>Note<textarea name='note' rows='3'></textarea></label>"
-        "<button>Submit</button></form>"
-        f"<p><a href='/audit/{e(key)}'>Audit trail</a>"
+        + _signoff_block(key)
+        + f"<p><a href='/audit/{e(key)}'>Audit trail</a>"
         + (
             f" · <a href='/results/recon_{e(key)}.md'>Full reconciliation</a>"
             if report_md.exists()
@@ -134,6 +131,26 @@ def issuer(key: str) -> HTMLResponse:
         + "</p>"
     )
     return _page(review.issuer, body)
+
+
+def _signoff_block(key: str) -> str:
+    if STATIC:
+        reports = sorted((STATE / "reports").glob(f"{ISSUERS[key].lower().replace(' ', '_')}_*"))
+        links = "".join(f"<li><a href='/reports/{e(p.name)}'>{e(p.name)}</a></li>" for p in reports)
+        return (
+            "<h2>Sign-off</h2><p class='muted'>This is a read-only snapshot. In the app the "
+            "reviewer approves, escalates or asks the issuer to clarify here; the graph "
+            "refuses an approval of red items without a note. Example pack from a run:</p>"
+            f"<ul>{links or '<li>none</li>'}</ul>"
+        )
+    return (
+        f"<h2>Sign-off</h2><form method='post' action='/issuer/{e(key)}/signoff'>"
+        "<label>Decision<select name='decision'><option>approve</option>"
+        "<option>escalate</option><option>clarify</option></select></label>"
+        "<label>Reviewer<input name='reviewer' required></label>"
+        "<label>Note<textarea name='note' rows='3'></textarea></label>"
+        "<button>Submit</button></form>"
+    )
 
 
 @app.post("/issuer/{key}/signoff", response_class=HTMLResponse)
@@ -201,14 +218,9 @@ def audit(key: str) -> HTMLResponse:
 
 @app.get("/evals", response_class=HTMLResponse)
 def evals() -> HTMLResponse:
-    names = [
-        "leaderboard.md",
-        "extraction.md",
-        "investigator.md",
-        "calibration.md",
-        "recon_muthoot.md",
-        "recon_navi.md",
-    ]
+    names = ["leaderboard.md", "extraction.md", "calibration.md", "recon_muthoot.md",
+             "recon_navi.md", "recon_ugro.md"]  # fmt: skip
+    names += sorted(p.name for p in RESULTS.glob("investigator_*.md"))
     links = "".join(
         f"<li><a href='/results/{n}'>{n}</a></li>" for n in names if (RESULTS / n).exists()
     )
