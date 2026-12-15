@@ -20,6 +20,7 @@ Choose a provider with ``COVENANTDESK_LLM``:
 from __future__ import annotations
 
 import hashlib
+import http.client
 import json
 import os
 import time
@@ -78,7 +79,7 @@ def _post(url: str, body: dict[str, Any], headers: dict[str, str], timeout: floa
             return json.loads(resp.read())
     except urllib.error.HTTPError as e:
         raise LLMError(f"{url}: HTTP {e.code} {e.read()[:300]!r}") from e
-    except (urllib.error.URLError, TimeoutError) as e:
+    except (urllib.error.URLError, TimeoutError, http.client.HTTPException, OSError) as e:
         raise LLMError(f"{url}: {e}") from e
 
 
@@ -291,9 +292,28 @@ class CachedLLM:
         if path.exists():
             self.hits += 1
             cached = json.loads(path.read_text())
-            self.inner.calls.append(Call(self.inner.name, key, 0, 0, 0.0))
+            # Replay the original call's cost, so a cached rerun reports the same seconds.
+            self.inner.calls.append(
+                Call(
+                    self.inner.name,
+                    key,
+                    int(cached.get("prompt_tokens", 0)),
+                    int(cached.get("completion_tokens", 0)),
+                    float(cached.get("seconds", 0.0)),
+                )
+            )
             return str(cached["reply"])
         reply = self.inner.complete(messages, schema=schema, max_tokens=max_tokens)
+        last = self.inner.calls[-1] if self.inner.calls else None
         self.folder.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps({"reply": reply}))
+        path.write_text(
+            json.dumps(
+                {
+                    "reply": reply,
+                    "prompt_tokens": last.prompt_tokens if last else 0,
+                    "completion_tokens": last.completion_tokens if last else 0,
+                    "seconds": last.seconds if last else 0.0,
+                }
+            )
+        )
         return reply

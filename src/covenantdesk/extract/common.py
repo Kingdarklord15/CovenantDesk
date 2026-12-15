@@ -52,16 +52,34 @@ def normalise(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def load_pages(path: Path) -> list[str]:
-    """Normalised text of every page (index 0 = page 1). Needs the ``ocr`` extra."""
+def load_pages(path: Path, cache: Path | None = None) -> list[str]:
+    """Normalised text of every page (index 0 = page 1). Needs the ``ocr`` extra.
+
+    With ``cache``, the text is kept per file hash, so a long document is parsed once (and a
+    model server running alongside doesn't have to share memory with the PDF parser).
+    """
+    import hashlib
+    import json
+
+    target = None
+    if cache is not None:
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+        target = cache / f"pages_{digest}.json"
+        if target.exists():
+            return list(json.loads(target.read_text(encoding="utf-8")))
     import pymupdf
 
     pymupdf.TOOLS.mupdf_display_errors(False)  # type: ignore[no-untyped-call]
     pdf = pymupdf.open(path)  # type: ignore[no-untyped-call]
-    return [
+    pages = [
         normalise(pdf[i].get_text())  # type: ignore[no-untyped-call]
         for i in range(pdf.page_count)
     ]
+    pdf.close()  # type: ignore[no-untyped-call]
+    if target is not None:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(pages), encoding="utf-8")
+    return pages
 
 
 def verify_quote(quote: str, page_text: str) -> str | None:

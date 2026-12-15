@@ -24,7 +24,6 @@ from __future__ import annotations
 import json
 import os
 import sys
-import time
 from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
@@ -127,7 +126,7 @@ def main() -> None:
         if not path.exists():
             print(f"skip {name}: {path} not downloaded", file=sys.stderr)
             continue
-        pages = load_pages(path)
+        pages = load_pages(path, ROOT / "data" / "processed" / "pages")
         top = retrieve.top_pages(pages, K)
         gold_pages = sorted({g.page for g in gold})
         recall_at_k = (
@@ -138,7 +137,6 @@ def main() -> None:
             ("regex (retrieved pages)", regex_baseline.extract(pages, top), {}),
         ]
         if llm is not None:
-            start = time.monotonic()
             calls_before = len(llm.calls)
             result = llm_extract.extract(llm, pages, top)
             calls = llm.calls[calls_before:]
@@ -148,7 +146,7 @@ def main() -> None:
                     result.extracted,
                     {
                         "calls": len(calls),
-                        "seconds": round(time.monotonic() - start, 1),
+                        "seconds": round(sum(c.seconds for c in calls), 1),
                         "prompt_tokens": sum(c.prompt_tokens for c in calls),
                         "completion_tokens": sum(c.completion_tokens for c in calls),
                         "rejected": [f"p{r.page}: {r.reason}" for r in result.rejected],

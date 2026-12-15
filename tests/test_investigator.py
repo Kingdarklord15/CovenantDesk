@@ -73,3 +73,11 @@ def test_unscoped_takes_the_models_word() -> None:
     llm = FakeLLM([json.dumps({"kind": "basis", "explanation": "looks consolidated"})])
     result = investigate_unscoped(llm, wb)
     assert result.label == "basis" and not result.verified  # nothing checks it
+
+
+def test_variant_name_without_its_family_prefix_is_accepted() -> None:
+    wb = bench_for(Planted.DEFINITION)
+    term = next(iter(wb.describe()["terms"]))
+    full = next(iter(wb.list_variants(term)["alternatives"]))
+    short = full.split(".", 1)[1]
+    assert "error" not in wb.try_definition(term, short)

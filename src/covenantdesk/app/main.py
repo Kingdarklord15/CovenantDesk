@@ -66,6 +66,10 @@ def _json(name: str) -> Any:
     return json.loads(path.read_text())
 
 
+def _cell(v: Any) -> str:
+    return "\u2013" if v in (None, "", "None") else str(v)
+
+
 def _fmt(v: Any, pct: bool = False) -> str:
     if v is None:
         return "\u2013"
@@ -107,7 +111,7 @@ def issuer(key: str) -> HTMLResponse:
     )
     ties = "".join(
         f"<tr><td>{e(str(t.get('figure')))}</td><td>{e(str(t.get('date')))}</td>"
-        f"<td>{e(str(t.get('ours')))}</td><td>{e(str(t.get('theirs')))}</td>"
+        f"<td>{e(_cell(t.get('ours')))}</td><td>{e(_cell(t.get('theirs')))}</td>"
         f"<td>{e(str(t.get('status')))}</td><td>{e(str(t.get('explanation') or ''))}</td></tr>"
         for t in review.tieout
     )

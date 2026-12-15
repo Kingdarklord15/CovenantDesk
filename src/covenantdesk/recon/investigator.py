@@ -114,7 +114,12 @@ class Workbench:
         if term not in expression.terms(expression.parse(self.covenant.expression)):
             return {"error": f"{term!r} is not in the formula"}
         if variant not in VARIANTS:
-            return {"error": f"unknown variant {variant!r}; use list_variants"}
+            # Models often drop the family prefix ("cash_only" for "net_debt.cash_only").
+            family = resolve_variant(self.covenant, term)[0].split(".")[0]
+            if f"{family}.{variant}" in VARIANTS:
+                variant = f"{family}.{variant}"
+            else:
+                return {"error": f"unknown variant {variant!r}; use list_variants"}
         defs = {**self.covenant.definitions, term: Binding(variant=variant)}
         cov = self.covenant.model_copy(update={"definitions": defs})
         return self._all_quarters(cov, CauseKind.DEFINITION, f"issuer used {term} = {variant}")

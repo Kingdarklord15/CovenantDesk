@@ -64,6 +64,137 @@
   ]
  },
  {
+  "document": "Navi Finserv IM",
+  "pages": 164,
+  "retrieved": [
+   81,
+   82,
+   80,
+   78,
+   79,
+   26
+  ],
+  "retrieval_recall_at_k": 1.0,
+  "method": "llm qwen2.5-7b (retrieved pages)",
+  "predicted": 9,
+  "gold": 11,
+  "matched": 8,
+  "exact": 8,
+  "precision": 0.889,
+  "recall": 0.727,
+  "false_positives": [
+   "p82 security_cover <= 1.10"
+  ],
+  "missed": [
+   "nnpa 3",
+   "gnpa_to_nw 12",
+   "alm None"
+  ],
+  "calls": 12,
+  "seconds": 498.5,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "rejected": [
+   "p81: threshold not in quote"
+  ],
+  "repaired_quotes": 1,
+  "fields_from_quote": 9,
+  "errors": [],
+  "extracted": [
+   {
+    "metric": "debt_tnw",
+    "comparator": "<=",
+    "threshold": "4",
+    "threshold_kind": "ratio",
+    "threshold_unit": null,
+    "page": 81,
+    "quote": "Total Debt to Tangible Net worth shall not exceed 4 times.",
+    "method": "llm:qwen2.5-7b"
+   },
+   {
+    "metric": "net_worth_min",
+    "comparator": ">=",
+    "threshold": "2800",
+    "threshold_kind": "amount",
+    "threshold_unit": "crore",
+    "page": 81,
+    "quote": "Minimum standalone net worth of INR 2800 Crs",
+    "method": "llm:qwen2.5-7b"
+   },
+   {
+    "metric": "concentration",
+    "comparator": "<=",
+    "threshold": "5",
+    "threshold_kind": "percent",
+    "threshold_unit": null,
+    "page": 81,
+    "quote": "The exposure of the Issuer to its top 20 borrowers shall not exceed 5% of its Net worth.",
+    "method": "llm:qwen2.5-7b"
+   },
+   {
+    "metric": "concentration",
+    "comparator": "<=",
+    "threshold": "1",
+    "threshold_kind": "percent",
+    "threshold_unit": null,
+    "page": 81,
+    "quote": "The exposure of the Issuer to its top 30 unsecured borrowers shall not exceed 1% of its Net worth",
+    "method": "llm:qwen2.5-7b"
+   },
+   {
+    "metric": "security_cover",
+    "comparator": ">=",
+    "threshold": "1.10",
+    "threshold_kind": "ratio",
+    "threshold_unit": null,
+    "page": 81,
+    "quote": "Minimum Security Cover 1.10x",
+    "method": "llm:qwen2.5-7b"
+   },
+   {
+    "metric": "security_cover",
+    "comparator": "<=",
+    "threshold": "1.10",
+    "threshold_kind": "ratio",
+    "threshold_unit": null,
+    "page": 82,
+    "quote": "shall not be less than 1.10x (One decimal point one zero times ) of the aggregate amount of principal outstanding and the accrued interest amounts, if any, under the Debentures.",
+    "method": "llm:qwen2.5-7b"
+   },
+   {
+    "metric": "crar",
+    "comparator": ">=",
+    "threshold": "20",
+    "threshold_kind": "percent",
+    "threshold_unit": null,
+    "page": 80,
+    "quote": "The capital adequacy ratio (as defined in NBFC Regulations) shall be 20%",
+    "method": "llm:qwen2.5-7b"
+   },
+   {
+    "metric": "tier1",
+    "comparator": ">=",
+    "threshold": "18",
+    "threshold_kind": "percent",
+    "threshold_unit": null,
+    "page": 80,
+    "quote": "Tier I CAR shall be \u226518%, as per RBI regulations",
+    "method": "llm:qwen2.5-7b"
+   },
+   {
+    "metric": "gnpa",
+    "comparator": "<=",
+    "threshold": "5",
+    "threshold_kind": "percent",
+    "threshold_unit": null,
+    "page": 80,
+    "quote": "Gross NPA shall not exceed 5% (Five Percent)",
+    "method": "llm:qwen2.5-7b"
+   }
+  ],
+  "note": "seconds from the first (uncached) run"
+ },
+ {
   "document": "Muthoot shelf prospectus",
   "pages": 1071,
   "retrieved": [
@@ -146,6 +277,50 @@
    "p64 nnpa <= 30"
   ],
   "missed": []
+ },
+ {
+  "document": "Muthoot shelf prospectus",
+  "pages": 1071,
+  "retrieved": [
+   258,
+   259,
+   63,
+   64,
+   148,
+   149
+  ],
+  "retrieval_recall_at_k": null,
+  "method": "llm qwen2.5-7b (retrieved pages)",
+  "predicted": 1,
+  "gold": 0,
+  "matched": 0,
+  "exact": 0,
+  "precision": 0.0,
+  "recall": null,
+  "false_positives": [
+   "p258 tier1 >= 12"
+  ],
+  "missed": [],
+  "calls": 16,
+  "seconds": 160.7,
+  "prompt_tokens": 4202,
+  "completion_tokens": 28,
+  "rejected": [],
+  "repaired_quotes": 0,
+  "fields_from_quote": 1,
+  "errors": [],
+  "extracted": [
+   {
+    "metric": "tier1",
+    "comparator": ">=",
+    "threshold": "12",
+    "threshold_kind": "percent",
+    "threshold_unit": null,
+    "page": 258,
+    "quote": "a minimum Tier 1 capital of 12%",
+    "method": "llm:qwen2.5-7b"
+   }
+  ]
  },
  {
   "document": "Navi Finserv IM",

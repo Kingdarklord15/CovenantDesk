@@ -19,6 +19,11 @@ until a person signs off.
 sideways scans; the trustee's (IDBI Trusteeship) copies are digital. Cover recomputed with
 SEBI's formula ties to the trustee's stated cover in **all 8 quarters** that have one (6 fully
 confirmed by column totals, 2 on totals only). Sep 2026 is 1.0785x on the issuer's certificate.
+- For Jun 2026 the trustee's copy carries **₹2,413 crore less** pari-passu debt than the
+  issuer's own certificate, with the same total liabilities. A row check finds why: one line
+  in the trustee's copy has a total that exceeds its own parts by ₹2,409.51 crore. With the
+  full debt, as the covenant requires ("100% ... including interest"), cover is 1.0788x, not
+  1.0972x. Both still round to the trustee's stated 1.1.
 [results/recon_muthoot.md](results/recon_muthoot.md)
 
 **Navi Finserv - nine ratio covenants from the IM, 5 quarters.**
@@ -31,6 +36,20 @@ confirmed by column totals, 2 on totals only). Sep 2026 is 1.0785x on the issuer
 - **Debt / tangible net worth can't be tested** from public filings (the IM deducts equity
   investments and FLDG, which results don't show). The engine says *cannot test* and drafts the
   question for the issuer instead of guessing; a labelled proxy shows 3.28x against 4x.
+- Navi's **own compliance statement** for the same ISIN lists net NPA "less than 4%" (the IM
+  says 3%) and doesn't mention six of the IM's covenants. Our IM copy is a draft key
+  information document, so this is a question for the issuer, not a conclusion.
+
+**UGRO Capital - a new issue, tested pro forma.** INE583D07687 was allotted on 30 Sep 2026;
+its six covenants are tested on the **consolidated** balance sheet from 31 Dec 2026, so the
+engine says *not due* and shows what they would have read.
+[results/recon_ugro.md](results/recon_ugro.md)
+- Consolidated debt-equity recomputed from the balance sheet ties (3.71, 3.62); debt to net
+  worth is 3.62x against 5.5x.
+- Capital adequacy and NPA covenants are on a consolidated basis and NPAs are a share of
+  **AUM**; the filings give them standalone and as a share of loans. They can't be tested
+  from public data, and standalone CRAR has fallen from 21.17% to 18.76% (limit 15%) - the
+  thing to ask about before the first test.
 
 Things it couldn't explain are listed in [docs/open_questions.md](docs/open_questions.md).
 
