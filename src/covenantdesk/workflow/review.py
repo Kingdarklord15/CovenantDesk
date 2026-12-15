@@ -33,6 +33,7 @@ class Review:
     tieout: list[dict[str, Any]]
     findings: list[str]  # for the issuer
     internal: list[str] = field(default_factory=list)  # our own caveats, not for the issuer
+    tests: list[dict[str, Any]] = field(default_factory=list)  # raw covenant tests, all quarters
 
     @property
     def red(self) -> list[Item]:
@@ -86,8 +87,10 @@ def load_review(issuer_key: str, results: Path) -> Review:
     tieout: list[dict[str, Any]] = []
     findings: list[str] = []
     internal: list[str] = []
+    tests: list[dict[str, Any]] = []
     if issuer_key == "navi":
         navi = json.loads((results / "recon_navi.json").read_text())
+        tests = list(navi["tests"])
         tieout = navi["tieout"]
         for r in navi["restatements"]:
             why = ", ".join(r["explained_by"]) or "unexplained"
@@ -115,6 +118,7 @@ def load_review(issuer_key: str, results: Path) -> Review:
                 findings.append(f"{t['covenant']}: not in results filings - needs trustee data")
     elif issuer_key == "ugro":
         ugro = json.loads((results / "recon_ugro.json").read_text())
+        tests = list(ugro["tests"])
         tieout = ugro["tieout"]
         findings.append(
             "Capital adequacy and NPA covenants are tested on the consolidated balance sheet "
@@ -125,6 +129,14 @@ def load_review(issuer_key: str, results: Path) -> Review:
         findings.append("Please confirm the definition of net worth for the 5.5x covenant.")
     else:
         for q in json.loads((results / "recon_muthoot.json").read_text()):
+            book = (q.get("trustee_copy") or {}).get("book") or (q.get("issuer_cert") or {}).get(
+                "book"
+            )
+            if book:
+                tests.append({"covenant": "muthoot-security-cover", "date": q["period_end"],
+                              "status": "pass" if float(book) >= 1.0 else "potential_breach",
+                              "value": book, "headroom": str(float(book) - 1.0),
+                              "note": "book value cover vs 1.00x"})  # fmt: skip
             copy = q.get("trustee_copy") or {}
             if copy:
                 tieout.append(
@@ -140,4 +152,4 @@ def load_review(issuer_key: str, results: Path) -> Review:
     for t in tieout:
         if t.get("ours") not in (None, ""):
             t["ours"] = f"{float(t['ours']):.4f}"
-    return Review(issuer, as_of, items, tieout, findings, internal)
+    return Review(issuer, as_of, items, tieout, findings, internal, tests)

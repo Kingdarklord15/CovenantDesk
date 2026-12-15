@@ -1,0 +1,35 @@
+# Full app with Postgres: docker compose up --build, then http://localhost:8000
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: covenantdesk
+      POSTGRES_PASSWORD: covenantdesk
+      POSTGRES_DB: covenantdesk
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U covenantdesk"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://covenantdesk:covenantdesk@db:5432/covenantdesk
+      COVENANTDESK_STATE: /state
+    volumes:
+      - state:/state
+    command: >
+      sh -c "uv run --no-sync alembic upgrade head &&
+             uv run --no-sync uvicorn covenantdesk.app.main:app --host 0.0.0.0 --port 8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  state:

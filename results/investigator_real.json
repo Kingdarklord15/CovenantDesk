@@ -1,0 +1,94 @@
+{
+ "model": "qwen2.5-3b",
+ "rows": [
+  {
+   "break": "Navi debt-equity, note's formula, first break 2026-03-31",
+   "quarters_breaking": [
+    "2026-03-31",
+    "2026-09-30"
+   ],
+   "playbook": "issuer used equity = net_worth.total_equity (we used net_worth.capital_plus_other_equity)",
+   "unscoped": {
+    "label": "definition",
+    "explanation": "The difference in the covenant figures between the issuer and ours is likely due to variations in how debt and equity are defined and calculated, such as excluding subordinated debt or including interest accrued, which can affect the overall ratio.",
+    "tokens": 805
+   },
+   "scoped": {
+    "label": "unexplained",
+    "explanation": "no tested cause reproduces the figure",
+    "calls": 3,
+    "rejected_conclusions": 0,
+    "tokens": 2347,
+    "transcript": [
+     {
+      "tool": "try_definition",
+      "args": {
+       "term": "equity",
+       "variant": "net_worth.less_prepaid_and_dta",
+       "measurement": "as_reported",
+       "basis": "standalone"
+      },
+      "result": {
+       "reproduces_every_quarter": false,
+       "quarters": [
+        {
+         "quarter": "2025-09-30",
+         "ours": null,
+         "theirs": "3.11",
+         "match": false
+        },
+        {
+         "quarter": "2026-03-31",
+         "ours": null,
+         "theirs": "2.99",
+         "match": false
+        },
+        {
+         "quarter": "2026-09-30",
+         "ours": null,
+         "theirs": "3.19",
+         "match": false
+        }
+       ]
+      }
+     },
+     {
+      "tool": "try_definition",
+      "args": {
+       "term": "debt",
+       "variant": "debt.incl_interest_accrued",
+       "measurement": "as_reported",
+       "basis": "standalone"
+      },
+      "result": {
+       "reproduces_every_quarter": false,
+       "quarters": [
+        {
+         "quarter": "2025-09-30",
+         "ours": null,
+         "theirs": "3.11",
+         "match": false
+        },
+        {
+         "quarter": "2026-03-31",
+         "ours": null,
+         "theirs": "2.99",
+         "match": false
+        },
+        {
+         "quarter": "2026-09-30",
+         "ours": null,
+         "theirs": "3.19",
+         "match": false
+        }
+       ]
+      }
+     },
+     {
+      "conclude": "unexplained"
+     }
+    ]
+   }
+  }
+ ]
+}

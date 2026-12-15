@@ -12,6 +12,8 @@ COPY src ./src
 COPY scripts ./scripts
 COPY results ./results
 COPY data/covenants ./data/covenants
+COPY alembic.ini ./
+COPY migrations ./migrations
 RUN uv sync --frozen --no-dev --all-extras
 
 ENV COVENANTDESK_STATE=/state

@@ -39,6 +39,7 @@ class State(TypedDict, total=False):
     status: str
     query_letter: str
     reports: list[str]
+    run_id: int | None
     errors: list[str]
 
 
@@ -175,7 +176,24 @@ def report(state: State) -> dict[str, Any]:
         query_letter=state.get("query_letter"),
     )
     log.append("system", "built report pack", files=[p.name for p in paths], head=log.head())
-    return {"reports": [str(p) for p in paths]}
+    run_id = _store(state, log.head())
+    return {"reports": [str(p) for p in paths], "run_id": run_id}
+
+
+def _store(state: State, audit_head: str) -> int | None:
+    """Save the run and the decision to the database, when the ``db`` extra is installed."""
+    try:
+        from covenantdesk.store.db import engine, init_db, record_signoff, save_run
+    except ImportError:
+        return None
+    review = _review(state)
+    eng = engine()
+    init_db(eng)
+    run_id = save_run(eng, review.issuer, review.as_of, review.digest(), review.tests,
+                      review.tieout)  # fmt: skip
+    record_signoff(eng, run_id, state.get("status", ""), state.get("reviewer", ""),
+                   state.get("note", ""), audit_head)  # fmt: skip
+    return run_id
 
 
 def build_graph(checkpointer: Any | None = None) -> Any:

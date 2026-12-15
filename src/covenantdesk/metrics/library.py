@@ -59,14 +59,17 @@ def debt_gross(p: Period) -> Decimal:
 
 
 def debt_incl_lease_liabilities(p: Period) -> Decimal:
+    """Gross debt + lease liabilities (Ind AS 116 leases counted as debt)."""
     return debt_gross(p) + need(p, "lease_liabilities")
 
 
 def debt_incl_interest_accrued(p: Period) -> Decimal:
+    """Gross debt + interest accrued on borrowings (as SEBI cover certificates count it)."""
     return debt_gross(p) + need(p, "interest_accrued_on_borrowings")
 
 
 def debt_excl_subordinated(p: Period) -> Decimal:
+    """Gross debt without subordinated liabilities (often treated as quasi-equity)."""
     return debt_gross(p) - optional(p, "subordinated_liabilities")
 
 
@@ -74,14 +77,17 @@ def debt_excl_subordinated(p: Period) -> Decimal:
 
 
 def net_debt_cash_only(p: Period) -> Decimal:
+    """Gross debt - cash and cash equivalents."""
     return debt_gross(p) - need(p, "cash_and_equivalents")
 
 
 def net_debt_cash_and_bank(p: Period) -> Decimal:
+    """Gross debt - cash - other bank balances (e.g. fixed deposits)."""
     return net_debt_cash_only(p) - optional(p, "bank_balances_other")
 
 
 def net_debt_cash_bank_liquid(p: Period) -> Decimal:
+    """Gross debt - cash - bank balances - liquid investments."""
     return net_debt_cash_and_bank(p) - need(p, "liquid_investments")
 
 
@@ -98,6 +104,7 @@ def ebitda_standard(p: Period) -> Decimal:
 
 
 def ebitda_excl_other_income(p: Period) -> Decimal:
+    """Standard EBITDA without other income (operating earnings only)."""
     return ebitda_standard(p) - need(p, "other_income")
 
 
@@ -107,6 +114,7 @@ def ebitda_excl_exceptional(p: Period) -> Decimal:
 
 
 def ebit_standard(p: Period) -> Decimal:
+    """PBT + finance costs."""
     return need(p, "profit_before_tax") + need(p, "finance_costs")
 
 
@@ -119,6 +127,7 @@ def debt_service_standard(p: Period) -> Decimal:
 
 
 def net_worth_total_equity(p: Period) -> Decimal:
+    """Total equity as reported (share capital + instruments in equity + other equity)."""
     return need(p, "total_equity")
 
 
@@ -131,6 +140,7 @@ def net_worth_capital_plus_other_equity(p: Period) -> Decimal:
 
 
 def net_worth_less_prepaid_and_dta(p: Period) -> Decimal:
+    """Total equity - prepaid expenses - deferred tax assets."""
     return net_worth_less_prepaid(p) - need(p, "deferred_tax_assets")
 
 
@@ -145,6 +155,7 @@ def tnw_standard(p: Period) -> Decimal:
 
 
 def tnw_excl_deferred_tax_assets(p: Period) -> Decimal:
+    """Tangible net worth that also deducts deferred tax assets."""
     return tnw_standard(p) - need(p, "deferred_tax_assets")
 
 
@@ -182,6 +193,7 @@ def gnpa_ratio_stage3(p: Period) -> Decimal:
 
 
 def nnpa_ratio_stage3(p: Period) -> Decimal:
+    """Net stage 3 assets ÷ net advances, as a fraction."""
     return need(p, "net_stage3_assets") / need(p, "net_advances")
 
 

@@ -66,3 +66,15 @@ def make_quarter(period_end: date = date(2026, 9, 30), **overrides: Decimal | No
 @pytest.fixture
 def quarter() -> Period:
     return make_quarter()
+
+
+@pytest.fixture(autouse=True)
+def _scratch_database(
+    tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Keep sign-off runs in tests out of the developer's database."""
+    import os
+
+    if "DATABASE_URL" not in os.environ:
+        db = tmp_path_factory.mktemp("db") / "test.sqlite"
+        monkeypatch.setenv("DATABASE_URL", f"sqlite:///{db}")
