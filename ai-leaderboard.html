@@ -1,0 +1,187 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><title>Break detection eval · CovenantDesk</title><meta name='claude:search' content='A read-only snapshot of a covenant monitoring tool for Indian listed bonds: a watchlist of issuers and, for each, its covenants, tie-out, tests, break investigation, sign-off and audit trail, and AI reliability results. Navy sidebar, white cards and tables.'><meta name='viewport' content='width=device-width,initial-scale=1'><style>
+:root{--side:#14233c;--side2:#1d3152;--ink:#16202e;--mute:#5b6676;--rule:#e3e7ee;--bg:#f6f8fb;
+--blue:#1f5fbf;--green:#17803d;--greenbg:#e5f4ea;--amber:#a15c00;--amberbg:#fdf0d9;--red:#b42318;
+--redbg:#fde8e6;--grey:#eef1f5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);
+background:var(--bg);display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);color:#dfe6f1;padding:22px 16px;position:sticky;top:0;height:100vh;
+overflow:auto;display:flex;flex-direction:column;gap:4px}
+aside .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;
+margin:0 6px 14px;text-decoration:none}
+aside .brand i{width:26px;height:26px;border-radius:6px;background:#2f6fd6;display:grid;
+place-items:center;font-style:normal;font-size:15px}
+aside h5{margin:16px 8px 6px;font-size:12px;font-weight:500;color:#8ea0bc}
+aside a.n{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:7px;color:#dfe6f1;
+text-decoration:none;font-size:14px}
+aside a.n b{width:20px;height:20px;border-radius:50%;border:1px solid #6f82a3;display:grid;
+place-items:center;font-size:11px;font-weight:500;flex:none}
+aside a.n:hover{background:var(--side2)}
+aside a.n.on{background:#fff;color:var(--side);font-weight:600}
+aside a.n.on b{background:var(--side);color:#fff;border-color:var(--side)}
+aside .card{background:var(--side2);border:1px solid #2c4468;border-radius:9px;padding:10px 12px;
+margin:6px 0 4px;text-decoration:none;color:#fff;display:block}
+aside .card small{display:block;color:#a9b7cd;font-size:12px}
+aside .card.on{outline:2px solid #5d8ee0}
+aside .foot{margin-top:auto;font-size:12px;color:#8ea0bc;padding:14px 8px 0}
+main{padding:34px clamp(18px,4vw,48px) 60px;max-width:1180px}
+.kicker{color:var(--blue);font-weight:600;font-size:13px;margin:0}
+h1{font:700 clamp(26px,3vw,36px)/1.15 Georgia,"Source Serif Pro",serif;margin:6px 0 10px}
+h2{font:700 21px/1.25 Georgia,serif;margin:30px 0 10px}
+.lede{color:var(--mute);max-width:72ch;margin:0 0 18px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:26px;align-items:start}
+.how{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--blue);
+border-radius:8px;padding:14px 16px;font-size:14px;color:var(--mute)}
+.how b{color:var(--ink)}
+.tw{background:#fff;border:1px solid var(--rule);border-radius:10px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:600;font-size:13px;color:var(--mute);text-align:left;background:#fafbfd}
+td,th{padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td small{display:block;color:var(--mute);font-size:12px}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;
+white-space:nowrap;background:var(--grey);color:var(--mute)}
+.chip.green{background:var(--greenbg);color:var(--green)}.chip.amber{background:var(--amberbg);
+color:var(--amber)}.chip.red{background:var(--redbg);color:var(--red)}.chip.blue{background:#e4edfb;
+color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:8px 0 18px}
+.stat{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font:700 26px/1.1 Georgia,serif}.stat span{font-size:13px;color:var(--mute)}
+blockquote{margin:6px 0 0;padding:6px 10px;border-left:3px solid #c9d4e6;background:#f8fafd;
+font-size:13px;color:#384456}
+.note{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:14px 18px;margin:12px 0}
+.note.warn{border-left:4px solid var(--amber)}.note.bad{border-left:4px solid var(--red)}
+.note.good{border-left:4px solid var(--green)}
+ol.trace{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:14px 14px 14px 40px}
+ol.trace li{margin:6px 0}
+form{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:16px 18px;max-width:640px}
+label{display:block;font-size:13px;color:var(--mute);margin-top:8px}
+input,select,textarea{font:inherit;width:100%;padding:8px 10px;border:1px solid #cfd6e1;
+border-radius:7px;margin-top:4px;background:#fff}
+button{font:inherit;font-weight:600;margin-top:14px;padding:9px 18px;border:0;border-radius:7px;
+background:var(--side);color:#fff;cursor:pointer}
+.md table{background:#fff;border:1px solid var(--rule);border-radius:10px;margin:10px 0 18px}
+.md h1{font-size:28px}.md code{background:var(--grey);padding:1px 5px;border-radius:4px;font-size:13px}
+.spark{display:block;margin-top:4px}
+.banner{background:#fff6e5;border:1px solid #f3dcae;padding:8px 12px;border-radius:8px;
+font-size:13px;margin:0 0 18px}
+a{color:var(--blue)}
+@media(max-width:900px){body{grid-template-columns:1fr}aside{position:static;height:auto}
+.top{grid-template-columns:1fr}}
+</style></head><body><aside><a class='brand' href='index.html'><i>✓</i>CovenantDesk</a><a class='n' href='index.html'><b>★</b>Watchlist, all issuers</a><h5>Issuers</h5><a class='card' href='issuer-navi.html'>Navi Finserv<small>INE342T07627 · NBFC · 9 IM covenants</small></a><a class='card' href='issuer-muthoot.html'>Muthoot Finance<small>INE414G07000 · gold loans · security cover</small></a><a class='card' href='issuer-ugro.html'>UGRO Capital<small>INE583D07687 · new issue · first test 31 Dec 2026</small></a><h5>AI reliability</h5><a class='n' href='ai-extraction.html'><b>•</b>Covenant extraction</a><a class='n' href='ai-investigator.html'><b>•</b>Investigators: synthetic</a><a class='n' href='ai-real-break.html'><b>•</b>Investigators: real break</a><a class='n' href='ai-calibration.html'><b>•</b>Breach calibration</a><a class='n on' href='ai-leaderboard.html'><b>•</b>Break detection eval</a><div class='foot'>Models read the documents. Every number is computed by tested code, and nothing is final until a person signs off.</div></aside><main><div class='banner'>Read-only snapshot of <a href='https://github.com/Kingdarklord15/CovenantDesk'>CovenantDesk</a>, built from public filings. Sign-off runs in the full app.</div><p class='kicker'>AI reliability</p><div class='md'><h1>Leaderboard</h1>
+<p>Generated by <code>scripts/eval_playbook.py</code>. Do not edit by hand.</p>
+<p>Synthetic cases: 450 (50 per planted error type, seeded).</p>
+<h2>Break detection</h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tie-out at printed precision</td>
+<td>0.875</td>
+<td>1.000</td>
+<td>0.933</td>
+</tr>
+<tr>
+<td>Baseline: flag if more than 1% off</td>
+<td>1.000</td>
+<td>0.949</td>
+<td>0.974</td>
+</tr>
+<tr>
+<td>Tie-out, then drop breaks explained as benign rounding</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>1.000</td>
+</tr>
+</tbody>
+</table>
+<p>Rounding cases (issuer computed from amounts rounded to whole crore) count as negatives: nothing is wrong, but the printed ratio can still differ.</p>
+<h2>Explanation (playbook, verified by recomputation)</h2>
+<p>Overall correct: <strong>100.0%</strong> · wrong explanation: <strong>0.0%</strong></p>
+<table>
+<thead>
+<tr>
+<th>Planted</th>
+<th>Cases</th>
+<th>Correct</th>
+<th>Ambiguous</th>
+<th>Wrong explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>basis</td>
+<td>50</td>
+<td>100.0%</td>
+<td>0.0%</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>clean</td>
+<td>50</td>
+<td>100.0%</td>
+<td>0.0%</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>compound</td>
+<td>50</td>
+<td>100.0%</td>
+<td>0.0%</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>definition</td>
+<td>50</td>
+<td>100.0%</td>
+<td>0.0%</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>measurement</td>
+<td>50</td>
+<td>100.0%</td>
+<td>0.0%</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>rounding</td>
+<td>50</td>
+<td>100.0%</td>
+<td>0.0%</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>stale_quarter</td>
+<td>50</td>
+<td>100.0%</td>
+<td>0.0%</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>typo</td>
+<td>50</td>
+<td>100.0%</td>
+<td>0.0%</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>unit_slip</td>
+<td>50</td>
+<td>100.0%</td>
+<td>0.0%</td>
+<td>0.0%</td>
+</tr>
+</tbody>
+</table>
+<p>Correct means: clean cases raise no break; typos and compound (two-change) errors are flagged but left unexplained; every other planted case is explained by its own cause, ranked first.</p>
+<h2>What this does and doesn't show</h2>
+<p>These cases are generated by the same code that checks them, and every planted error is a type the playbook knows how to test. So these scores show that detection and verification work as designed - nothing more. Real filings will contain causes the playbook has no hypothesis for, and those breaks will (correctly) stay unexplained. Results on real filings will be reported separately once they are downloaded.</p></div></main></body></html>
