@@ -35,31 +35,30 @@ def main() -> None:
     from covenantdesk.workflow.review import ISSUERS
 
     client = TestClient(app_module.app)
-    pages = ["/", "/evals"]
-    pages += [f"/issuer/{k}" for k in ISSUERS] + [f"/audit/{k}" for k in ISSUERS]
     results = ROOT / "results"
-    for md in sorted(results.glob("*.md")):
-        pages.append(f"/results/{md.name}")
     if SITE.exists():
         shutil.rmtree(SITE)
     (SITE / "reports").mkdir(parents=True)
-    banner = (
-        "<p style='background:#fff6e5;padding:8px;border-radius:6px'>Read-only snapshot "
-        "of <a href='https://github.com/Kingdarklord15/CovenantDesk'>CovenantDesk</a>, built "
-        "from public filings. Sign-off runs in the full app.</p>"
-    )
-    for path in pages:
+    # Crawl from the watchlist so every page the app links to is published.
+    queue = ["/", "/evals"] + [f"/issuer/{k}" for k in ISSUERS]
+    seen: set[str] = set()
+    while queue:
+        path = queue.pop(0)
+        if path in seen or path.startswith(("/api", "/reports/")):
+            continue
+        seen.add(path)
         r = client.get(path)
         if r.status_code != 200:
             print("skip", path, r.status_code)
             continue
-        html = r.text.replace("<h1>", banner + "<h1>", 1)
+        html = r.text
+        queue += [m for m in re.findall(r"href='(/[^'#]*)'", html) if m not in seen]
         html = html.replace(
             "</title>",
             "</title><meta name='claude:search' content='A read-only snapshot of a covenant "
-            "monitoring tool for Indian listed bonds: a watchlist of issuers with headroom and "
-            "breach probability, issuer pages with tie-outs and findings, audit trails and "
-            "evaluation reports. Plain tables on a white page.'>",
+            "monitoring tool for Indian listed bonds: a watchlist of issuers and, for each, its "
+            "covenants, tie-out, tests, break investigation, sign-off and audit trail, and AI "
+            "reliability results. Navy sidebar, white cards and tables.'>",
             1,
         )
         html = re.sub(r"href='(/[^']*)'", lambda m: f"href='{flat(m.group(1))}'", html)
